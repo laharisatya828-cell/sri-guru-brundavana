@@ -28,8 +28,8 @@ export const ui = {
     'Jathakam, pelli ponthana leda shubha muhurtham kosam Pandith Srikanth Siddhanti garini neruga kalavandi.',
   ),
   about: p(
-    'Pandith Srikanth Siddhanti offers consultations in Telugu and English at Sri Guru Brundavana Jyothishyapitam in Madeenaguda, Miyapur. His practice includes Jatakam, palmistry (Hasta Samudrikam), thumb impression reading (Angustha Mudra) and photo reading.',
-    'Madeenaguda, Miyapur lo unna Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garini Telugu leda English lo sampradinchavachu. Aayana jathakam, hastha saamudrikam, botanaveli mudra, photo aadhaaramga mee prashnalanu parisheelisthaaru.',
+    'Pandith Srikanth Siddhanti offers consultations at Sri Guru Brundavana Jyothishyapitam in Madeenaguda, Miyapur. His practice includes Jatakam, palmistry (Hasta Samudrikam), thumb impression reading (Angustha Mudra) and photo reading.',
+    'Madeenaguda, Miyapur lo unna Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garini sampradinchavachu. Aayana jathakam, hastha saamudrikam, botanaveli mudra, photo aadhaaramga mee prashnalanu parisheelisthaaru.',
   ),
   approach: p(
     'During your consultation, you can ask how your birth chart relates to a decision you face. Pandith Srikanth Siddhanti explains the traditional interpretation and discusses your options with you.',
@@ -71,17 +71,17 @@ export const faq = [
   ],
   [p('What information should I bring?', 'Em vivaraalu theesukuraavaali?'), ui.bring],
   [
-    p('Are consultations available in Telugu?', 'Telugu lo maatlaadavachaa?'),
+    p('Can I consult without exact birth time?', 'Janma samayam theliyakapothe ela?'),
     p(
-      'Yes. Choose Telugu or English when you enquire.',
-      'Avunu. Appointment adigetappudu Telugu leda English enchukondi.',
+      'Yes. Guidance can also be given through palmistry (Hasta Samudrikam), thumb impression (Angustha Mudra), and photo reading.',
+      'Avunu. Hastha saamudrikam, botanaveli mudra, mariyu photo aadhaaramga kooda sampradinchavachu.',
     ),
   ],
   [
     p('How much is a consultation?', 'Consultation fee entha?'),
     p(
       `An in-person consultation costs ${business.consultationFee}. Call or message us on WhatsApp to arrange a time.`,
-      `Neruga consultation fee ${business.consultationFee}. Meeku anuvaina time kosam call cheyandi leda WhatsApp lo message pampandi.`,
+      `Direct Consultation fee ${business.consultationFee}. Meeku anuvaina time kosam call cheyandi leda WhatsApp lo message pampandi.`,
     ),
   ],
   [p('How do I confirm an appointment?', 'Appointment eppudu confirm avuthundi?'), ui.confirm],

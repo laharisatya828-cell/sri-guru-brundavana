@@ -330,21 +330,38 @@ body:has(dialog[open]) {
   text-decoration: underline;
 }
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
   font:
-    600 13px/1.6 Inter,
+    600 12.5px/1.5 Inter,
     sans-serif;
-  letter-spacing: 0.16em;
-  color: var(--deep);
+  letter-spacing: 0.14em;
+  color: var(--maroon);
   text-transform: uppercase;
   gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #faf0da, #fff9ec);
+  border: 1px solid #d4a656;
   margin-bottom: 18px;
 }
-.eyebrow:after {
+.eyebrow::after {
+  content: '✦';
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 1;
+}
+.divider:before,
+.divider:after {
   content: '';
-  width: 76px;
-  height: 8px;
-  background: linear-gradient(var(--gold), var(--gold)) center/100% 1px no-repeat;
-  clip-path: polygon(0 0, 100% 45%, 100% 55%, 0 100%);
+  width: 60px;
+  height: 1.5px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--gold) 0%, #b88a3b66 70%, transparent 100%);
+  border-radius: 2px;
+}
+.divider:before {
+  background: linear-gradient(270deg, var(--gold) 0%, #b88a3b66 70%, transparent 100%);
 }
 .hero {
   position: relative;
@@ -790,10 +807,10 @@ body:has(dialog[open]) {
 }
 .divider:before,
 .divider:after {
-  content: '';
-  width: 66px;
-  height: 1px;
-  background: var(--gold);
+  color: inherit;
+}
+.divider:before {
+  transform: scaleX(-1);
 }
 .cards,
 .steps,
@@ -1566,14 +1583,6 @@ header {
 .hero .vedicMantra span:first-child {
   font-size: 24px;
 }
-.hero .vedicMantra:after {
-  content: '';
-  width: 74px;
-  height: 8px;
-  background:
-    radial-gradient(circle at right 4px center, #b87b2a 3px, transparent 4px),
-    linear-gradient(#b87b2a, #b87b2a) center/100% 1px no-repeat;
-}
 .daily {
   min-height: 146px;
   display: flex;
@@ -1781,24 +1790,50 @@ footer .footerLinks a {
 }
 .astrologerName,
 .focusIntro .astrologerName {
-  color: var(--maroon);
+  color: #62152a;
   font-weight: 750;
-  background: linear-gradient(transparent 72%, #f5d48a99 72%);
+  background-color: #ffe1a0;
+  border-radius: 0.28em;
+  padding: 0.06em 0.28em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.focusIntro .astrologerName {
+p .astrologerName {
   display: inline-block;
   max-width: 100%;
   line-height: 1.35;
 }
-.portraitCaption .astrologerName,
-.aboutLeadBadge .astrologerName {
-  color: #ffe5ad;
-  background: none;
+.aboutLeadBadge {
+  max-width: 100%;
+}
+@media (max-width: 620px), (min-width: 761px) and (max-width: 1000px) {
+  .aboutLeadBadge,
+  .consultationDetails {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .aboutLeadBadge > [aria-hidden],
+  .consultationDetails > [aria-hidden] {
+    display: none;
+  }
 }
 .mast h1 .astrologerName {
   font-weight: 700;
+  padding: 0 0.16em;
+  border-radius: 0.15em;
+}
+.textlink:has(.astrologerName):hover {
+  text-decoration: none;
+}
+.textlink:hover .astrologerName {
+  background-color: #ffcf71;
+}
+video::cue(b) {
+  color: #62152a;
+  background-color: #ffe1a0;
 }
 .featuredServices a {
   display: flex;
@@ -1868,11 +1903,38 @@ footer .footerLinks a {
   background: var(--sand);
   box-shadow: 0 6px 24px #681d3210;
 }
-.footerVisit a[href^='tel:'],
-.footerVisit a[href^='https://wa.me'] {
-  color: var(--maroon);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.footerIconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: #ffe5ad;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px #681d321c;
+}
+.footerIconBtn:hover {
+  background: #82253e;
+  color: white;
+  transform: translateY(-2px);
+}
+.footerIconBtn.wa {
+  background: #128454;
+  color: white;
+  border-color: #0e6b43;
+}
+.footerIconBtn.wa:hover {
+  background: #0f6e46;
+  color: white;
 }
 @media (max-width: 760px) {
   .footerVisit {
@@ -2017,16 +2079,19 @@ footer .footerLinks a {
 }
 
 /* The masthead has more room for the identity when navigation is collapsed. */
-.navwrap > .brand {
+.navwrap > .brand,
+footer .brand {
   font-size: clamp(27px, 2.25vw, 38px);
   color: #61102a;
   letter-spacing: -0.03em;
 }
-.navwrap > .brand svg {
+.navwrap > .brand svg,
+footer .brand svg {
   width: clamp(62px, 5vw, 79px);
   filter: drop-shadow(0 2px 3px #8a500927);
 }
-.navwrap > .brand small {
+.navwrap > .brand small,
+footer .brand small {
   font-size: 0.405em;
   font-weight: 700;
   color: #86500e;
@@ -2052,10 +2117,12 @@ footer .footerLinks a {
   }
 }
 @media (min-width: 761px) and (max-width: 1160px) {
-  .navwrap > .brand {
+  .navwrap > .brand,
+  footer .brand {
     font-size: clamp(30px, 3vw, 36px);
   }
-  .navwrap > .brand svg {
+  .navwrap > .brand svg,
+  footer .brand svg {
     width: 72px;
   }
   .hero .btn {
@@ -2110,7 +2177,7 @@ footer .footerLinks a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: welcomeFade 2.2s ease both;
+  animation: welcomeFade var(--welcome-duration) ease-in both;
 }
 .welcome::backdrop {
   background: transparent;
@@ -2121,30 +2188,66 @@ footer .footerLinks a {
   inset: clamp(9px, 1.5vw, 22px);
   pointer-events: none;
   border: 4px double #eac47b9e;
-  background:
-    url('/art/deepam.svg') 7% top / min(10vw, 10vh, 92px) auto no-repeat,
-    url('/art/deepam.svg') 93% top / min(10vw, 10vh, 92px) auto no-repeat;
+  animation: welcomeFrame var(--welcome-duration) ease-out both;
+}
+.welcomeLamps:before,
+.welcomeLamps:after {
+  content: '';
+  position: absolute;
+  top: clamp(9px, 1.5vw, 22px);
+  width: min(12vw, 10vh, 92px);
+  aspect-ratio: 100 / 275;
+  background: url('/art/deepam.svg') center / contain no-repeat;
+  transform-origin: top center;
+  animation: welcomeLamp var(--welcome-duration) ease-in-out both;
+}
+.welcomeLamps:before {
+  left: 7%;
+}
+.welcomeLamps:after {
+  right: 7%;
+  scale: -1 1;
 }
 .welcomeSeal {
   position: relative;
   width: min(31vw, 22vh, 164px);
-  margin-bottom: min(6vh, 44px);
+  margin-bottom: min(7vh, 52px);
 }
-.welcomeSeal:before {
+.welcomeSeal:before,
+.welcomeSeal:after,
+.welcomeRays {
   content: '';
   position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.welcomeSeal:before {
   inset: -44%;
-  background: url('/art/halo.svg') center/contain no-repeat;
-  opacity: 0.7;
-  animation: welcomeHalo 2.2s ease-out both;
+  background: url('/art/halo.svg') center / contain no-repeat;
+  filter: brightness(1.45);
+  animation: welcomeHalo var(--welcome-duration) ease-out both;
+}
+.welcomeSeal:after {
+  inset: -31%;
+  border: 2px dotted #ffde94;
+  animation: welcomeRing var(--welcome-duration) ease-out both;
+}
+.welcomeRays {
+  inset: -95%;
+  background: repeating-conic-gradient(#ffcf68a1 0deg, transparent 3deg 10deg);
+  mask-image: radial-gradient(circle, #000 5%, transparent 68%);
+  animation: welcomeLight var(--welcome-duration) ease-out both;
 }
 .welcomeSeal svg {
   position: relative;
   width: 100%;
   filter: drop-shadow(0 0 17px #ffcb5966);
+  animation: welcomeMark var(--welcome-duration) ease-out both;
 }
 .welcomeName {
+  position: relative;
   font: 700 clamp(29px, 7.7vw, 76px)/1.25 var(--serif);
+  animation: welcomeTitle var(--welcome-duration) ease-out both;
 }
 .welcomeSubtitle {
   color: #ffcf81;
@@ -2152,24 +2255,144 @@ footer .footerLinks a {
   text-transform: uppercase;
   letter-spacing: 0.33em;
   margin-top: 10px;
+  animation: welcomeSubtitle var(--welcome-duration) ease-out both;
 }
 .welcome .divider {
   margin: 20px 0 0;
   color: #f4c47e;
+  animation: welcomeLotus var(--welcome-duration) ease-out both;
+}
+@keyframes welcomeFrame {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  33% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.01);
+  }
+}
+@keyframes welcomeLamp {
+  from {
+    opacity: 0;
+    transform: translateY(-45%) rotate(9deg);
+  }
+  28% {
+    opacity: 1;
+    transform: rotate(-5deg);
+  }
+  62% {
+    transform: rotate(3deg);
+  }
+  to {
+    transform: rotate(-1deg);
+  }
 }
 @keyframes welcomeHalo {
   from {
-    transform: rotate(-18deg) scale(0.85);
     opacity: 0;
+    transform: rotate(-60deg) scale(0.45);
+  }
+  35% {
+    opacity: 0.95;
   }
   to {
-    transform: rotate(0) scale(1);
-    opacity: 0.7;
+    opacity: 0.65;
+    transform: rotate(24deg) scale(1.05);
+  }
+}
+@keyframes welcomeRing {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  42% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(-50deg) scale(1.25);
+  }
+}
+@keyframes welcomeLight {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  42% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+    transform: rotate(25deg) scale(1.25);
+  }
+}
+@keyframes welcomeMark {
+  from {
+    opacity: 0;
+    transform: scale(0.42);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  52% {
+    transform: scale(0.98);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes welcomeTitle {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+@keyframes welcomeSubtitle {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(12px) scaleX(0.8);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1);
+  }
+  to {
+    transform: translateY(-3px) scaleX(1.04);
+  }
+}
+@keyframes welcomeLotus {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
   }
 }
 @keyframes welcomeFade {
   0%,
-  78% {
+  83% {
     opacity: 1;
   }
   100% {
@@ -2194,10 +2417,12 @@ footer .footerLinks a {
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
-  .navwrap > .brand {
+  .navwrap > .brand,
+  footer .brand {
     font-size: clamp(23px, 7.1vw, 32px);
   }
-  .navwrap > .brand svg {
+  .navwrap > .brand svg,
+  footer .brand svg {
     width: clamp(46px, 14vw, 63px);
   }
   .hero .btn {

@@ -32,8 +32,8 @@ const summaries = {
     'Veda Jyothishyam, aadhyaathmika sampradaayaala chitraalu choodandi.',
   ),
   book: p(
-    'Request an in-person consultation in Miyapur, Hyderabad. Choose Telugu or English for your appointment.',
-    'Hyderabad lo Telugu leda English lo neruga consultation kosam appointment adagandi.',
+    'Request an in-person consultation in Miyapur, Hyderabad.',
+    'Hyderabad lo Direct Consultation kosam appointment adagandi.',
   ),
   contact: p(
     'Call or message Pandith Srikanth Siddhanti on WhatsApp to ask a question or arrange a visit.',

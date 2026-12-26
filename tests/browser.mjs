@@ -151,7 +151,29 @@ try {
       () => document.querySelector('select[name=service]')?.selectedIndex === 2,
     )
     await visit('/' + l)
-    assert.equal(await page.locator('.featuredServices a').count(), 6)
+    assert.deepEqual(await page.locator('.featuredServices a span').allTextContents(), [
+      'Love & Marriage',
+      'Job & Career',
+      'Business',
+      'Home & Vastu',
+      'Family Harmony',
+      'Graha Dosha Nivarana',
+    ])
+    assert.match(await page.locator('.consultationDetails').innerText(), /Direct Consultation/)
+    assert.match(
+      await page
+        .locator('.aboutHighlight .eyebrow')
+        .evaluate((el) => getComputedStyle(el, '::after').backgroundImage),
+      /radial-gradient/,
+    )
+    assert(
+      await page.locator('.astrologerName').evaluateAll((nodes) =>
+        nodes.every((el) => {
+          const style = getComputedStyle(el)
+          return style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.textDecorationLine === 'none'
+        }),
+      ),
+    )
     assert.deepEqual(
       (await page.locator('.hero .actions a').allTextContents()).map((s) => s.trim()),
       ['Book Now', 'Our Services'],

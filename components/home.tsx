@@ -22,12 +22,12 @@ import { VideoPlayer } from './video-player'
 import { DailyPanchangam } from './interactive'
 import { Signs } from './signs'
 const focusAreas = [
-  ['relationships', p('Love & Marriage', 'Prema & Pelli'), HeartHandshake],
-  ['career', p('Job & Career', 'Udyogam'), BriefcaseBusiness],
-  ['business', p('Business', 'Vyaapaaram'), Store],
-  ['vastu', p('Home & Vastu', 'Illu & Vastu'), House],
-  ['family', p('Family Harmony', 'Kutumba Shaanti'), UsersRound],
-  ['graha-dosha', p('Graha Dosha', 'Graha Dosha Nivarana'), Orbit],
+  ['relationships', 'Love & Marriage', HeartHandshake],
+  ['career', 'Job & Career', BriefcaseBusiness],
+  ['business', 'Business', Store],
+  ['vastu', 'Home & Vastu', House],
+  ['family', 'Family Harmony', UsersRound],
+  ['graha-dosha', 'Graha Dosha Nivarana', Orbit],
 ] as const
 const quick = [
   ['horoscope', p('Horoscope', 'Rashi Phalalu'), p('Explore your sign', 'Mee rashi choodandi')],
@@ -164,7 +164,7 @@ export function Home({ l }: Props) {
         {focusAreas.map(([slug, label, Icon]) => (
           <Link key={slug} href={siteRoot + '/services/' + slug}>
             <Icon size={31} strokeWidth={1.45} aria-hidden />
-            <span>{label[l]}</span>
+            <span>{label}</span>
           </Link>
         ))}
       </section>

@@ -21,7 +21,7 @@ export const business = {
   consultationFee: '₹499',
   languages: [pair('Telugu', 'Telugu'), pair('English', 'English')],
   timeZone: 'Asia/Kolkata',
-  type: pair('In-person consultations', 'Neruga Consultation'),
+  type: pair('Direct Consultation', 'Direct Consultation'),
 }
 // Google matches the business near Triveni Talent School by name. The full landmark address resolves elsewhere.
 const destination = encodeURIComponent(

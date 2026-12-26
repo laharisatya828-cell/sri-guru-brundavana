@@ -36,18 +36,33 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <Brand l={l} />
               <AddressBar l={l} />
-              <p>
-                <a href={phone}>{business.phone}</a> · <a href={whatsapp}>{ui.wa[l]}</a>
-              </p>
-              <a
-                className="btn secondary"
-                href={mapSearch}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MapPin aria-hidden size={18} />
-                View on Google Maps
-              </a>
+              <div className="footerActions">
+                <a
+                  className="footerIconBtn"
+                  href={phone}
+                  aria-label={`${ui.call[l]} ${business.phone}`}
+                  title={business.phone}
+                >
+                  <Phone aria-hidden size={20} />
+                </a>
+                <a
+                  className="footerIconBtn wa"
+                  href={whatsapp}
+                  aria-label={ui.wa[l]}
+                  title={ui.wa[l]}
+                >
+                  <WA />
+                </a>
+                <a
+                  className="btn secondary"
+                  href={mapSearch}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MapPin aria-hidden size={18} />
+                  View on Google Maps
+                </a>
+              </div>
             </div>
             <iframe
               className="footerMap"

@@ -7,7 +7,6 @@ import {
   ArrowRight,
   CalendarDays,
   MapPin,
-  Languages,
   MessageCircle,
   ClipboardList,
 } from 'lucide-react'
@@ -88,8 +87,10 @@ export function CTA({ l }: Props) {
         </div>
         <h2>{ui.book[l]}</h2>
         <ConsultationFee />
-        <p>
-          <HighlightName /> · {business.type[l]} · {business.languages.map((v) => v[l]).join(' / ')}
+        <p className="consultationDetails">
+          <HighlightName />
+          <span aria-hidden="true"> · </span>
+          <span>{business.type[l]}</span>
         </p>
         <ContactButtons l={l} />
       </div>
@@ -132,8 +133,8 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
         </div>
         <div className="vedicStats">
           <div className="vedicStat">
-            <strong>25+ Years</strong>
-            <span>of Vedic Astrology Practice</span>
+            <strong>20+ Years</strong>
+            <span>Vedic Astrology Experience</span>
           </div>
           <div className="vedicStat">
             <strong>50,000+</strong>
@@ -174,19 +175,20 @@ export function SacredGuidance({ l }: Props) {
   return (
     <section className="vedicBand">
       <div className="wrap split blockpad">
-        <div>
+        <div className="aboutHighlight">
           <div className="eyebrow">
-            {l === 'en' ? 'Traditional Vedic Guidance' : 'Veda Jyothishya Maargadarshanam'}
+            {l === 'en' ? 'Sri Guru Brundavana Jyothishyapitam' : 'Sri Guru Brundavana Jyothishyapitam'}
           </div>
-          <h2>{l === 'en' ? 'Plan Your Visit' : 'Peethaniki Ela Raavaali?'}</h2>
+          <h2>
+            {l === 'en' ? 'Traditional Vedic Guidance' : 'Veda Jyothishya Maargadarshanam'}
+          </h2>
           <p>
             <HighlightName>
               {l === 'en'
-                ? 'Before visiting Miyapur, call or message us on WhatsApp to confirm your appointment and ask how long the consultation will take. Let us know if you are unsure of your birth time.'
-                : 'Miyapur ki bayaludere mundu Pandith Srikanth Siddhanti gariki call leda WhatsApp chesi time confirm chesukondi. Mee puttina time sarigga theliyakapothe munde cheppandi.'}
+                ? 'Namaskaram! Vedic Jyothishya guidance is offered for your questions on marriage, career, business, family, and health. Your concerns are listened to patiently, your horoscope is carefully examined, and clear advice is shared in simple words.'
+                : 'Namaskaram! Vivaham, udyogam, vyaparam, kutumbam, aarogyam gurinchi mee sandehaalaku Veda Jyothishyam dwara maargadarshanam andistaaru. Mee samasyanu opikagaa vini, jaatakaanni pariseelinchi, ardhamayye maatallo salaha istaaru.'}
             </HighlightName>
           </p>
-          <AddressBar l={l} />
           <ContactButtons l={l} />
         </div>
         <div className="arch vedicFrame">
@@ -204,7 +206,7 @@ export function SacredGuidance({ l }: Props) {
               sizes="(max-width: 760px) 80vw, 440px"
             />
             <div className="portraitCaption">
-              <span>{business.shortName[l]}</span>
+              <span>{business.astrologer[l]}</span>
             </div>
           </div>
         </div>
@@ -381,9 +383,6 @@ export function Details({ l }: Props) {
         {l === 'en' ? 'Astrologer' : 'Jyothishyulu'} · <HighlightName />
       </p>
       <AddressBar l={l} />
-      <p className="contactRow">
-        <Languages size={19} aria-hidden /> {business.languages.map((x) => x[l]).join(' / ')}
-      </p>
       <p className="contactRow">
         <Phone size={19} aria-hidden /> <a href={phone}>{business.phone}</a>
       </p>
