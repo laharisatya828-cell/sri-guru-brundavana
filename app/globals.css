@@ -417,7 +417,7 @@ body:has(dialog[open]) {
   border-radius: 50%;
   filter: saturate(0.94) drop-shadow(0 12px 19px #86390826);
   box-shadow: 0 5px 25px #d89c2e23;
-  animation: orbit 90s ease-in-out infinite alternate;
+  animation: orbit 12s ease-in-out infinite alternate;
 }
 .halo {
   aspect-ratio: 1;
@@ -427,6 +427,9 @@ body:has(dialog[open]) {
   max-width: none;
   opacity: 0.52;
   animation: spin 240s linear infinite;
+}
+.celestial .halo {
+  animation-duration: 60s;
 }
 .celestial i {
   position: absolute;
