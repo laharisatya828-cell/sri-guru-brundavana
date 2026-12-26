@@ -1,0 +1,11 @@
+.next/
+node_modules/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+test-results/
+.agents/
+audit-previews/
+JYOTHISHYA-AUDIT.md

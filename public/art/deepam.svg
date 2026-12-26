@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 275">
+<defs>
+  <linearGradient id="brass">
+    <stop stop-color="#7e3909"/><stop offset=".13" stop-color="#ca7d21"/><stop offset=".33" stop-color="#ffe799"/><stop offset=".49" stop-color="#d59532"/><stop offset=".76" stop-color="#924606"/><stop offset=".9" stop-color="#e3a342"/><stop offset="1" stop-color="#6f3506"/>
+  </linearGradient>
+  <radialGradient id="light"><stop stop-color="#fffddd"/><stop offset=".28" stop-color="#ffce53" stop-opacity=".85"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></radialGradient>
+  <pattern id="chain" patternUnits="userSpaceOnUse" width="100" height="18">
+    <ellipse cx="50" cy="9" rx="3" ry="8" fill="none" stroke="#aa681b" stroke-width="2"/>
+    <path d="M50 0v4m0 10v4" stroke="#87400c" stroke-width="3"/>
+  </pattern>
+  <g id="flame">
+    <circle r="26" fill="url(#light)"/>
+    <path d="M0 9Q-10 8 1-15Q0-9 5 0Q8 9 0 9" fill="#ed7e0d"/>
+    <path d="M0 9Q-6 7 1-6Q8 8 0 9" fill="#fffad2"/>
+  </g>
+</defs>
+<path fill="url(#chain)" d="M40 0h20v136H40z"/>
+<use href="#flame" x="10" y="209"/><use href="#flame" x="90" y="209"/>
+<g stroke="#87450c" stroke-width="1.2" fill="url(#brass)">
+  <path d="M48 145L17 220M52 145L83 220" stroke-width="2"/>
+  <path d="M50 119Q44 129 40 133Q40 140 50 141Q60 140 60 133Z"/>
+  <ellipse cx="50" cy="143" rx="13" ry="3"/>
+  <circle cx="50" cy="152" r="6"/>
+  <path d="M50 160Q48 175 38 182Q34 187 44 190Q47 204 30 214H70Q53 204 56 190Q66 187 62 182Q52 175 50 160Z"/>
+  <ellipse cx="50" cy="191" rx="11" ry="3"/>
+  <path d="M6 217Q22 240 50 241Q78 240 94 217Z"/>
+  <ellipse cx="50" cy="216" rx="46" ry="5"/>
+  <ellipse cx="50" cy="215" rx="39" ry="2" fill="#8d440c"/>
+  <path d="M18 225Q50 234 82 225" fill="none"/>
+  <ellipse cx="50" cy="241" rx="18" ry="4"/>
+  <ellipse cx="50" cy="247" rx="11" ry="3"/>
+  <path d="M50 268Q35 250 50 250Q65 250 50 268Z"/>
+</g>
+</svg>
