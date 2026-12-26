@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ChevronRight,
   CalendarDays,
-  MapPin,
   HeartHandshake,
   BriefcaseBusiness,
   Store,
@@ -137,12 +136,6 @@ export function Home({ l }: Props) {
                 </>
               )}
             </p>
-            <div className="visitLine">
-              <Link href={'/' + l + '/contact'}>
-                <MapPin size={17} />
-                {l === 'en' ? 'Miyapur' : 'Miyapur'}
-              </Link>
-            </div>
             <ConsultationFee l={l} />
             <div className="actions">
               <Link className="btn" href={'/' + l + '/book'}>
