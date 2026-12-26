@@ -5,7 +5,6 @@ import {
   ChevronRight,
   CalendarDays,
   MapPin,
-  Languages,
   HeartHandshake,
   BriefcaseBusiness,
   Store,
@@ -13,7 +12,7 @@ import {
   UsersRound,
   Orbit,
 } from 'lucide-react'
-import { business, pair as p } from '@/lib/business'
+import { pair as p } from '@/lib/business'
 
 import { ConsultationFee, Halo, VedicInvocation } from './brand'
 import { About, Faq, Process, SacredGuidance, SectionTitle, type Props } from './common'
@@ -22,18 +21,16 @@ import { VideoPlayer } from './video-player'
 import { DailyPanchangam } from './interactive'
 import { Signs } from './signs'
 const focusAreas = [
-  ['relationships', p('Love & Marriage', 'ప్రేమ, పెళ్లి సమస్యలు'), HeartHandshake],
-  ['career', p('Job & Career', 'ఉద్యోగ ఆటంకాలు'), BriefcaseBusiness],
-  ['business', p('Business', 'వ్యాపార ఆటంకాలు'), Store],
-  ['vastu', p('Home & Vastu', 'గృహ నిర్మాణం, వాస్తు'), House],
-  ['family', p('Family Harmony', 'కుటుంబ శాంతి'), UsersRound],
-  ['graha-dosha', p('Graha Dosha', 'గ్రహ దోష నివారణ'), Orbit],
+  ['relationships', p('Love & Marriage', 'Prema & Pelli'), HeartHandshake],
+  ['career', p('Job & Career', 'Udyogam'), BriefcaseBusiness],
+  ['business', p('Business', 'Vyaapaaram'), Store],
+  ['vastu', p('Home & Vastu', 'Illu & Vastu'), House],
+  ['family', p('Family Harmony', 'Kutumba Shaanti'), UsersRound],
+  ['graha-dosha', p('Graha Dosha', 'Graha Dosha Nivarana'), Orbit],
 ] as const
 const quick = [
-  ['horoscope', p('Rashi Phalalu', 'రాశి ఫలాలు'), p('Explore your sign', 'మీ రాశిని చూడండి')],
-  ['panchangam', p('Panchangam', 'పంచాంగం'), p('View Hindu calendar', 'పంచాంగం చూడండి')],
-  ['tools#kundali', p('Free Kundali', 'ఉచిత జాతకం'), p('Generate birth chart', 'జన్మ చక్రం పొందండి')],
-  ['tools#matching', p('Nadi Matching', 'నాడీ పొంతన'), p('Compare birth stars', 'నక్షత్రాలు పోల్చండి')],
+  ['horoscope', p('Rashi Phalalu', 'Rashi Phalalu'), p('Explore your sign', 'Mee rashi choodandi')],
+  ['panchangam', p('Panchangam', 'Panchangam'), p('View Hindu calendar', '7 rojula Panchangam')],
 ] as const
 function QuickIcon({ i }: { i: number }) {
   return (
@@ -65,20 +62,6 @@ function QuickIcon({ i }: { i: number }) {
             <rect x="8" y="12" width="48" height="43" rx="5" />
             <path d="M8 24h48M19 7v10M32 7v10M45 7v10M15 31h4m5 0h4m-13 8h4m5 0h4m-13 8h4m5 0h4M41 30a9 9 0 1 0 9 13Q38 45 41 30Z M48 29v8m-4-4h8" />
           </g>,
-          <g key={2}>
-            <rect x="8" y="8" width="48" height="48" rx="1" />
-            <path d="M11 11h42v42H11zM11 11l42 42M11 53l42-42M11 32l21 21 21-21-21-21z" />
-            <circle cx="32" cy="21" r="2" />
-            <circle cx="22" cy="32" r="2" />
-            <path d="M27 42h9M40 32h5m-2.5-2.5v5" />
-          </g>,
-          <g key={3}>
-            <circle cx="22" cy="37" r="15" />
-            <circle cx="42" cy="37" r="15" />
-            <circle cx="22" cy="37" r="11.5" />
-            <circle cx="42" cy="37" r="11.5" />
-            <path d="M16 16l3-5h6l3 5-6 6zM16 16h12M22 11v5m17 4-6-6q-2-8 6-5 8-3 6 5zM52 15v8m-4-4h8" />
-          </g>,
         ][i]
       }
     </svg>
@@ -86,23 +69,22 @@ function QuickIcon({ i }: { i: number }) {
 }
 function ConsultationVideo({ l }: Props) {
   const title =
-    l === 'en' ? 'Why do the same problems keep coming back?' : 'కొన్ని సమస్యలు మళ్లీ మళ్లీ ఎందుకు వస్తాయి?'
+    l === 'en'
+      ? 'Why do the same problems keep coming back?'
+      : 'Konni samasyalu malli malli enduku vasthaayi?'
   return (
     <section className="consultationVideo wrap" aria-labelledby="video-title">
       <div className="videoCopy">
-        <div className="eyebrow">
-          {l === 'en' ? 'Telugu video · 48 seconds' : 'తెలుగు వీడియో · 48 సెకన్లు'}
-        </div>
         <h2 id="video-title">{title}</h2>
         <p>
           {l === 'en'
             ? 'Watch this short conversation about how a traditional Jatakam reading approaches questions about finding a job, delays in marriage and starting a family.'
-            : 'ఉద్యోగం, వివాహ ఆలస్యం, సంతానం గురించి వచ్చే ప్రశ్నలను జాతక పరిశీలనలో ఎలా చూస్తారో ఈ చిన్న సంభాషణలో వినండి.'}
+            : 'Udyogam raakapovadam, pelli aalasyam avvadam, santhaanam gurinchi mee sandehaalanu jathakamlo ela parisheelisthaaro ee chinna video lo vinandi.'}
         </p>
         <ConsultationFee l={l} />
         <Link className="btn" href={'/' + l + '/book'}>
           <CalendarDays size={18} aria-hidden />
-          {l === 'en' ? 'Book Consultation' : 'సంప్రదింపులకు సమయం కోరండి'}
+          {l === 'en' ? 'Book Consultation' : 'Appointment Book Cheyandi'}
         </Link>
       </div>
       <VideoPlayer l={l} title={title} />
@@ -132,18 +114,18 @@ export function Home({ l }: Props) {
                 </>
               ) : (
                 <>
-                  మీ జీవితానికి <em>వేద జ్యోతి</em>
+                  Mee Jeevithaniki <em>Veda Jyothi</em>
                 </>
               )}
             </h1>
             <p className="focusIntro">
               {l === 'te' ? (
                 <>
-                  <strong>ప్రేమ వివాహ మరియు పెళ్లి సమస్యల పరిష్కారం</strong> నుండి{' '}
-                  <strong>ఉద్యోగ, వ్యాపార ఆటంకాల నివారణ</strong> వరకు; అలాగే{' '}
-                  <strong>గృహ నిర్మాణ, వాస్తు సమస్యలు</strong>, <strong>కుటుంబ శాంతి</strong> మరియు{' '}
-                  <strong>గ్రహ దోష నివారణ</strong> కోసం మీ పరిస్థితికి తగిన విధంగా స్పష్టమైన వేద జ్యోతిష్య మార్గదర్శనం
-                  అందించబడుతుంది.
+                  <strong>Prema, pelli</strong> vishayaallo sandehaalaa?{' '}
+                  <strong>Udyogam leda vyaapaaramlo</strong> aatankaalaa?{' '}
+                  <strong>Inti nirmaanam, Vastu, kutumba shaanti</strong> leda{' '}
+                  <strong>Graha Dosha nivarana</strong> gurinchi Pandith Srikanth Siddhanti garini
+                  sampradinchandi.
                 </>
               ) : (
                 <>
@@ -158,21 +140,17 @@ export function Home({ l }: Props) {
             <div className="visitLine">
               <Link href={'/' + l + '/contact'}>
                 <MapPin size={17} />
-                {l === 'en' ? 'Miyapur' : 'మియాపూర్'}
+                {l === 'en' ? 'Miyapur' : 'Miyapur'}
               </Link>
-              <span>
-                <Languages size={18} />
-                {business.languages.map((v) => v[l]).join(' & ')}
-              </span>
             </div>
             <ConsultationFee l={l} />
             <div className="actions">
               <Link className="btn" href={'/' + l + '/book'}>
                 <CalendarDays size={18} />
-                {l === 'en' ? 'Book Consultation' : 'సమయం కోరండి'}
+                {l === 'en' ? 'Book Consultation' : 'Book Cheyandi'}
               </Link>
               <Link className="btn secondary" href={'/' + l + '/services'}>
-                {l === 'en' ? 'View Services' : 'సేవలు చూడండి'} <ArrowRight size={18} />
+                {l === 'en' ? 'View Services' : 'Sevalu Choodandi'} <ArrowRight size={18} />
               </Link>
             </div>
           </div>
@@ -189,7 +167,7 @@ export function Home({ l }: Props) {
               alt={
                 l === 'en'
                   ? 'Golden sun surrounded by the twelve zodiac figures'
-                  : 'పన్నెండు రాశుల మధ్య బంగారు సూర్యుడు'
+                  : 'Pannendu raashula madhya bangaaru Sooryudu'
               }
             />
             {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -199,7 +177,7 @@ export function Home({ l }: Props) {
         </div>
       </section>
       <section
-        aria-label={l === 'en' ? 'Featured consultations' : 'ప్రత్యేక జ్యోతిష్య సేవలు'}
+        aria-label={l === 'en' ? 'Featured consultations' : 'Prathyeka Jyothishya Sevalu'}
         className="wrap featuredServices"
       >
         {focusAreas.map(([slug, label, Icon]) => (
@@ -232,7 +210,7 @@ export function Home({ l }: Props) {
           <SectionTitle>
             {l === 'en'
               ? 'Dwadasa Rashi · Explore Your Zodiac Sign'
-              : 'ద్వాదశ రాశులు · మీ రాశి ఫలాలు తెలుసుకోండి'}
+              : 'Mee Rashi Phalalu Choodandi'}
           </SectionTitle>
           <Signs l={l} />
         </section>

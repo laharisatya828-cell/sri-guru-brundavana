@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { AddressBar } from './address-bar'
 import {
   Phone,
   ArrowRight,
@@ -16,22 +17,22 @@ import { WA, Halo, Divider, ConsultationFee } from './brand'
 import { Accordion, Reveal } from './motion'
 export type Props = { l: Lang }
 const alt = [
-  p('A lit brass lamp', 'వెలిగే ఇత్తడి దీపం'),
-  p('A traditional Kundali', 'జన్మ చక్రం'),
-  p('Wedding garlands', 'పెళ్లి దండలు'),
-  p('Two lotus flowers', 'రెండు తామర పువ్వులు'),
-  p('A journal and hourglass', 'పుస్తకం, ఇసుక గడియారం'),
-  p('Brass scales', 'ఇత్తడి త్రాసు'),
-  p('A welcoming doorway', 'తోరణంతో అలంకరించిన ద్వారం'),
-  p('Coins in a brass pot', 'ఇత్తడి పాత్రలో నాణేలు'),
-  p('Number tiles', 'అంకెలు'),
-  p('House model with compass', 'దిక్సూచితో ఇంటి నమూనా'),
-  p('Sundial', 'సూర్య గడియారం'),
-  p('Model of planetary orbits', 'గ్రహ కక్ష్యల నమూనా'),
-  p('Rudraksha beads', 'రుద్రాక్ష మాల'),
-  p('Armillary sphere', 'ఖగోళ యంత్రం'),
-  p('A manuscript by lamplight', 'దీపం పక్కన గ్రంథం'),
-  p('Temple through a carved arch', 'తోరణం నుంచి ఆలయ దర్శనం'),
+  p('A lit brass lamp', 'Veluguthunna ithadi deepam'),
+  p('A traditional Kundali', 'Janma chakram'),
+  p('Wedding garlands', 'Pelli dandalu'),
+  p('Two lotus flowers', 'Rendu thaamara puvvulu'),
+  p('A journal and hourglass', 'Pusthakam, isuka gadiyaaram'),
+  p('Brass scales', 'Ithadi thraasu'),
+  p('A welcoming doorway', 'Thoranamtho alankarinchina gummam'),
+  p('Coins in a brass pot', 'Ithadi paatralo naanelu'),
+  p('Number tiles', 'Ankela palakalu'),
+  p('House model with compass', 'Diksoochitho inti namoona'),
+  p('Sundial', 'Soorya gadiyaaram'),
+  p('Model of planetary orbits', 'Graha kakshyala namoona'),
+  p('Rudraksha beads', 'Rudraaksha maala'),
+  p('Armillary sphere', 'Khagola yanthram'),
+  p('A manuscript by lamplight', 'Deepam pakkana grantham'),
+  p('Temple through a carved arch', 'Thoranam nunchi aalaya darshanam'),
 ]
 export function Art({ id, l }: { id: number } & Props) {
   return (
@@ -72,7 +73,7 @@ export function CTA({ l }: Props) {
           <span>
             {l === 'en'
               ? 'Shubham Bhavatu · Sri Guru Brundavana Jyothishyapitam'
-              : 'శుభం భవతు · శ్రీ గురు బృందావన జ్యోతిష్యపీఠం'}
+              : 'Shubham Bhavatu · Sri Guru Brundavana Jyothishyapitam'}
           </span>
         </div>
         <h2>{ui.book[l]}</h2>
@@ -81,7 +82,6 @@ export function CTA({ l }: Props) {
           {business.astrologer[l]} · {business.type[l]} ·{' '}
           {business.languages.map((v) => v[l]).join(' / ')}
         </p>
-        <p className="ctaAddress">{business.address[l]}</p>
         <ContactButtons l={l} />
       </div>
     </section>
@@ -98,7 +98,7 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
             alt={
               l === 'en'
                 ? 'Pandith Srikanth Siddhanti seated on the ceremonial throne at Sri Guru Brundavana Jyothishyapitam'
-                : 'శ్రీ గురు బృందావన జ్యోతిష్యపీఠం పండిత్ శ్రీకాంత్ సిద్ధాంతి'
+                : 'Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garu'
             }
             width={720}
             height={960}
@@ -110,7 +110,7 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
         </div>
       </div>
       <div className="aboutHighlight">
-        <div className="eyebrow">{l === 'en' ? 'About the Pitam' : 'పీఠం గురించి'}</div>
+        <div className="eyebrow">{l === 'en' ? 'About the Pitam' : 'Maa Peetham Gurinchi'}</div>
         <h2>{business.name[l]}</h2>
         <div className="aboutLeadBadge">
           <span>{business.astrologer[l]}</span>
@@ -119,12 +119,12 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
         </div>
         <div className="vedicStats">
           <div className="vedicStat">
-            <strong>25+ {l === 'en' ? 'Years' : 'సంవత్సరాలు'}</strong>
-            <span>{l === 'en' ? 'Vedic Jyothishya Experience' : 'వేద జ్యోతిష్య అనుభవం'}</span>
+            <strong>25+ {l === 'en' ? 'Years' : 'Yella'}</strong>
+            <span>{l === 'en' ? 'Vedic Jyothishya Experience' : 'Veda Jyothishya Anubhavam'}</span>
           </div>
           <div className="vedicStat">
             <strong>50,000+</strong>
-            <span>{l === 'en' ? 'People Guided' : 'మందికి మార్గదర్శనం'}</span>
+            <span>{l === 'en' ? 'People Guided' : 'Mandiki Maargadarshanam'}</span>
           </div>
         </div>
         <p>{ui.about[l]}</p>
@@ -145,7 +145,7 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
           <Link className="textlink" href={'/' + l + '/about'}>
             {l === 'en'
               ? 'Read More About Pandith Srikanth Siddhanti'
-              : 'పండిత్ శ్రీకాంత్ సిద్ధాంతి గురించి మరింత చదవండి'}{' '}
+              : 'Siddhanti gari gurinchi inka chadavandi'}{' '}
             <ArrowRight size={18} />
           </Link>
         )}
@@ -159,18 +159,15 @@ export function SacredGuidance({ l }: Props) {
       <div className="wrap split blockpad">
         <div>
           <div className="eyebrow">
-            {l === 'en' ? 'Traditional Vedic Guidance' : 'సంప్రదాయ వేద మార్గదర్శనం'}
+            {l === 'en' ? 'Traditional Vedic Guidance' : 'Veda Jyothishya Maargadarshanam'}
           </div>
-          <h2>{l === 'en' ? 'Visiting the Pitam' : 'పీఠానికి మీ రాక'}</h2>
+          <h2>{l === 'en' ? 'Visiting the Pitam' : 'Peethaniki Ela Raavaali?'}</h2>
           <p>
             {l === 'en'
               ? 'Before travelling to Miyapur, call or send a WhatsApp message to agree on a time and session length with Pandith Srikanth Siddhanti. If you are unsure of your birth time, mention that when you enquire.'
-              : 'మియాపూర్‌కు బయలుదేరే ముందు పండిత్ శ్రీకాంత్ సిద్ధాంతి గారితో ఫోన్ లేదా వాట్సాప్‌లో సమయం, సంప్రదింపు వ్యవధి ఖరారు చేసుకోండి. జన్మ సమయం కచ్చితంగా తెలియకపోతే ముందే తెలియజేయండి.'}
+              : 'Miyapur ki bayaludere mundu Pandith Srikanth Siddhanti gariki call leda WhatsApp chesi time confirm chesukondi. Mee puttina time sarigga theliyakapothe munde cheppandi.'}
           </p>
-          <div className="vedicAddressBox">
-            <MapPin size={19} />
-            <span>{business.address[l]}</span>
-          </div>
+          <AddressBar l={l} />
           <ContactButtons l={l} />
         </div>
         <div className="arch vedicFrame">
@@ -181,7 +178,7 @@ export function SacredGuidance({ l }: Props) {
               alt={
                 l === 'en'
                   ? 'Pandith Srikanth Siddhanti in the temple sanctum'
-                  : 'ఆలయ సన్నిధిలో పండిత్ శ్రీకాంత్ సిద్ధాంతి'
+                  : 'Aalayamlo Pandith Srikanth Siddhanti garu'
               }
               width={720}
               height={960}
@@ -233,7 +230,7 @@ export function Process({ l }: Props) {
   return (
     <section className="wrap blockpad">
       <SectionTitle>
-        {l === 'en' ? 'Your Consultation, Step by Step' : 'సంప్రదింపు విధానం'}
+        {l === 'en' ? 'Your Consultation, Step by Step' : 'Consultation Ela Jaruguthundi?'}
       </SectionTitle>
       <div className="steps">
         {[MessageCircle, ClipboardList, CalendarDays, MapPin].map((Icon, i) => (
@@ -243,12 +240,15 @@ export function Process({ l }: Props) {
             <p>
               {
                 [
-                  p('Call or message on WhatsApp.', 'కాల్ చేయండి లేదా వాట్సాప్‌లో సందేశం పంపండి.'),
-                  p('Discuss what you’d like to explore.', 'మీ ప్రశ్నల గురించి మాట్లాడండి.'),
-                  p('Confirm a suitable time and place.', 'సమయం, ప్రదేశం ఖరారు చేసుకోండి.'),
+                  p(
+                    'Call or message on WhatsApp.',
+                    'Call cheyandi leda WhatsApp lo message pampandi.',
+                  ),
+                  p('Discuss what you’d like to explore.', 'Mee sandehaalu cheppandi.'),
+                  p('Confirm a suitable time and place.', 'Kalise time, place confirm chesukondi.'),
                   p(
                     'Meet in person at Sri Guru Brundavana Jyothishyapitam, Madeenaguda (Miyapur), Hyderabad.',
-                    'మదీనాగూడ (మియాపూర్), హైదరాబాద్‌లోని శ్రీ గురు బృందావన జ్యోతిష్యపీఠంలో ప్రత్యక్షంగా కలవండి.',
+                    'Hyderabad, Madeenaguda (Miyapur) lo Sri Guru Brundavana Jyothishyapitam ki randi.',
                   ),
                 ][i][l]
               }
@@ -267,9 +267,9 @@ export function ServicePage({ s, l }: Props & { s: Service }) {
           <Art l={l} id={services.indexOf(s)} />
         </div>
         <div>
-          <h2>{l === 'en' ? 'The traditional perspective' : 'సంప్రదాయ దృక్కోణం'}</h2>
+          <h2>{l === 'en' ? 'The traditional perspective' : 'Sampradaayam Prakaaram'}</h2>
           <p>{s.context[l]}</p>
-          <h3>{l === 'en' ? 'What we can discuss' : 'చర్చించగల అంశాలు'}</h3>
+          <h3>{l === 'en' ? 'What we can discuss' : 'Ememi Maatlaadavachu?'}</h3>
           <ul>
             {s.topics[l].split('|').map((t) => (
               <li key={t}>{t}</li>
@@ -303,19 +303,14 @@ export function Gallery({ l, photos }: Props & { photos?: { src: string; alt: st
       alt:
         l === 'en'
           ? 'Pandith Srikanth Siddhanti seated on the ceremonial throne'
-          : 'పండిత్ శ్రీకాంత్ సిద్ధాంతి',
+          : 'Pandith Srikanth Siddhanti garu',
     },
     {
       src: '/images/siddhanti-temple.jpg',
       alt:
         l === 'en'
           ? 'Pandith Srikanth Siddhanti at the temple sanctum'
-          : 'ఆలయ సన్నిధిలో పండిత్ శ్రీకాంత్ సిద్ధాంతి',
-    },
-    {
-      src: '/images/poster.jpg',
-      alt:
-        l === 'en' ? 'Sri Guru Brundavana Jyothishyapitam poster' : 'శ్రీ గురు బృందావన జ్యోతిష్యపీఠం పోస్టర్',
+          : 'Aalayamlo Pandith Srikanth Siddhanti garu',
     },
   ]
   const realPhotos = photos ?? defaultPhotos
@@ -329,11 +324,11 @@ export function Gallery({ l, photos }: Props & { photos?: { src: string; alt: st
           </div>
         ))}
       </div>
-      <h2 className="mt-12">{l === 'en' ? 'Illustrative collection' : 'ప్రతీకాత్మక చిత్రాలు'}</h2>
+      <h2 className="mt-12">{l === 'en' ? 'Illustrative collection' : 'Sampradaaya Chitraalu'}</h2>
       <p>
         {l === 'en'
           ? 'These illustrations show traditional Vedic objects, sacred geometry, and temple architecture.'
-          : 'ఈ చిత్రాలు సంప్రదాయ వేద వస్తువులను, ఆధ్యాత్మిక చిహ్నాలను, ఆలయ కట్టడాలను సూచిస్తాయి.'}
+          : 'Ee chitraallo Veda Jyothishyaniki sambandhinchina vasthuvulu, chihnaalu, aalayaalu choodavachu.'}
       </p>
       <div className="gallery">
         {[0, 14, 2, 15, 12, 3, 10, 6].map((i) => (
@@ -362,20 +357,18 @@ export function Details({ l }: Props) {
     <div>
       <h2>{business.name[l]}</h2>
       <p>
-        {l === 'en' ? 'Astrologer' : 'జ్యోతిష్యులు'} · {business.astrologer[l]}
+        {l === 'en' ? 'Astrologer' : 'Jyothishyulu'} · {business.astrologer[l]}
       </p>
-      <p>
-        <MapPin /> {business.address[l]}
+      <AddressBar l={l} />
+      <p className="contactRow">
+        <Languages size={19} aria-hidden /> {business.languages.map((x) => x[l]).join(' / ')}
       </p>
-      <p>
-        <Languages /> {business.languages.map((x) => x[l]).join(' / ')}
-      </p>
-      <p>
-        <Phone /> <a href={phone}>{business.phone}</a>
+      <p className="contactRow">
+        <Phone size={19} aria-hidden /> <a href={phone}>{business.phone}</a>
       </p>
       <ContactButtons l={l} />
       <a className="textlink" href={mapSearch}>
-        {l === 'en' ? 'Search on Google Maps' : 'గూగుల్ మ్యాప్స్‌లో వెతకండి'} <ArrowRight size={16} />
+        {l === 'en' ? 'Search on Google Maps' : 'Google Maps lo choodandi'} <ArrowRight size={16} />
       </a>
       <p>{ui.confirm[l]}</p>
     </div>

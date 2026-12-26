@@ -2,38 +2,34 @@ import '../globals.css'
 
 import Link from 'next/link'
 import { MapPin, Phone } from 'lucide-react'
+import { Welcome } from '@/components/welcome'
+import { AddressBar } from '@/components/address-bar'
 import Header from '@/components/header'
 import { Brand, WA } from '@/components/brand'
-import { business, phone, whatsapp, location, mapEmbed, mapSearch } from '@/lib/business'
+import { business, phone, whatsapp, mapEmbed, mapSearch } from '@/lib/business'
 import { services } from '@/content/services'
 import { pages, routes, ui } from '@/content/ui'
 export function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'te' }]
+  return [{ lang: 'te' }]
 }
-export default async function Layout({
-  children,
-  params,
-}: {
-  children: React.ReactNode
-  params: Promise<{ lang: string }>
-}) {
-  const l = (await params).lang === 'te' ? 'te' : 'en'
+export default function Layout({ children }: { children: React.ReactNode }) {
+  const l = 'te'
   return (
-    <html lang={l}>
+    <html lang="te-Latn-IN">
       <body>
         <a className="skip" href="#main">
-          {l === 'en' ? 'Skip to content' : 'ప్రధాన విషయానికి వెళ్ళండి'}
+          Main content ki vellandi
         </a>
+        <Welcome l={l} />
         <Header l={l} items={services.map((s) => ({ slug: s.slug, name: s.name[l] }))} />
         <main id="main">{children}</main>
         <footer className="wrap">
           <div className="footerVisit">
             <div>
               <Brand l={l} />
-              <p>{business.address[l]}</p>
+              <AddressBar l={l} />
               <p>
-                {location(l)} · <a href={phone}>{business.phone}</a> ·{' '}
-                <a href={whatsapp}>{ui.wa[l]}</a>
+                <a href={phone}>{business.phone}</a> · <a href={whatsapp}>{ui.wa[l]}</a>
               </p>
               <a
                 className="btn secondary"
@@ -42,17 +38,13 @@ export default async function Layout({
                 rel="noopener noreferrer"
               >
                 <MapPin aria-hidden size={18} />
-                {l === 'en' ? 'Open in Google Maps' : 'గూగుల్ మ్యాప్స్‌లో చూడండి'}
+                Google Maps lo choodandi
               </a>
             </div>
             <iframe
               className="footerMap"
-              title={
-                l === 'en'
-                  ? 'Map of the consultation address in Miyapur'
-                  : 'మియాపూర్‌లో సంప్రదింపు చిరునామా మ్యాప్'
-              }
-              src={mapEmbed(l)}
+              title="Miyapur lo maa peetham location"
+              src={mapEmbed()}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
@@ -65,7 +57,6 @@ export default async function Layout({
               </Link>
             ))}
           </div>
-          <small>{ui.notice[l]}</small>
           <small>© {business.name[l]}</small>
         </footer>
         <a className="floatWa" href={whatsapp} aria-label={ui.wa[l]}>

@@ -10,14 +10,14 @@ page.on('console', (msg) => {
   if (msg.type() === 'error') console.log(msg.text().slice(0, 200))
 })
 for (const [route, width, height] of [
-  ['en', 1440, 940],
-  ['en', 390, 980],
+  ['te', 1440, 940],
+  ['te', 390, 980],
   ['te', 1280, 900],
   ['te', 360, 900],
-  ['en/services', 1200, 960],
+  ['te/services', 1200, 960],
   ['te/contact', 390, 1024],
-  ['en/horoscope', 1200, 1000],
-  ['en/book', 390, 1000],
+  ['te/horoscope', 1200, 1000],
+  ['te/book', 390, 1000],
 ]) {
   await page.setViewportSize({ width, height })
   const res = await page.goto((process.env.BASE_URL || 'http://localhost:3000') + '/' + route, {

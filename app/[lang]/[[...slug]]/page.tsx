@@ -17,8 +17,7 @@ import {
 } from '@/components/common'
 import { Home } from '@/components/home'
 import { Signs } from '@/components/signs'
-import { Journal } from '@/components/journal'
-import { Calendar, Tools, EnquiryForm } from '@/components/interactive'
+import { Calendar, EnquiryForm } from '@/components/interactive'
 type Params = { params: Promise<{ lang: Lang; slug?: string[] }> }
 export function generateStaticParams() {
   return paths.map((path) => ({ slug: path ? path.split('/') : [] }))
@@ -26,7 +25,7 @@ export function generateStaticParams() {
 async function parse({ params }: Params) {
   const { lang: l, slug } = await params
   const path = slug?.join('/') ?? ''
-  if (!paths.includes(path) || !['en', 'te'].includes(l)) notFound()
+  if (!paths.includes(path) || l !== 'te') notFound()
   return { l, path }
 }
 export async function generateMetadata(props: Params) {
@@ -35,7 +34,7 @@ export async function generateMetadata(props: Params) {
 }
 export default async function Page(props: Params) {
   const { path, l } = await parse(props)
-  const { s, a, title, description, crumbs } = details(path, l)
+  const { s, title, description, crumbs } = details(path, l)
   const info = legal[path as keyof typeof legal]
   const options = services.map((s) => s.name[l])
   return (
@@ -92,12 +91,6 @@ export default async function Page(props: Params) {
           <Calendar l={l} />
         </div>
       )}
-      {path === 'tools' && (
-        <div className="wrap narrow blockpad">
-          <Tools l={l} />
-        </div>
-      )}
-      {(path === 'blog' || a) && <Journal l={l} a={a} />}
       {path === 'book' && (
         <div className="wrap narrow blockpad">
           <EnquiryForm l={l} options={options} slugs={services.map((s) => s.slug)} />

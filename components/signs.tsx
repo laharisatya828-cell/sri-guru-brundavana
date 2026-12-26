@@ -82,7 +82,7 @@ export function Signs({ l, full = false }: { l: Lang; full?: boolean }) {
           <small>
             {l === 'en'
               ? 'Evergreen editorial reflections, not live forecasts. Source · '
-              : 'ఇవి ఆత్మపరిశీలనకు తోడ్పడే శాశ్వత సూచనలు. తాజా ఫలితాలు కావు. మూలం · '}
+              : 'Ivi aalochinchadaaniki konni soochanalu maatrame. Ivvala phalithaalu kaavu. Moolam ·'}
             {business.name[l]}
           </small>
         </section>

@@ -12,10 +12,6 @@ export const Calendar = dynamic(() => import('./astro').then((m) => m.Calendar),
   ssr: false,
   loading: Loading,
 })
-export const Tools = dynamic(() => import('./astro').then((m) => m.Tools), {
-  ssr: false,
-  loading: Loading,
-})
 export const EnquiryForm = dynamic(() => import('./enquiry').then((m) => m.EnquiryForm), {
   loading: Loading,
 })

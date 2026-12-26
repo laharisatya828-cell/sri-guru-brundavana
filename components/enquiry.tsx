@@ -44,24 +44,24 @@ export function EnquiryForm({
         message:
           l === 'en'
             ? 'Unable to open WhatsApp. Please call instead.'
-            : 'వాట్సాప్ తెరవలేకపోయాం. దయచేసి కాల్ చేయండి.',
+            : 'WhatsApp open kaaledu. Dayachesi call cheyandi.',
       })
     }
   })
   return (
     <form className="paper" noValidate onSubmit={submit}>
-      <h2>{l === 'en' ? 'Consultation Enquiry' : 'సంప్రదింపు వివరాలు'}</h2>
+      <h2>{l === 'en' ? 'Consultation Enquiry' : 'Mee Consultation Vivaraalu'}</h2>
       <p>
         {l === 'en'
           ? 'Opens WhatsApp with a draft. Review and send it there.'
-          : 'వాట్సాప్‌లో సందేశం తెరుచుకుంటుంది. అక్కడ సరిచూసి పంపండి.'}{' '}
+          : 'WhatsApp lo draft open avuthundi. Vivaraalu sari choosi send cheyandi. '}{' '}
         {ui.confirm[l]}
       </p>
       <ConsultationFee l={l} />
       <p className="visitNote">
         {l === 'en'
-          ? 'In person in Miyapur, Hyderabad. Choose a preferred time in IST. Ask about session length before confirming.'
-          : 'ప్రత్యక్ష సంప్రదింపులు మియాపూర్‌, హైదరాబాద్‌లో జరుగుతాయి. భారత కాలమానం ప్రకారం సమయం ఎంచుకోండి. ఖరారు చేసే ముందు సంప్రదింపు వ్యవధి అడగండి.'}
+          ? 'In person in Miyapur, Hyderabad. Choose a preferred time. Ask about session length before confirming.'
+          : 'Neruga kalavadaaniki meeku anuvaina time enchukondi. Consultation entha sepu untundo munduga adagandi.'}
       </p>
       <div className="fields">
         {(Object.keys(fields) as (keyof Enquiry)[]).map((k) => {
@@ -74,10 +74,10 @@ export function EnquiryForm({
           return (
             <label key={k} className={k === 'message' ? 'wide' : ''}>
               {fields[k][l]}
-              {k === 'message' ? (l === 'en' ? ' (optional)' : ' (ఐచ్ఛికం)') : ''}
+              {k === 'message' ? (l === 'en' ? ' (optional)' : ' (optional)') : ''}
               {k === 'service' || k === 'language' ? (
                 <select {...props}>
-                  <option value="">{l === 'en' ? 'Select' : 'ఎంచుకోండి'}</option>
+                  <option value="">{l === 'en' ? 'Select' : 'Enchukondi'}</option>
                   {(k === 'service' ? options : business.languages.map((a) => a[l])).map((a) => (
                     <option key={a}>{a}</option>
                   ))}
@@ -104,7 +104,7 @@ export function EnquiryForm({
       {errors.root && <p role="alert">{errors.root.message}</p>}
       <button className="btn" disabled={isSubmitting}>
         <WA />
-        {isSubmitting ? (l === 'en' ? 'Opening…' : 'తెరుస్తున్నాం…') : ui.enquire[l]}
+        {isSubmitting ? (l === 'en' ? 'Opening…' : 'Open avuthondi…') : ui.enquire[l]}
       </button>
     </form>
   )

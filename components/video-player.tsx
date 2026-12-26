@@ -84,19 +84,18 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
         poster="/videos/jyothishya.webp"
         src="/videos/jyothishya.mp4"
       >
-        <track kind="captions" srcLang="te" label="తెలుగు" src="/videos/jyothishya.te.vtt" />
         <track
           kind="captions"
-          srcLang="en"
-          label="English"
-          src="/videos/jyothishya.en.vtt"
-          default={l === 'en'}
+          srcLang="te-Latn-IN"
+          label="Tinglish"
+          src="/videos/jyothishya.te.vtt"
+          default
         />
-        <a href="/videos/jyothishya.mp4">{l === 'en' ? 'Open the video' : 'వీడియో చూడండి'}</a>
+        <a href="/videos/jyothishya.mp4">{l === 'en' ? 'Open the video' : 'Video choodandi'}</a>
       </video>
       <button type="button" className="soundControl" onClick={toggleSound}>
         {muted ? <VolumeX aria-hidden size={19} /> : <Volume2 aria-hidden size={19} />}
-        {l === 'en' ? (muted ? 'Unmute' : 'Mute') : muted ? 'శబ్దం ఆన్ చేయండి' : 'శబ్దం ఆఫ్ చేయండి'}
+        {l === 'en' ? (muted ? 'Unmute' : 'Mute') : muted ? 'Sound On' : 'Sound Off'}
       </button>
     </div>
   )

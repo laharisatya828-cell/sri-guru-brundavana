@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { chart, panchangam, nadiScore, numerology } from '@/lib/astro'
+import { chart, panchangam } from '@/lib/astro'
 import { enquirySchema, whatsappURL } from '@/lib/enquiry'
 import { phone, whatsapp, business, enquiry } from '@/lib/business'
 import { services } from '@/content/services'
 import { metadata, paths } from '@/lib/seo'
-import { articles } from '@/content/articles'
+import { panchangamWeek } from '@/lib/panchangam'
 test('Swiss Ephemeris 2.10 Lahiri geocentric positions, mean node and Ascendant in Hyderabad', () => {
   for (const [date, values] of [
     [
@@ -51,10 +51,29 @@ test('Swiss Ephemeris rise/set minutes and sunrise indices', () => {
   const jan = panchangam('2025-01-14')
   assert.equal(jan.rahu[0].toISOString().slice(11, 16), '09:43')
 })
-test('digit reduction and Nadi groups', () => {
-  assert.equal(numerology('1990-01-01'), 3)
-  assert.equal(nadiScore(0, 5), 0)
-  assert.equal(nadiScore(0, 2), 8)
+test('Panchangam starts today, advances at local midnight and covers seven dates', () => {
+  const before = panchangamWeek(new Date('2026-12-31T18:29:59Z'))
+  assert.equal(before.refreshAfter, 1000)
+  assert.equal(before.days[0].date, '2026-12-31')
+  assert.equal(before.days.at(-1)?.date, '2027-01-06')
+  const after = panchangamWeek(new Date('2026-12-31T18:30:00Z'))
+  assert.equal(after.refreshAfter, 86400000)
+  assert.deepEqual(
+    after.days.map((d) => d.date),
+    [
+      '2027-01-01',
+      '2027-01-02',
+      '2027-01-03',
+      '2027-01-04',
+      '2027-01-05',
+      '2027-01-06',
+      '2027-01-07',
+    ],
+  )
+  assert(after.days.every((d) => d.values.length === 9))
+  const leap = panchangamWeek(new Date('2028-02-28T09:00:00Z'))
+  assert.equal(leap.days[1].date, '2028-02-29')
+  assert.equal(leap.days[2].date, '2028-03-01')
 })
 test('contact endpoints, translated validation, encoding and service links', () => {
   assert.equal(phone, 'tel:+916366888444')
@@ -90,12 +109,9 @@ test('contact endpoints, translated validation, encoding and service links', () 
       assert(new URL(enquiry(l, s.name[l])).searchParams.get('text')?.includes(s.name[l]))
   }
 })
-test('unique page titles and bilingual service and article records', () => {
+test('unique Tinglish page titles and complete service records', () => {
   assert.equal(services.length, 14)
-  assert.equal(articles.length, 8)
-  assert.equal(
-    new Set(paths.flatMap((path) => (['en', 'te'] as const).map((l) => metadata(path, l).title)))
-      .size,
-    paths.length * 2,
-  )
+  assert(!paths.some((path) => /^(tools|blog)(\/|$)/.test(path)))
+  assert.equal(paths.length, 24)
+  assert.equal(new Set(paths.map((path) => metadata(path, 'te').title)).size, paths.length)
 })

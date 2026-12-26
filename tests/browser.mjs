@@ -27,7 +27,7 @@ const resize = async (width) => {
 try {
   const xml = await (await page.request.get('/sitemap.xml')).text()
   const routes = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => new URL(m[1]).pathname)
-  assert.equal(routes.length, 70)
+  assert.equal(routes.length, 24)
   const links = new Set()
   for (const path of routes) {
     const r = await page.request.get(path)
@@ -40,9 +40,17 @@ try {
     assert.equal(html.split('<h1').length, 2, path)
     assert(html.includes('rel="canonical"'), path)
     assert(html.includes('application/ld+json'), path)
-    assert(html.includes('lang="' + path.split('/')[1] + '"'), path)
-    assert(html.includes('hreflang="te-IN"') || html.includes('hrefLang="te-IN"'))
+    assert(path.startsWith('/te'), path)
+    assert(html.includes('lang="te-Latn-IN"'), path)
+    assert.doesNotMatch(html, /\p{Script=Telugu}/u, path)
+    assert(!html.includes('class="language"'), path)
     for (const [, href] of html.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
+      if (href === '/videos/jyothishya.mp4') {
+        const video = await page.request.head(href)
+        assert.equal(video.status(), 200)
+        assert.match(video.headers()['content-type'], /video\/mp4/)
+        continue
+      }
       if (href.startsWith('/')) links.add(href.split('#')[0])
       if (href.startsWith('tel:')) assert.equal(href, 'tel:+916366888444')
       if (href.includes('wa.me')) assert(href.startsWith('https://wa.me/916366888444'))
@@ -53,15 +61,28 @@ try {
     [],
   )
   console.log('Crawled', routes.length, 'pages and checked', links.size, 'internal paths')
-  for (const l of ['en', 'te']) {
+  {
+    const l = 'te'
     const keys = routes
       .filter((path) => path.startsWith('/' + l + '/') || path === '/' + l)
       .map((path) => path.slice(3))
     for (const key of keys) {
       const path = '/' + l + key
       await visit(path)
-      if (key === '/panchangam' || key === '/tools')
-        await page.locator('input[type=date]').waitFor()
+      const address = page.locator('.footerVisit address')
+      assert.equal(await address.count(), 1, path)
+      assert.match(
+        await address.innerText(),
+        /5-194\/A, Madeenaguda \(Miyapur\), Hyderabad, Telangana, India/,
+        path,
+      )
+      assert.doesNotMatch(await page.locator('body').innerText(), /\p{Script=Telugu}/u, path)
+      if (key === '/panchangam') await page.locator('.calendarNav button').first().waitFor()
+      assert.doesNotMatch(
+        await page.locator('body').innerText(),
+        /\bIST\b|India(n)? (Standard )?Tim(e|ing)|Astro Tools|Vyaasaalu/i,
+        path,
+      )
       for (const width of [320, 375, 390, 760, 768, 1024, 1161, 1280, 1440, 1920]) {
         await resize(width)
         const overflow = await page.evaluate(() => {
@@ -86,7 +107,7 @@ try {
         if (overflow) problems.push([path, width, overflow])
       }
       {
-        await resize(l === 'te' ? 375 : 1440)
+        await resize(375)
         await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') })
         const axe = await page.evaluate(async () => {
           const res = await window.axe.run({
@@ -112,11 +133,11 @@ try {
     await page.locator('.daily dd').first().waitFor()
     assert.equal(await page.locator('.daily dd').count(), 4)
     await page.locator('.navActions .menuButton').click()
-    await page.locator('dialog[open]').waitFor()
+    await page.locator('header dialog[open]').waitFor()
     await page.keyboard.press('Escape')
-    await page.locator('dialog').waitFor({ state: 'hidden' })
+    await page.locator('header dialog').waitFor({ state: 'hidden' })
     await page.locator('.navActions .menuButton').click()
-    await page.locator('dialog a[href="/' + l + '/book"]').click()
+    await page.locator('header dialog a[href="/' + l + '/book"]').click()
     await page.waitForURL('**/' + l + '/book')
     await page.locator('form button').click()
     await page.locator('form [role=alert]').first().waitFor()
@@ -135,32 +156,43 @@ try {
     const draft = new URL(request.url())
     assert.equal(draft.pathname, '/916366888444')
     assert(draft.searchParams.get('text').includes('A & B # తెలుగు'))
-    await visit('/' + l + '/panchangam')
-    await page.fill('input[type=date]', '2025-01-14')
-    assert((await page.locator('dl').innerText()).includes('06:49'))
-    await page.locator('.calendarNav button').last().click()
-    assert.equal(await page.locator('input[type=date]').inputValue(), '2025-01-15')
-    await page.locator('.calendarNav button').first().click()
-    assert.equal(await page.locator('input[type=date]').inputValue(), '2025-01-14')
-    await visit('/' + l + '/tools#kundali')
-    for (const i of [0, 1, 2, 3, 4, 5]) {
-      await page.locator('.pills button').nth(i).click()
-      for (const input of await page.locator('input[type=date]').all())
-        await input.fill('2000-01-01')
-      for (const input of await page.locator('input[type=time]').all()) await input.fill('17:30')
-      if (i === 0) {
-        await page.selectOption('select[name=city]', 'custom')
-        await page.fill('input[name=lat]', '17.385')
-        await page.fill('input[name=lng]', '78.4867')
-      }
-      await page.locator('form button').click()
-      await page.locator('dl').waitFor()
-      if (i === 0)
-        assert((await page.locator('dl').innerText()).includes(l === 'en' ? 'Swati' : 'స్వాతి'))
-      if (i === 3) assert((await page.locator('dl').innerText()).includes('0 / 8'))
+    for (const removed of [
+      '/te/tools',
+      '/te/blog',
+      '/te/blog/vedic-astrology',
+      '/en/blog',
+      '/en/tools',
+      '/te/panchangam/2000-01-01',
+    ]) {
+      assert.equal((await page.request.get(removed)).status(), 404, removed)
     }
-    await page.locator('.pills button').nth(6).click()
-    await page.locator('input[type=date]').waitFor()
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata' }).format(new Date())
+    const expected = Array.from({ length: 7 }, (_, i) =>
+      new Date(Date.parse(today) + i * 86400000).toISOString().slice(0, 10),
+    )
+    for (const date of ['2000-01-01', '2099-01-01']) {
+      const res = await page.request.get('/api/panchangam?date=' + date)
+      assert.match(res.headers()['cache-control'], /no-store/)
+      assert.deepEqual(
+        (await res.json()).days.map((d) => d.date),
+        expected,
+      )
+    }
+    await visit('/' + l + '/panchangam?date=2000-01-01')
+    const buttons = page.locator('.calendarNav button')
+    await buttons.first().waitFor()
+    assert.deepEqual(
+      await buttons.locator('time').evaluateAll((nodes) => nodes.map((el) => el.dateTime)),
+      expected,
+    )
+    assert.equal(await page.locator('input[type=date]').count(), 0)
+    assert.equal(await buttons.first().getAttribute('aria-pressed'), 'true')
+    const initial = await page.locator('.values').innerText()
+    await buttons.last().click()
+    assert.equal(await buttons.last().getAttribute('aria-pressed'), 'true')
+    assert.notEqual(await page.locator('.values').innerText(), initial)
+    await buttons.first().click()
+    assert.equal(await page.locator('.values').innerText(), initial)
     await visit('/' + l + '/horoscope#pisces')
     await page.locator('.signs button[aria-pressed=true]').last().waitFor()
     await page.locator('.signs button').nth(7).click()
@@ -173,11 +205,12 @@ try {
     await page.keyboard.press('Escape')
     await page.locator('.faq button').first().click()
     assert.equal(await page.locator('.faq button').first().getAttribute('aria-expanded'), 'true')
-    await page.locator('.navActions .language').click()
-    const other = l === 'te' ? 'en' : 'te'
-    await page.waitForURL('**/' + other)
+    assert.equal(await page.locator('.welcome button').count(), 0)
     await visit('/')
-    assert.equal(new URL(page.url()).pathname, '/' + other)
+    assert.equal(new URL(page.url()).pathname, '/te')
+    await visit('/en/services/career?from=test')
+    assert.equal(new URL(page.url()).pathname, '/te/services/career')
+    assert.equal(new URL(page.url()).search, '?from=test')
     const response = await page.goto('/' + l + '/missing')
     console.log('404', l, response.status(), await page.locator('h1').allTextContents())
     assert.equal(response.status(), 404)

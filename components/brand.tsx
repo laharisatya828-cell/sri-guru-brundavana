@@ -1,30 +1,35 @@
 import Link from 'next/link'
 import { business, type Lang } from '@/lib/business'
+export function PitamMark() {
+  return (
+    <svg viewBox="-52 -52 104 104" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, i) => (
+        <g key={i} transform={'rotate(' + i * 22.5 + ')'}>
+          <path
+            fill="#B88A3B"
+            d="M0-51Q1-45 6-40Q10-33 0-26Q-10-33-6-40Q-1-45 0-51M0-44Q-8-34 0-30Q8-34 0-44"
+            fillRule="evenodd"
+          />
+          <circle cx="8.35" cy="-42" r="1.6" fill="#681d32" />
+        </g>
+      ))}
+      <circle r="29" stroke="#b88a3b" strokeWidth="2" fill="#fff9ed" />
+      <circle r="25.8" fill="#681d32" />
+      <path
+        d="M-13 -7 C-8 -16 6 -10 -1 -3 Q-3 0 -8 0 C4 -4 4 13 -6 13 Q-14 13 -17 3 M0 0 C8 2 7 -9 15 -5 C22 1 13 16 6 7 M0 -15 Q4 -9 12 -14"
+        stroke="#ffe1a4"
+        strokeWidth="3.3"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle cx="7" cy="-18" r="2.1" fill="#ffe1a4" />
+    </svg>
+  )
+}
 export function Brand({ l }: { l: Lang }) {
   return (
     <Link href={'/' + l} className="brand">
-      <svg viewBox="-52 -52 104 104" aria-hidden="true">
-        {Array.from({ length: 16 }, (_, i) => (
-          <g key={i} transform={'rotate(' + i * 22.5 + ')'}>
-            <path
-              fill="#B88A3B"
-              d="M0-51Q1-45 6-40Q10-33 0-26Q-10-33-6-40Q-1-45 0-51M0-44Q-8-34 0-30Q8-34 0-44"
-              fillRule="evenodd"
-            />
-            <circle cx="8.35" cy="-42" r="1.6" fill="#681d32" />
-          </g>
-        ))}
-        <circle r="29" stroke="#b88a3b" strokeWidth="2" fill="#fff9ed" />
-        <circle r="25.8" fill="#681d32" />
-        <path
-          d="M-13 -7 C-8 -16 6 -10 -1 -3 Q-3 0 -8 0 C4 -4 4 13 -6 13 Q-14 13 -17 3 M0 0 C8 2 7 -9 15 -5 C22 1 13 16 6 7 M0 -15 Q4 -9 12 -14"
-          stroke="#ffe1a4"
-          strokeWidth="3.3"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <circle cx="7" cy="-18" r="2.1" fill="#ffe1a4" />
-      </svg>
+      <PitamMark />
       <span>
         {business.shortName[l]}
         <small>{business.subtitle[l]}</small>
@@ -63,7 +68,7 @@ export function VedicInvocation({ l }: { l: Lang }) {
   return (
     <div className="vedicMantra">
       <span aria-hidden="true">ॐ</span>
-      <span>{l === 'en' ? 'Om Sri Gurubhyo Namah' : 'శ్రీ గురుభ్యో నమః'}</span>
+      <span>{l === 'en' ? 'Om Sri Gurubhyo Namah' : 'Sri Gurubhyo Namah'}</span>
     </div>
   )
 }
@@ -71,11 +76,11 @@ export function VedicInvocation({ l }: { l: Lang }) {
 export function ConsultationFee({ l }: { l: Lang }) {
   return (
     <div className="consultationFee">
-      {l === 'en' ? 'Consultation fee' : 'సంప్రదింపు రుసుము'}
+      {l === 'en' ? 'Consultation fee' : 'Consultation Fee'}
       <strong>
         {l === 'en' ? 'Just ' : ''}
         {business.consultationFee}
-        {l === 'te' ? ' మాత్రమే' : ''}
+        {l === 'te' ? ' maatrame' : ''}
       </strong>
     </div>
   )

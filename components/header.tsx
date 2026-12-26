@@ -1,20 +1,19 @@
 'use client'
 import { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { Menu, X, Globe, ChevronDown, CalendarDays } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { Menu, X, ChevronDown, CalendarDays } from 'lucide-react'
 import { Brand } from './brand'
-import { pages, routes } from '@/content/ui'
+import { pages, type Route } from '@/content/ui'
 import type { Lang } from '@/lib/business'
+const menu = ['', 'about', 'services', 'horoscope', 'panchangam', 'contact'] satisfies Route[]
 type Props = { l: Lang; items: { slug: string; name: string }[] }
 export default function Header({ l, items }: Props) {
   const path = usePathname()
   return <Navigation key={path} l={l} items={items} />
 }
 function Navigation({ l, items }: Props) {
-  const router = useRouter(),
-    path = usePathname(),
-    other = l === 'en' ? 'te' : 'en'
+  const path = usePathname()
   const [open, setOpen] = useState(false),
     modal = useRef<HTMLDialogElement>(null),
     head = useRef<HTMLElement>(null),
@@ -42,7 +41,7 @@ function Navigation({ l, items }: Props) {
       document.removeEventListener('keydown', escape)
     }
   }, [open])
-  const links = routes.slice(0, 8).map((k) => {
+  const links = menu.map((k) => {
     const href = '/' + l + (k ? '/' + k : '')
     return k === 'services' ? (
       <div key={k} className="serviceMenu">
@@ -57,7 +56,7 @@ function Navigation({ l, items }: Props) {
         {open && (
           <div className="flyout" onClick={() => setOpen(false)}>
             <Link className="wide" href={href}>
-              {l === 'en' ? 'All Services' : 'అన్ని సేవలు'} →
+              {l === 'en' ? 'All Services' : 'Anni Sevalu'} →
             </Link>
             {items.map((s) => (
               <Link key={s.slug} href={href + '/' + s.slug}>
@@ -73,28 +72,6 @@ function Navigation({ l, items }: Props) {
       </Link>
     )
   })
-  const language = (
-    <Link
-      className="language"
-      lang={other}
-      href={'/' + other + (/^\/(te|en)(\/|$)/.test(path) ? path.slice(3) : '')}
-      onClick={(e) => {
-        document.cookie = 'lang=' + other + '; Max-Age=31536000; Path=/; SameSite=Lax'
-        if (window.location.hash) {
-          e.preventDefault()
-          router.push(
-            '/' +
-              other +
-              (/^\/(te|en)(\/|$)/.test(path) ? path.slice(3) : '') +
-              window.location.hash,
-          )
-        }
-      }}
-    >
-      <Globe size={17} />
-      {l === 'en' ? 'తెలుగు' : 'English'}
-    </Link>
-  )
   const book = (
     <Link className="btn compact" href={'/' + l + '/book'}>
       <CalendarDays size={17} />
@@ -105,13 +82,12 @@ function Navigation({ l, items }: Props) {
     <header ref={head}>
       <div className="navwrap">
         <Brand l={l} />
-        <nav aria-label={l === 'en' ? 'Main' : 'ప్రధాన మెనూ'}>{links}</nav>
+        <nav aria-label={l === 'en' ? 'Main' : 'Main Menu'}>{links}</nav>
         <div className="navActions">
-          {language}
           {book}
           <button
             className="menuButton"
-            aria-label={l === 'en' ? 'Menu' : 'మెనూ'}
+            aria-label={l === 'en' ? 'Menu' : 'Menu'}
             onClick={() => modal.current?.showModal()}
           >
             <Menu />
@@ -130,19 +106,18 @@ function Navigation({ l, items }: Props) {
             <Brand l={l} />
             <button
               className="menuButton"
-              aria-label={l === 'en' ? 'Close' : 'మూసివేయండి'}
+              aria-label={l === 'en' ? 'Close' : 'Mooseyandi'}
               onClick={() => modal.current?.close()}
             >
               <X />
             </button>
           </div>
-          {routes.slice(0, 9).map((k) => (
+          {([...menu, 'gallery'] as Route[]).map((k) => (
             <Link key={k} href={'/' + l + (k ? '/' + k : '')}>
               {pages[k][l]}
             </Link>
           ))}
           {book}
-          {language}
         </div>
       </dialog>
     </header>
