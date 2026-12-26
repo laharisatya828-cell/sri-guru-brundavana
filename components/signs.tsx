@@ -12,7 +12,7 @@ import {
   periods,
   practice,
 } from '@/content/signs'
-import { business, type Lang } from '@/lib/business'
+import { siteRoot, business, type Lang } from '@/lib/business'
 import Image from 'next/image'
 const symbol = (i: number) => (
   <Image
@@ -56,7 +56,7 @@ export function Signs({ l, full = false }: { l: Lang; full?: boolean }) {
               {name[l]}
             </button>
           ) : (
-            <Link key={i} href={'/' + l + '/horoscope' + hash}>
+            <Link key={i} href={siteRoot + '/horoscope' + hash}>
               {symbol(i)}
               {name[l]}
             </Link>
@@ -81,7 +81,7 @@ export function Signs({ l, full = false }: { l: Lang; full?: boolean }) {
           <p>{practice[period][l]}</p>
           <small>
             {l === 'en'
-              ? 'Evergreen editorial reflections, not live forecasts. Source · '
+              ? 'These questions are for personal reflection and apply to any date. Prepared by '
               : 'Ivi aalochinchadaaniki konni soochanalu maatrame. Ivvala phalithaalu kaavu. Moolam ·'}
             {business.name[l]}
           </small>

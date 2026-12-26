@@ -3,9 +3,9 @@ export default function Missing() {
   return (
     <div className="wrap blockpad text-center">
       <h1>404</h1>
-      <p>Ee page dorakaledu.</p>
+      <p>We couldn’t find this page.</p>
       <Link className="btn" href="/te">
-        Home ki vellandi
+        Return Home
       </Link>
     </div>
   )

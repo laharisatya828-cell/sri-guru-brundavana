@@ -2,7 +2,7 @@
 
 Sri Guru Brundavana Jyothishyapitam
 
-Tinglish Next.js App Router website with 24 public pages. Telugu is written in Latin letters. The root and former /en paths redirect to /te. Enquiries open an external WhatsApp draft. Sending the message and arranging a visit are separate steps.
+Tinglish Next.js App Router website with 24 public pages and English action labels. The consultation fee includes the Telugu word మాత్రమే. The root and former /en paths redirect to /te. Enquiries open an external WhatsApp draft. Sending the message and arranging a visit are separate steps.
 
 ## Local setup
 
@@ -38,7 +38,7 @@ Open http://localhost:3000/te. No API keys or database are required. Fonts are s
 | Enquiry rules and WhatsApp format | lib/enquiry.ts |
 | Calculation methods | lib/astro.ts, lib/panchangam.ts and CALCULATIONS.md |
 
-The te value in each pair is the published Tinglish copy. English is retained as an internal reference. Use stable, unique URL slugs. Services use zero-based indices for art and related links. Add the corresponding WebP and Tinglish alt text in components/common.tsx when adding an entry. If you reorder the service list, update image and relationship indices. Route generation and the sitemap follow the data. Update the test totals if the catalog changes.
+The te value in each pair is published. Use conversational Telugu in Latin letters for the body copy and short English labels for navigation and actions. Use stable, unique URL slugs. Services use zero-based indices for art and related links. Add the corresponding WebP and Tinglish alt text in components/common.tsx when adding an entry. If you reorder the service list, update image and relationship indices. Route generation and the sitemap follow the data. Update the test totals if the catalog changes.
 
 The gallery accepts a photos array with local src and localized alt strings. Pass only approved genuine photographs in the Gallery call. The gallery combines practitioner photographs, illustrations. The homepage video and caption tracks are in public/videos. It starts muted when half visible, respects reduced motion and pauses when scrolled away. Edit the consultation fee in lib/business.ts. The Testimonials component stays empty until approved quotes with attribution and consent are provided. Never create ratings from these entries.
 
@@ -62,7 +62,7 @@ npm run test:browser
 npm run visual
 ```
 
-The browser suite uses /usr/bin/chromium when present. Set CHROME for a different local binary or BASE_URL to point at another local port. It crawls sitemap routes, checks local links, checks Tinglish content and legacy redirects, tests widths from 320 to 1920 pixels and runs axe-core on representative screens. The WhatsApp navigation is intercepted. Visual captures go to test-results. Run npm run format before committing. A passing automated accessibility scan does not cover every WCAG requirement.
+The browser suite uses /usr/bin/chromium when present. Set CHROME for a different local binary or BASE_URL to point at another local port. It crawls sitemap routes, checks local links, checks Tinglish content, English actions and Telugu fee labels and legacy redirects, tests widths from 320 to 1920 pixels and runs axe-core on representative screens. The WhatsApp navigation is intercepted. Visual captures go to test-results. Run npm run format before committing. A passing automated accessibility scan does not cover every WCAG requirement.
 
 ## Design skill
 

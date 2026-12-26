@@ -95,7 +95,7 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
       </video>
       <button type="button" className="soundControl" onClick={toggleSound}>
         {muted ? <VolumeX aria-hidden size={19} /> : <Volume2 aria-hidden size={19} />}
-        {l === 'en' ? (muted ? 'Unmute' : 'Mute') : muted ? 'Sound On' : 'Sound Off'}
+        {muted ? 'Unmute' : 'Mute'}
       </button>
     </div>
   )

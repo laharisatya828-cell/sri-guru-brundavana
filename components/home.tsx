@@ -1,3 +1,4 @@
+import { HighlightName } from '@/components/highlight-name'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -11,7 +12,8 @@ import {
   UsersRound,
   Orbit,
 } from 'lucide-react'
-import { pair as p } from '@/lib/business'
+import { pages } from '@/content/ui'
+import { siteRoot, pair as p } from '@/lib/business'
 
 import { ConsultationFee, Halo, VedicInvocation } from './brand'
 import { About, Faq, Process, SacredGuidance, SectionTitle, type Props } from './common'
@@ -28,8 +30,12 @@ const focusAreas = [
   ['graha-dosha', p('Graha Dosha', 'Graha Dosha Nivarana'), Orbit],
 ] as const
 const quick = [
-  ['horoscope', p('Rashi Phalalu', 'Rashi Phalalu'), p('Explore your sign', 'Mee rashi choodandi')],
-  ['panchangam', p('Panchangam', 'Panchangam'), p('View Hindu calendar', '7 rojula Panchangam')],
+  ['horoscope', p('Horoscope', 'Rashi Phalalu'), p('Explore your sign', 'Mee rashi choodandi')],
+  [
+    'panchangam',
+    p('Panchangam', 'Panchangam'),
+    p('View the next seven days', '7 rojula Panchangam'),
+  ],
 ] as const
 function QuickIcon({ i }: { i: number }) {
   return (
@@ -76,14 +82,16 @@ function ConsultationVideo({ l }: Props) {
       <div className="videoCopy">
         <h2 id="video-title">{title}</h2>
         <p>
-          {l === 'en'
-            ? 'Watch this short conversation about how a traditional Jatakam reading approaches questions about finding a job, delays in marriage and starting a family.'
-            : 'Udyogam raakapovadam, pelli aalasyam avvadam, santhaanam gurinchi mee sandehaalanu jathakamlo ela parisheelisthaaro ee chinna video lo vinandi.'}
+          <HighlightName>
+            {l === 'en'
+              ? 'In this conversation, Pandith Srikanth Siddhanti explains how he reads a birth chart when families ask about finding work, delays in marriage or starting a family.'
+              : 'Udyogam, pelli lo aalasyam, santhaanam gurinchi mee prashnalaku jathakam ela upayogapaduthundo Pandith Srikanth Siddhanti gari maatallo vinandi.'}
+          </HighlightName>
         </p>
-        <ConsultationFee l={l} />
-        <Link className="btn" href={'/' + l + '/book'}>
+        <ConsultationFee />
+        <Link className="btn" href={siteRoot + '/book'}>
           <CalendarDays size={18} aria-hidden />
-          {l === 'en' ? 'Book Consultation' : 'Appointment Book Cheyandi'}
+          {pages.book[l]}
         </Link>
       </div>
       <VideoPlayer l={l} title={title} />
@@ -107,43 +115,23 @@ export function Home({ l }: Props) {
           <div className="heroCopy">
             <VedicInvocation l={l} />
             <h1>
-              {l === 'en' ? (
-                <>
-                  <em>Vedic Light</em> for Your Life
-                </>
-              ) : (
-                <>
-                  Mee Jeevithaniki <em>Veda Jyothi</em>
-                </>
-              )}
+              Mee Jeevithaniki <em>Veda Jyothi</em>
             </h1>
             <p className="focusIntro">
-              {l === 'te' ? (
-                <>
-                  <strong>Prema, pelli</strong> vishayaallo sandehaalaa?{' '}
-                  <strong>Udyogam leda vyaapaaramlo</strong> aatankaalaa?{' '}
-                  <strong>Inti nirmaanam, Vastu, kutumba shaanti</strong> leda{' '}
-                  <strong>Graha Dosha nivarana</strong> gurinchi Pandith Srikanth Siddhanti garini
-                  sampradinchandi.
-                </>
-              ) : (
-                <>
-                  Consult Pandith Srikanth Siddhanti for Vedic guidance on{' '}
-                  <strong>love and marriage</strong>, obstacles in your{' '}
-                  <strong>career or business</strong>, <strong>home construction and Vastu</strong>,{' '}
-                  <strong>family harmony</strong> or traditional{' '}
-                  <strong>Graha Dosha remedies</strong>.
-                </>
-              )}
+              <strong>Prema, pelli</strong> vishayaallo sandehaalaa?{' '}
+              <strong>Udyogam leda vyaapaaramlo</strong> aatankaalaa?{' '}
+              <strong>Inti nirmaanam, Vastu, kutumba shaanti</strong> leda{' '}
+              <strong>Graha Dosha nivarana</strong> gurinchi <HighlightName /> garini
+              sampradinchandi.
             </p>
-            <ConsultationFee l={l} />
+            <ConsultationFee />
             <div className="actions">
-              <Link className="btn" href={'/' + l + '/book'}>
+              <Link className="btn" href={siteRoot + '/book'}>
                 <CalendarDays size={18} />
-                {l === 'en' ? 'Book Consultation' : 'Book Cheyandi'}
+                {pages.book[l]}
               </Link>
-              <Link className="btn secondary" href={'/' + l + '/services'}>
-                {l === 'en' ? 'View Services' : 'Sevalu Choodandi'} <ArrowRight size={18} />
+              <Link className="btn secondary" href={siteRoot + '/services'}>
+                {pages.services[l]} <ArrowRight size={18} />
               </Link>
             </div>
           </div>
@@ -174,7 +162,7 @@ export function Home({ l }: Props) {
         className="wrap featuredServices"
       >
         {focusAreas.map(([slug, label, Icon]) => (
-          <Link key={slug} href={'/' + l + '/services/' + slug}>
+          <Link key={slug} href={siteRoot + '/services/' + slug}>
             <Icon size={31} strokeWidth={1.45} aria-hidden />
             <span>{label[l]}</span>
           </Link>
@@ -183,7 +171,7 @@ export function Home({ l }: Props) {
       <ConsultationVideo l={l} />
       <div className="wrap quick">
         {quick.map(([href, name, desc], i) => (
-          <Link key={href} href={'/' + l + '/' + href}>
+          <Link key={href} href={siteRoot + '/' + href}>
             <QuickIcon i={i} />
             <span>
               {name[l]}
@@ -201,9 +189,7 @@ export function Home({ l }: Props) {
       <Reveal>
         <section className="wrap blockpad">
           <SectionTitle>
-            {l === 'en'
-              ? 'Dwadasa Rashi · Explore Your Zodiac Sign'
-              : 'Mee Rashi Phalalu Choodandi'}
+            {l === 'en' ? 'Explore Your Zodiac Sign' : 'Mee Rashi Phalalu Choodandi'}
           </SectionTitle>
           <Signs l={l} />
         </section>

@@ -1,10 +1,11 @@
+import { HighlightName } from '@/components/highlight-name'
 import Link from 'next/link'
 import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import { paths, details, metadata, schema } from '@/lib/seo'
 import { legal } from '@/content/info'
 import { services } from '@/content/services'
-import type { Lang } from '@/lib/business'
+import { siteLanguage, type Lang } from '@/lib/business'
 import {
   About,
   Faq,
@@ -26,7 +27,7 @@ async function parse({ params }: Params) {
   const { lang: l, slug } = await params
   const path = slug?.join('/') ?? ''
   if (!paths.includes(path) || l !== 'te') notFound()
-  return { l, path }
+  return { l: siteLanguage, path } as const
 }
 export async function generateMetadata(props: Params) {
   const { path, l } = await parse(props)
@@ -53,15 +54,25 @@ export default async function Page(props: Params) {
                 <Fragment key={c.url}>
                   {i > 0 && <span aria-hidden="true">/</span>}
                   {i === crumbs.length - 1 ? (
-                    <span>{c.name}</span>
+                    <span>
+                      <HighlightName>{c.name}</HighlightName>
+                    </span>
                   ) : (
-                    <Link href={new URL(c.url).pathname}>{c.name}</Link>
+                    <Link href={new URL(c.url).pathname}>
+                      <HighlightName>{c.name}</HighlightName>
+                    </Link>
                   )}
                 </Fragment>
               ))}
             </div>
-            <h1>{title}</h1>
-            {!info && <p>{description}</p>}
+            <h1>
+              <HighlightName>{title}</HighlightName>
+            </h1>
+            {!info && (
+              <p>
+                <HighlightName>{description}</HighlightName>
+              </p>
+            )}
           </div>
         </div>
       ) : (
@@ -107,7 +118,9 @@ export default async function Page(props: Params) {
           {info.map(([h, t]) => (
             <section key={h.en}>
               <h2>{h[l]}</h2>
-              <p>{t[l]}</p>
+              <p>
+                <HighlightName>{t[l]}</HighlightName>
+              </p>
             </section>
           ))}
         </div>

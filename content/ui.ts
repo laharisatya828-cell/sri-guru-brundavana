@@ -1,13 +1,13 @@
 import { business, pair as p } from '@/lib/business'
 export const pages = {
   '': p('Home', 'Home'),
-  about: p('About', 'Parichayam'),
-  services: p('Services', 'Sevalu'),
+  about: p('About', 'About'),
+  services: p('Our Services', 'Our Services'),
   horoscope: p('Horoscope', 'Rashi Phalalu'),
   panchangam: p('Panchangam', 'Panchangam'),
   contact: p('Contact', 'Contact'),
   gallery: p('Gallery', 'Gallery'),
-  book: p('Book Consultation', 'Book Cheyandi'),
+  book: p('Book Now', 'Book Now'),
   privacy: p('Privacy Policy', 'Privacy Policy'),
   terms: p('Terms & Conditions', 'Niyamaalu'),
 }
@@ -20,11 +20,11 @@ export const titles = {
   services: p('Astrology Services', 'Jyothishya Sevalu'),
   horoscope: p('Explore Your Horoscope', 'Mee Rashi Phalalu'),
   contact: p('Contact Us', 'Mammalni Sampradinchandi'),
-  book: p('Book a Consultation', 'Consultation Book Cheyandi'),
+  book: p('Book a Consultation', 'Book a Consultation'),
 }
 export const ui = {
   intro: p(
-    'Meet Pandith Srikanth Siddhanti in person for a Jatakam reading, marriage matching or guidance on choosing a Muhurtham.',
+    'Consult Pandith Srikanth Siddhanti in Hyderabad for a Vedic birth chart reading, marriage compatibility, Vastu or help choosing a Muhurtham.',
     'Jathakam, pelli ponthana leda shubha muhurtham kosam Pandith Srikanth Siddhanti garini neruga kalavandi.',
   ),
   about: p(
@@ -32,25 +32,25 @@ export const ui = {
     'Madeenaguda, Miyapur lo unna Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garini Telugu leda English lo sampradinchavachu. Aayana jathakam, hastha saamudrikam, botanaveli mudra, photo aadhaaramga mee prashnalanu parisheelisthaaru.',
   ),
   approach: p(
-    'A birth chart gives the conversation a starting point. Together you can explore how traditional interpretations relate to your circumstances, where they feel less relevant and which choices remain open to you.',
+    'During your consultation, you can ask how your birth chart relates to a decision you face. Pandith Srikanth Siddhanti explains the traditional interpretation and discusses your options with you.',
     'Mee janma kundali tho modalupetti, sampradaaya vivarana mee paristhithiki ekkada saripothundo, mee mundu unna avakaashaalu ento maatlaadukovachu.',
   ),
-  read: p('Read More', 'Inka Chadavandi'),
-  all: p('View All Services', 'Anni Sevalu'),
-  call: p('Call Now', 'Call Cheyandi'),
+  read: p('Read More', 'Read More'),
+  all: p('View All Services', 'All Services'),
+  call: p('Call Now', 'Call Now'),
   wa: p('WhatsApp', 'WhatsApp'),
-  book: p('Book Your Consultation', 'Consultation Book Cheyandi'),
-  via: p('Book via WhatsApp', 'WhatsApp lo Book Cheyandi'),
-  explore: p('Explore Our Services', 'Sevalu Choodandi'),
+  book: p('Book Your Consultation', 'Book a Consultation'),
+  via: p('Book via WhatsApp', 'Book via WhatsApp'),
+  explore: p('Explore Our Services', 'Our Services'),
   faq: p('Frequently Asked Questions', 'Tharachuga Adige Prashnalu'),
   related: p('Related Services', 'Sambandhitha Sevalu'),
-  enquire: p('Enquire on WhatsApp', 'WhatsApp lo Adagandi'),
+  enquire: p('Enquire on WhatsApp', 'Enquire on WhatsApp'),
   confirm: p(
-    'Your appointment is confirmed only when you agree on a time and meeting place directly with Pandith Srikanth Siddhanti.',
-    'Pandith Srikanth Siddhanti garitho meeru kalise time, place kharaaru chesukunna tharvaathe mee appointment confirm avuthundi.',
+    'Please confirm your appointment time and meeting place directly with Pandith Srikanth Siddhanti.',
+    'Pandith Srikanth Siddhanti garitho time, place kharaaru chesukunna tharvaathe mee appointment confirm avuthundi.',
   ),
   bring: p(
-    'If available, bring your birth date, time and place, along with any questions you want to discuss. Mention any uncertainty about the time.',
+    'Bring your date, time and place of birth if you know them, along with any questions. Let us know if your birth time is approximate.',
     'Veelaithe mee puttina date, time, place vivaraalatho paatu mee prashnalu theesukurandi. Time sarigga theliyakapothe aa vishayam cheppandi.',
   ),
 }
@@ -63,9 +63,9 @@ export const faq = [
     ),
   ],
   [
-    p('Where are consultations conducted?', 'Ekkada kalavaali?'),
+    p('Where do consultations take place?', 'Ekkada kalavaali?'),
     p(
-      'Consultations take place in person at Mythrinager Venkateshwara Swami Temple Arch, Near Triveni Talent School, House No. 5-194/A, Madeenaguda (Miyapur), Hyderabad.',
+      `We meet in person at ${business.name.en}, ${business.street.en}, Hyderabad.`,
       'Hyderabad lo Madeenaguda (Miyapur), Mythri Nagar Venkateshwara Swami Temple Arch, Triveni Talent School daggara, H.No. 5-194/A ki randi.',
     ),
   ],
@@ -81,7 +81,7 @@ export const faq = [
     p('How much is a consultation?', 'Consultation fee entha?'),
     p(
       `An in-person consultation costs ${business.consultationFee}. Call or message us on WhatsApp to arrange a time.`,
-      `Neruga consultation ki ${business.consultationFee} maatrame. Time confirm chesukovadaaniki call leda WhatsApp cheyandi.`,
+      `Neruga consultation fee ${business.consultationFee}. Meeku anuvaina time kosam call cheyandi leda WhatsApp lo message pampandi.`,
     ),
   ],
   [p('How do I confirm an appointment?', 'Appointment eppudu confirm avuthundi?'), ui.confirm],

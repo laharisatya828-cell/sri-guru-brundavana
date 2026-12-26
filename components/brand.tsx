@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { business, type Lang } from '@/lib/business'
+import { siteRoot, business, type Lang } from '@/lib/business'
 export function PitamMark() {
   return (
     <svg viewBox="-52 -52 104 104" aria-hidden="true">
@@ -28,7 +28,7 @@ export function PitamMark() {
 }
 export function Brand({ l }: { l: Lang }) {
   return (
-    <Link href={'/' + l} className="brand">
+    <Link href={siteRoot} className="brand">
       <PitamMark />
       <span>
         {business.shortName[l]}
@@ -73,14 +73,12 @@ export function VedicInvocation({ l }: { l: Lang }) {
   )
 }
 
-export function ConsultationFee({ l }: { l: Lang }) {
+export function ConsultationFee() {
   return (
     <div className="consultationFee">
-      {l === 'en' ? 'Consultation fee' : 'Consultation Fee'}
+      Consultation Fee
       <strong>
-        {l === 'en' ? 'Just ' : ''}
-        {business.consultationFee}
-        {l === 'te' ? ' maatrame' : ''}
+        {business.consultationFee} <span lang="te">మాత్రమే</span>
       </strong>
     </div>
   )

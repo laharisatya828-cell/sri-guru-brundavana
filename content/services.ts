@@ -47,7 +47,7 @@ export const services = [
       'Mee kundalilo bhaavaalu, raashulu, graha sthaanaalu ela kalusthaayo telusukondi.',
     ),
     p(
-      'The Lagna sets the starting point for the houses. Two people born on the same day can have different ascendants and different chart readings.',
+      'The Lagna, or rising sign, marks the first house of the birth chart. Two people born on the same day can have different ascendants and different chart readings.',
       'Lagnam modati bhaavaanni soochisthundi. Oke roju puttina iddariki time, place batti lagnam maaravachu.',
     ),
     p(
@@ -93,9 +93,9 @@ export const services = [
   ),
   service(
     'relationships',
-    p('Love & Marriage Problem Solutions', 'Prema & Pelli Samasyalu'),
+    p('Love and Marriage Guidance', 'Prema & Pelli Samasyalu'),
     p(
-      'Traditional Vedic guidance for love marriage obstacles, delayed marriage, and relationship harmony.',
+      'Discuss marriage delays, family concerns about your choice of partner or challenges in your relationship.',
       'Prema vivaahamlo aatankaalu, pelli aalasyam, daampathya jeevitham gurinchi maatlaadandi.',
     ),
     p(
@@ -119,13 +119,13 @@ export const services = [
   ),
   service(
     'career',
-    p('Job & Career Problem Solutions', 'Udyogam & Career'),
+    p('Career Guidance', 'Udyogam & Career'),
     p(
-      'Overcome job delays, career stagnation, and workplace obstacles with traditional chart insights.',
+      'Discuss a difficult job search, a career change or challenges at work through a Vedic birth chart reading.',
       'Udyogam raavadamlo aalasyam, career lo edugudala, office lo ibbandula gurinchi charchinchandi.',
     ),
     p(
-      'The tenth house traditionally relates to work and public responsibilities. Reading it alongside your interests can help frame questions for a mentor.',
+      'In Vedic astrology, the tenth house relates to work and public responsibilities. Your consultation can focus on how these themes relate to your interests and the roles you are considering.',
       'Padava bhaavam pani, baadhyathalaku sambandhinchindi. Mee skills, chaduvu, avakaashaala gurinchi kooda maatlaadukovachu.',
     ),
     p('Study paths|Changing roles|Work preferences', 'Chaduvu|Job maarpu|Meeku nachina pani'),
@@ -145,7 +145,7 @@ export const services = [
       'Kottha business, partnership leda vyaapaaramlo maarpu gurinchi maatlaadandi.',
     ),
     p(
-      'Readings may connect the seventh house of partnerships with the tenth house of occupation and customary timing practices.',
+      'A business reading considers the seventh house of partnerships and the tenth house of work. You can ask about choosing a partner or planning a launch.',
       'Bhaagaswaamyaalaku yedava bhaavam, paniki padava bhaavam ela sambandhisthaayo choosthaaru. Mee business plan kooda mukhyam.',
     ),
     p(
@@ -243,9 +243,9 @@ export const services = [
   ),
   service(
     'vastu',
-    p('Home Construction & Vastu Solutions', 'Inti Nirmaanam & Vastu'),
+    p('Home Construction and Vastu', 'Inti Nirmaanam & Vastu'),
     p(
-      'Resolve home construction delays, plot selection doubts, and Vastu imbalances for peace at home.',
+      'Discuss plot selection, room layouts and construction delays with reference to traditional Vastu principles.',
       'Illu kattadamlo aalasyam, plot empika, Vastu sandehaala gurinchi maatlaadandi.',
     ),
     p(
@@ -280,7 +280,7 @@ export const services = [
     ),
     p('Ceremony type|Event location|Possible dates', 'Kaaryakramam|Jarige ooru|Anuvaina dates'),
     p(
-      'Bring the city, date range and venue constraints.',
+      'Share the event location, possible dates and any restrictions at the venue.',
       'Ooru, dates, venue timings theesukurandi.',
     ),
     p('Does the event city matter?', 'Kaaryakramam jarige ooru mukhyamaa?'),
@@ -294,7 +294,7 @@ export const services = [
     'graha-dosha',
     p('Graha Dosha Analysis', 'Graha Dosha Vishleshana'),
     p(
-      'Understand a chart combination you have heard about in its wider context.',
+      'Ask what a particular planetary combination means in the context of your full birth chart.',
       'Meeru vinna graha dosham gurinchi mee mottham jathakamlo daani artham telusukondi.',
     ),
     p(
@@ -338,7 +338,7 @@ export const services = [
   ),
   service(
     'personal-horoscope',
-    p('Personalized Horoscope Reading', 'Mee Vyaktigatha Jathakam'),
+    p('Personalised Horoscope Reading', 'Mee Vyaktigatha Jathakam'),
     p(
       'Look beyond a general sign description with a reading focused on your own questions.',
       'Mee puttina vivaraala aadhaaramga mee prashnalaku sambandhinchina jathaka vishayaalu telusukondi.',

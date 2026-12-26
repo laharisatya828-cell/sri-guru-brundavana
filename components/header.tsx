@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, X, ChevronDown, CalendarDays } from 'lucide-react'
 import { Brand } from './brand'
 import { pages, type Route } from '@/content/ui'
-import type { Lang } from '@/lib/business'
+import { siteRoot, type Lang } from '@/lib/business'
 const menu = ['', 'about', 'services', 'horoscope', 'panchangam', 'contact'] satisfies Route[]
 type Props = { l: Lang; items: { slug: string; name: string }[] }
 export default function Header({ l, items }: Props) {
@@ -42,7 +42,7 @@ function Navigation({ l, items }: Props) {
     }
   }, [open])
   const links = menu.map((k) => {
-    const href = '/' + l + (k ? '/' + k : '')
+    const href = siteRoot + (k ? '/' + k : '')
     return k === 'services' ? (
       <div key={k} className="serviceMenu">
         <button
@@ -56,7 +56,7 @@ function Navigation({ l, items }: Props) {
         {open && (
           <div className="flyout" onClick={() => setOpen(false)}>
             <Link className="wide" href={href}>
-              {l === 'en' ? 'All Services' : 'Anni Sevalu'} →
+              All Services →
             </Link>
             {items.map((s) => (
               <Link key={s.slug} href={href + '/' + s.slug}>
@@ -73,7 +73,7 @@ function Navigation({ l, items }: Props) {
     )
   })
   const book = (
-    <Link className="btn compact" href={'/' + l + '/book'}>
+    <Link className="btn compact" href={siteRoot + '/book'}>
       <CalendarDays size={17} />
       {pages.book[l]}
     </Link>
@@ -113,7 +113,7 @@ function Navigation({ l, items }: Props) {
             </button>
           </div>
           {([...menu, 'gallery'] as Route[]).map((k) => (
-            <Link key={k} href={'/' + l + (k ? '/' + k : '')}>
+            <Link key={k} href={siteRoot + (k ? '/' + k : '')}>
               {pages[k][l]}
             </Link>
           ))}

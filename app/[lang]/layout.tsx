@@ -6,19 +6,27 @@ import { Welcome } from '@/components/welcome'
 import { AddressBar } from '@/components/address-bar'
 import Header from '@/components/header'
 import { Brand, WA } from '@/components/brand'
-import { business, phone, whatsapp, mapEmbed, mapSearch } from '@/lib/business'
+import {
+  siteLanguage,
+  siteRoot,
+  business,
+  phone,
+  whatsapp,
+  mapEmbed,
+  mapSearch,
+} from '@/lib/business'
 import { services } from '@/content/services'
 import { pages, routes, ui } from '@/content/ui'
 export function generateStaticParams() {
   return [{ lang: 'te' }]
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const l = 'te'
+  const l = siteLanguage
   return (
     <html lang="te-Latn-IN">
       <body>
         <a className="skip" href="#main">
-          Main content ki vellandi
+          Skip to main content
         </a>
         <Welcome l={l} />
         <Header l={l} items={services.map((s) => ({ slug: s.slug, name: s.name[l] }))} />
@@ -38,12 +46,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 rel="noopener noreferrer"
               >
                 <MapPin aria-hidden size={18} />
-                Google Maps lo choodandi
+                View on Google Maps
               </a>
             </div>
             <iframe
               className="footerMap"
-              title="Miyapur lo maa peetham location"
+              title="Sri Guru Brundavana Jyothishyapitam in Miyapur, Hyderabad"
               src={mapEmbed()}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -52,7 +60,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footerLinks">
             {routes.slice(1).map((r) => (
-              <Link href={'/' + l + '/' + r} key={r}>
+              <Link href={siteRoot + '/' + r} key={r}>
                 {pages[r][l]}
               </Link>
             ))}

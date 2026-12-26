@@ -1,4 +1,7 @@
 export type Lang = 'en' | 'te'
+// Keep existing links and bookmarks independent of the published language.
+export const siteRoot = '/te'
+export const siteLanguage = 'te' satisfies Lang
 export type Pair = { en: string; te: string }
 export const pair = (en: string, te: string): Pair => ({ en, te })
 export const business = {
@@ -8,7 +11,7 @@ export const business = {
   astrologer: pair('Pandith Srikanth Siddhanti', 'Pandith Srikanth Siddhanti'),
   shortAstrologer: pair('Srikanth Siddhanti', 'Srikanth Siddhanti'),
   street: pair(
-    'Mythrinager Venkateshwara Swami Temple Arch, Near Triveni Talent School, House No. 5-194/A, Madeenaguda (Miyapur)',
+    'Mythri Nagar Venkateshwara Swami Temple Arch, near Triveni Talent School, House No. 5-194/A, Madeenaguda (Miyapur)',
     'Mythri Nagar Venkateshwara Swami Temple Arch, Triveni Talent School daggara, H.No. 5-194/A, Madeenaguda (Miyapur)',
   ),
   city: pair('Hyderabad', 'Hyderabad'),

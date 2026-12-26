@@ -5,7 +5,7 @@ export const legal = {
     [
       p('Enquiries and WhatsApp', 'Mee Enquiry & WhatsApp'),
       p(
-        'Your enquiry is prepared in this browser. Continuing opens an external WhatsApp URL containing the details you enter, which may remain in browser history. WhatsApp processes the link under its own privacy terms. Send the message there to share it with Sri Guru Brundavana Jyothishyapitam for appointment coordination. Avoid sensitive information.',
+        'Your browser creates a WhatsApp link with the details you enter. The link may remain in your browser history. WhatsApp processes it under its own privacy terms. Sri Guru Brundavana Jyothishyapitam receives your enquiry when you send the message in WhatsApp. Please leave out sensitive information.',
         'Mee vivaraalatho ee browser lone message ready avuthundi. WhatsApp link lo aa vivaraalu untaayi. Aa link mee browser history lo undavachu. WhatsApp privacy rules varthisthaayi. Meeru send chesthene appointment kosam Sri Guru Brundavana Jyothishyapitam ki message velthundi. Sensitive details pampakandi.',
       ),
     ],
@@ -36,7 +36,7 @@ export const legal = {
     [
       p('Before visiting', 'Vache Mundu'),
       p(
-        'Confirm charges, directions and any changes directly. Enquiries do not take payment or reserve a slot. Only share information you have permission to use.',
+        'Check the fee and directions with us before your visit. Sending an enquiry does not reserve a time or take a payment. Only share information you have permission to use.',
         'Fee, daari, maarpulu nerugaa confirm chesukondi. Enquiry pampithe payment jaragadu, slot reserve kaadu. Meeku anumathi unna vivaraalu maatrame panchukondi.',
       ),
     ],

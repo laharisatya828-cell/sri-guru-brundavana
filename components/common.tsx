@@ -1,3 +1,4 @@
+import { HighlightName } from '@/components/highlight-name'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AddressBar } from './address-bar'
@@ -10,7 +11,16 @@ import {
   MessageCircle,
   ClipboardList,
 } from 'lucide-react'
-import { type Lang, mapSearch, phone, whatsapp, business, enquiry, pair as p } from '@/lib/business'
+import {
+  siteRoot,
+  type Lang,
+  mapSearch,
+  phone,
+  whatsapp,
+  business,
+  enquiry,
+  pair as p,
+} from '@/lib/business'
 import { pages, ui, faq } from '@/content/ui'
 import { services, type Service } from '@/content/services'
 import { WA, Halo, Divider, ConsultationFee } from './brand'
@@ -77,10 +87,9 @@ export function CTA({ l }: Props) {
           </span>
         </div>
         <h2>{ui.book[l]}</h2>
-        <ConsultationFee l={l} />
+        <ConsultationFee />
         <p>
-          {business.astrologer[l]} · {business.type[l]} ·{' '}
-          {business.languages.map((v) => v[l]).join(' / ')}
+          <HighlightName /> · {business.type[l]} · {business.languages.map((v) => v[l]).join(' / ')}
         </p>
         <ContactButtons l={l} />
       </div>
@@ -105,7 +114,9 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
             sizes="(max-width: 760px) 80vw, 440px"
           />
           <div className="portraitCaption">
-            <span>{business.astrologer[l]}</span>
+            <span>
+              <HighlightName />
+            </span>
           </div>
         </div>
       </div>
@@ -113,39 +124,45 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
         <div className="eyebrow">{l === 'en' ? 'About the Pitam' : 'Maa Peetham Gurinchi'}</div>
         <h2>{business.name[l]}</h2>
         <div className="aboutLeadBadge">
-          <span>{business.astrologer[l]}</span>
+          <span>
+            <HighlightName />
+          </span>
           <span aria-hidden="true">·</span>
           <span>{business.city[l]}</span>
         </div>
         <div className="vedicStats">
           <div className="vedicStat">
-            <strong>25+ {l === 'en' ? 'Years' : 'Yella'}</strong>
-            <span>{l === 'en' ? 'Vedic Jyothishya Experience' : 'Veda Jyothishya Anubhavam'}</span>
+            <strong>25+ Years</strong>
+            <span>of Vedic Astrology Practice</span>
           </div>
           <div className="vedicStat">
             <strong>50,000+</strong>
-            <span>{l === 'en' ? 'People Guided' : 'Mandiki Maargadarshanam'}</span>
+            <span>People Guided</span>
           </div>
         </div>
-        <p>{ui.about[l]}</p>
-        <p>{ui.approach[l]}</p>
+        <p>
+          <HighlightName>{ui.about[l]}</HighlightName>
+        </p>
+        <p>
+          <HighlightName>{ui.approach[l]}</HighlightName>
+        </p>
         {full ? (
           <>
             <p>{ui.bring[l]}</p>
             <div className="actions">
-              <Link className="btn" href={'/' + l + '/book'}>
+              <Link className="btn" href={siteRoot + '/book'}>
                 {pages.book[l]}
               </Link>
-              <Link className="textlink" href={'/' + l + '/gallery'}>
+              <Link className="textlink" href={siteRoot + '/gallery'}>
                 {pages.gallery[l]} <ArrowRight size={18} />
               </Link>
             </div>
           </>
         ) : (
-          <Link className="textlink" href={'/' + l + '/about'}>
-            {l === 'en'
-              ? 'Read More About Pandith Srikanth Siddhanti'
-              : 'Siddhanti gari gurinchi inka chadavandi'}{' '}
+          <Link className="textlink" href={siteRoot + '/about'}>
+            <span>
+              About <HighlightName />
+            </span>
             <ArrowRight size={18} />
           </Link>
         )}
@@ -161,11 +178,13 @@ export function SacredGuidance({ l }: Props) {
           <div className="eyebrow">
             {l === 'en' ? 'Traditional Vedic Guidance' : 'Veda Jyothishya Maargadarshanam'}
           </div>
-          <h2>{l === 'en' ? 'Visiting the Pitam' : 'Peethaniki Ela Raavaali?'}</h2>
+          <h2>{l === 'en' ? 'Plan Your Visit' : 'Peethaniki Ela Raavaali?'}</h2>
           <p>
-            {l === 'en'
-              ? 'Before travelling to Miyapur, call or send a WhatsApp message to agree on a time and session length with Pandith Srikanth Siddhanti. If you are unsure of your birth time, mention that when you enquire.'
-              : 'Miyapur ki bayaludere mundu Pandith Srikanth Siddhanti gariki call leda WhatsApp chesi time confirm chesukondi. Mee puttina time sarigga theliyakapothe munde cheppandi.'}
+            <HighlightName>
+              {l === 'en'
+                ? 'Before visiting Miyapur, call or message us on WhatsApp to confirm your appointment and ask how long the consultation will take. Let us know if you are unsure of your birth time.'
+                : 'Miyapur ki bayaludere mundu Pandith Srikanth Siddhanti gariki call leda WhatsApp chesi time confirm chesukondi. Mee puttina time sarigga theliyakapothe munde cheppandi.'}
+            </HighlightName>
           </p>
           <AddressBar l={l} />
           <ContactButtons l={l} />
@@ -198,7 +217,7 @@ export function Cards({ l, list = services }: { list?: Service[] } & Props) {
     <div className="cards">
       {list.map((s) => (
         <article className="card" key={s.slug}>
-          <Link href={'/' + l + '/services/' + s.slug}>
+          <Link href={siteRoot + '/services/' + s.slug}>
             <div className="crop">
               <Art id={services.indexOf(s)} l={l} />
             </div>
@@ -241,13 +260,13 @@ export function Process({ l }: Props) {
               {
                 [
                   p(
-                    'Call or message on WhatsApp.',
+                    'Call us or send a WhatsApp message.',
                     'Call cheyandi leda WhatsApp lo message pampandi.',
                   ),
-                  p('Discuss what you’d like to explore.', 'Mee sandehaalu cheppandi.'),
-                  p('Confirm a suitable time and place.', 'Kalise time, place confirm chesukondi.'),
+                  p('Tell us what you’d like to discuss.', 'Mee sandehaalu cheppandi.'),
+                  p('Confirm your appointment time.', 'Kalise time, place confirm chesukondi.'),
                   p(
-                    'Meet in person at Sri Guru Brundavana Jyothishyapitam, Madeenaguda (Miyapur), Hyderabad.',
+                    'Visit us in Madeenaguda, Miyapur.',
                     'Hyderabad, Madeenaguda (Miyapur) lo Sri Guru Brundavana Jyothishyapitam ki randi.',
                   ),
                 ][i][l]
@@ -279,9 +298,9 @@ export function ServicePage({ s, l }: Props & { s: Service }) {
           <p>
             {ui.bring[l]} {s.bring[l]}
           </p>
-          <Link className="btn" href={'/' + l + '/book#' + s.slug}>
+          <Link className="btn" href={siteRoot + '/book#' + s.slug}>
             <CalendarDays size={18} />
-            {ui.book[l]}
+            {pages.book[l]}
           </Link>
           <ContactButtons l={l} topic={s.name[l]} />
         </div>
@@ -324,7 +343,9 @@ export function Gallery({ l, photos }: Props & { photos?: { src: string; alt: st
           </div>
         ))}
       </div>
-      <h2 className="mt-12">{l === 'en' ? 'Illustrative collection' : 'Sampradaaya Chitraalu'}</h2>
+      <h2 className="mt-12">
+        {l === 'en' ? 'Vedic Art and Architecture' : 'Sampradaaya Chitraalu'}
+      </h2>
       <p>
         {l === 'en'
           ? 'These illustrations show traditional Vedic objects, sacred geometry, and temple architecture.'
@@ -357,7 +378,7 @@ export function Details({ l }: Props) {
     <div>
       <h2>{business.name[l]}</h2>
       <p>
-        {l === 'en' ? 'Astrologer' : 'Jyothishyulu'} · {business.astrologer[l]}
+        {l === 'en' ? 'Astrologer' : 'Jyothishyulu'} · <HighlightName />
       </p>
       <AddressBar l={l} />
       <p className="contactRow">
@@ -368,9 +389,11 @@ export function Details({ l }: Props) {
       </p>
       <ContactButtons l={l} />
       <a className="textlink" href={mapSearch}>
-        {l === 'en' ? 'Search on Google Maps' : 'Google Maps lo choodandi'} <ArrowRight size={16} />
+        View on Google Maps <ArrowRight size={16} />
       </a>
-      <p>{ui.confirm[l]}</p>
+      <p>
+        <HighlightName>{ui.confirm[l]}</HighlightName>
+      </p>
     </div>
   )
 }

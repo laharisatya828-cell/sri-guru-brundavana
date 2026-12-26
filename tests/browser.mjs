@@ -42,7 +42,7 @@ try {
     assert(html.includes('application/ld+json'), path)
     assert(path.startsWith('/te'), path)
     assert(html.includes('lang="te-Latn-IN"'), path)
-    assert.doesNotMatch(html, /\p{Script=Telugu}/u, path)
+    assert.doesNotMatch(html.replaceAll('మాత్రమే', ''), /\p{Script=Telugu}/u, path)
     assert(!html.includes('class="language"'), path)
     for (const [, href] of html.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
       if (href === '/videos/jyothishya.mp4') {
@@ -76,7 +76,29 @@ try {
         /5-194\/A, Madeenaguda \(Miyapur\), Hyderabad, Telangana, India/,
         path,
       )
-      assert.doesNotMatch(await page.locator('body').innerText(), /\p{Script=Telugu}/u, path)
+      if (key === '/book' || key === '/contact') await page.locator('form').waitFor()
+      const name = 'Pandith Srikanth Siddhanti'
+      const mentions = await page.locator('main').evaluate((main, name) => {
+        const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+        let count = 0
+        while (walker.nextNode()) {
+          const node = walker.currentNode
+          if (node.parentElement.closest('script') || !node.textContent.includes(name)) continue
+          if (!node.parentElement.closest('.astrologerName')) return -1
+          count++
+        }
+        return count
+      }, name)
+      assert(mentions > 0, path + ' should highlight every mention of the astrologer')
+      const fees = await page.locator('.consultationFee strong').allTextContents()
+      assert(fees.length > 0 && fees.every((fee) => fee === '₹499 మాత్రమే'), path)
+      assert.equal(await page.locator('.consultationFee span[lang="te"]').count(), fees.length)
+      assert.equal(await page.locator('.navActions .btn').textContent(), 'Book Now')
+      assert.doesNotMatch(
+        (await page.locator('body').innerText()).replaceAll('మాత్రమే', ''),
+        /\p{Script=Telugu}|\b(Book Cheyandi|Sevalu Choodandi|499 maatrame)\b/iu,
+        path,
+      )
       if (key === '/panchangam') await page.locator('.calendarNav button').first().waitFor()
       assert.doesNotMatch(
         await page.locator('body').innerText(),
@@ -130,6 +152,13 @@ try {
     )
     await visit('/' + l)
     assert.equal(await page.locator('.featuredServices a').count(), 6)
+    assert.deepEqual(
+      (await page.locator('.hero .actions a').allTextContents()).map((s) => s.trim()),
+      ['Book Now', 'Our Services'],
+    )
+    assert.equal(await page.locator('video track[default]').getAttribute('srclang'), 'te-Latn-IN')
+    assert.equal(await page.locator('.hero h1').innerText(), 'Mee Jeevithaniki Veda Jyothi')
+    assert.match(await page.locator('.focusIntro').innerText(), /sampradinchandi/)
     await page.locator('.daily dd').first().waitFor()
     assert.equal(await page.locator('.daily dd').count(), 4)
     await page.locator('.navActions .menuButton').click()
@@ -142,7 +171,7 @@ try {
     await page.locator('form button').click()
     await page.locator('form [role=alert]').first().waitFor()
     assert((await page.locator('form [role=alert]').count()) >= 4)
-    await page.fill('[name=name]', l === 'te' ? 'పరీక్ష పేరు' : 'Test Person')
+    await page.fill('[name=name]', 'Test Person')
     await page.fill('[name=phone]', '9876543210')
     await page.selectOption('[name=service]', { index: 2 })
     await page.fill('[name=date]', '2099-02-28')

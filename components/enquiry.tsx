@@ -1,4 +1,5 @@
 'use client'
+import { HighlightName } from '@/components/highlight-name'
 import { useEffect, useSyncExternalStore } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -24,7 +25,7 @@ export function EnquiryForm({
     setError,
   } = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema(l, options)),
-    defaultValues: { language: business.languages[l === 'te' ? 0 : 1][l] },
+    defaultValues: { language: business.languages[0][l] },
   })
   useEffect(() => {
     const selectTopic = () => {
@@ -53,14 +54,14 @@ export function EnquiryForm({
       <h2>{l === 'en' ? 'Consultation Enquiry' : 'Mee Consultation Vivaraalu'}</h2>
       <p>
         {l === 'en'
-          ? 'Opens WhatsApp with a draft. Review and send it there.'
+          ? 'Review and send your enquiry in WhatsApp. Sending a message does not reserve a time.'
           : 'WhatsApp lo draft open avuthundi. Vivaraalu sari choosi send cheyandi. '}{' '}
-        {ui.confirm[l]}
+        <HighlightName>{ui.confirm[l]}</HighlightName>
       </p>
-      <ConsultationFee l={l} />
+      <ConsultationFee />
       <p className="visitNote">
         {l === 'en'
-          ? 'In person in Miyapur, Hyderabad. Choose a preferred time. Ask about session length before confirming.'
+          ? 'Consultations take place in person in Miyapur, Hyderabad. Choose your preferred date and time below.'
           : 'Neruga kalavadaaniki meeku anuvaina time enchukondi. Consultation entha sepu untundo munduga adagandi.'}
       </p>
       <div className="fields">

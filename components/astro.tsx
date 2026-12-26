@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { type Lang, business, localized } from '@/lib/business'
+import { siteRoot, type Lang, business, localized } from '@/lib/business'
 import type { Week } from '@/lib/panchangam'
 import { labels } from '@/content/calendar'
 
@@ -63,13 +63,13 @@ function useWeek() {
 function WeekStatus({ error, retry }: { error: boolean; retry: () => void }) {
   return error ? (
     <p role="alert">
-      Panchangam load kaaledu.{' '}
+      We couldn’t load the Panchangam.{' '}
       <button type="button" className="textlink" onClick={retry}>
-        Malli try cheyandi
+        Try again
       </button>
     </p>
   ) : (
-    <p role="status">Panchangam load avuthondi…</p>
+    <p role="status">Loading the Panchangam…</p>
   )
 }
 function Values({ rows }: { rows: string[][] }) {
@@ -111,8 +111,8 @@ export function DailyPanchangam({ l }: Props) {
           ))}
         </dl>
       )}
-      <Link className="textlink" href={'/' + l + '/panchangam'}>
-        {l === 'en' ? 'Full Panchangam' : 'Poorthi Panchangam'} →
+      <Link className="textlink" href={siteRoot + '/panchangam'}>
+        View 7-Day Panchangam →
       </Link>
     </section>
   )
@@ -134,7 +134,7 @@ export function Calendar({ l }: Props) {
   return (
     <section className="paper">
       <h2>{business.city[l]}</h2>
-      <div className="calendarNav" role="group" aria-label="Roju enchukondi">
+      <div className="calendarNav" role="group" aria-label="Choose a date">
         {week.days.map(({ date }, i) => {
           const d = new Date(date + 'T12:00:00Z')
           return (
@@ -146,7 +146,7 @@ export function Calendar({ l }: Props) {
             >
               <span>
                 {i === 0
-                  ? 'Ee roju'
+                  ? 'Today'
                   : d.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'short' })}
               </span>
               <time dateTime={date}>
@@ -161,16 +161,16 @@ export function Calendar({ l }: Props) {
       {day.values.length ? (
         <Values rows={rows} />
       ) : (
-        <p role="alert">Ee rojuki vivaraalu andubaatulo levu.</p>
+        <p role="alert">Details are unavailable for this date.</p>
       )}
       {day.source && <p>{day.source}</p>}
       <small>
-        Sooryodayaaniki Lahiri ayanaamshamtho lekkinchina sumaaru viluvalu ivi. Sampradaayaanni
-        batti thedaalu undavachu.
+        Ee vivaraalu Hyderabad lo sooryodayam samayaaniki Lahiri ayanaamshamtho lekkinchinavi.
+        Sampradaayaanni batti thedaalu undavachu.
       </small>
       <div>
-        <Link className="textlink" href={'/' + l + '/services/muhurtham'}>
-          Mee muhurtham gurinchi adagandi →
+        <Link className="textlink" href={siteRoot + '/services/muhurtham'}>
+          Muhurtham Consultation →
         </Link>
       </div>
     </section>

@@ -1,4 +1,5 @@
 'use client'
+import { HighlightName } from '@/components/highlight-name'
 import { animate } from 'motion/mini'
 import { useEffect, useRef, useState } from 'react'
 import { Plus, Minus } from 'lucide-react'
@@ -40,7 +41,9 @@ export function Accordion({ rows }: { rows: string[][] }) {
           </h3>
           <div className="answer" aria-hidden={index !== i}>
             <div className="overflow-hidden">
-              <p>{a}</p>
+              <p>
+                <HighlightName>{a}</HighlightName>
+              </p>
             </div>
           </div>
         </section>
