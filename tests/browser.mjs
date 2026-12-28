@@ -27,7 +27,7 @@ const resize = async (width) => {
 try {
   const xml = await (await page.request.get('/sitemap.xml')).text()
   const routes = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => new URL(m[1]).pathname)
-  assert.equal(routes.length, 24)
+  assert.equal(routes.length, 56)
   const links = new Set()
   for (const path of routes) {
     const r = await page.request.get(path)
@@ -40,10 +40,11 @@ try {
     assert.equal(html.split('<h1').length, 2, path)
     assert(html.includes('rel="canonical"'), path)
     assert(html.includes('application/ld+json'), path)
-    assert(path.startsWith('/te'), path)
-    assert(html.includes('lang="te-Latn-IN"'), path)
-    assert.doesNotMatch(html.replaceAll('మాత్రమే', ''), /\p{Script=Telugu}/u, path)
-    assert(!html.includes('class="language"'), path)
+    const lang = path.split('/')[1]
+    assert(['en', 'te'].includes(lang))
+    assert(html.includes('lang="' + lang + '-IN"'), path)
+    assert(html.includes('class="language"'), path)
+    assert(html.includes('hrefLang="en-IN"') || html.includes('hreflang="en-IN"'), path)
     for (const [, href] of html.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
       if (href === '/videos/jyothishya.mp4') {
         const video = await page.request.head(href)
@@ -61,23 +62,25 @@ try {
     [],
   )
   console.log('Crawled', routes.length, 'pages and checked', links.size, 'internal paths')
-  {
-    const l = 'te'
+  for (const l of ['en', 'te']) {
     const keys = routes
       .filter((path) => path.startsWith('/' + l + '/') || path === '/' + l)
       .map((path) => path.slice(3))
     for (const key of keys) {
+      if (process.env.INTERACTIONS_ONLY) continue
       const path = '/' + l + key
       await visit(path)
       const address = page.locator('.footerVisit address')
       assert.equal(await address.count(), 1, path)
       assert.match(
         await address.innerText(),
-        /5-194\/A, Madeenaguda \(Miyapur\), Hyderabad, Telangana, India/,
+        l === 'te'
+          ? /5-194\/A, మదీనాగూడ/
+          : /5-194\/A, Madeenaguda \(Miyapur\), Hyderabad, Telangana, India/,
         path,
       )
       if (key === '/book' || key === '/contact') await page.locator('form').waitFor()
-      const name = 'Pandith Srikanth Siddhanti'
+      const name = l === 'en' ? 'Pandith Srikanth Siddhanti' : 'పండిట్ శ్రీకాంత్ సిద్ధాంతి'
       const mentions = await page.locator('main').evaluate((main, name) => {
         const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
         let count = 0
@@ -90,24 +93,54 @@ try {
         return count
       }, name)
       assert(mentions > 0, path + ' should highlight every mention of the astrologer')
-      const fees = await page.locator('.consultationFee strong').allTextContents()
-      assert(fees.length > 0 && fees.every((fee) => fee === '₹499 మాత్రమే'), path)
-      assert.equal(await page.locator('.consultationFee span[lang="te"]').count(), fees.length)
-      assert.equal(await page.locator('.navActions .btn').textContent(), 'Book Now')
-      assert.doesNotMatch(
-        (await page.locator('body').innerText()).replaceAll('మాత్రమే', ''),
-        /\p{Script=Telugu}|\b(Book Cheyandi|Sevalu Choodandi|499 maatrame)\b/iu,
+      const hasClosingSection = !['/book', '/contact'].includes(key)
+      const expectedFee = l === 'en' ? '₹499 only' : '₹499 మాత్రమే'
+      assert.deepEqual(
+        await page.locator('.cta .consultationFee strong').allTextContents(),
+        hasClosingSection ? [expectedFee] : [],
         path,
       )
+      const feeCount = await page.locator('body').evaluate((body) => {
+        const copy = body.cloneNode(true)
+        copy.querySelectorAll('script,style,.cta .consultationFee').forEach((node) => node.remove())
+        return (copy.textContent.match(/₹\s*499|consultation fee|రుసుము/gi) || []).length
+      })
+      assert.equal(feeCount, 0, path)
+      const bookLabel = l === 'en' ? 'Book Your Slot' : 'మీ స్లాట్ బుక్ చేయండి'
+      const bookLinks = await page
+        .locator('a[href="/' + l + '/book"],a[href^="/' + l + '/book#"]')
+        .allTextContents()
+      assert(
+        bookLinks.length >= 3 && bookLinks.every((label) => label.trim() === bookLabel),
+        path + ' booking labels',
+      )
+      assert.equal(
+        await page.locator('.language').getAttribute('href'),
+        (l === 'en' ? '/te' : '/en') + key,
+      )
+      if (l === 'te') assert.match(await page.locator('main').innerText(), /\p{Script=Telugu}/u)
       if (key === '/panchangam') await page.locator('.calendarNav button').first().waitFor()
       assert.doesNotMatch(
         await page.locator('body').innerText(),
         /\bIST\b|India(n)? (Standard )?Tim(e|ing)|Astro Tools|Vyaasaalu/i,
         path,
       )
-      for (const width of [320, 375, 390, 760, 768, 1024, 1161, 1280, 1440, 1920]) {
+      for (const width of [
+        320, 360, 375, 390, 414, 430, 760, 761, 768, 1024, 1161, 1280, 1321, 1440, 1920,
+      ]) {
         await resize(width)
         const overflow = await page.evaluate(() => {
+          const clipped = [...document.querySelectorAll('.btn,.consultationFee')].find((el) => {
+            const box = el.getBoundingClientRect()
+            return (
+              box.width > 0 &&
+              (box.left < -1 ||
+                box.right > innerWidth + 1 ||
+                (box.height < 44 && el.matches('.btn')) ||
+                el.scrollWidth > el.clientWidth + 1)
+            )
+          })
+          if (clipped) return 'Clipped or undersized control ' + clipped.textContent
           if (document.documentElement.scrollWidth <= innerWidth + 1) return ''
           return (
             [...document.querySelectorAll('body *')]
@@ -151,21 +184,55 @@ try {
       () => document.querySelector('select[name=service]')?.selectedIndex === 2,
     )
     await visit('/' + l)
-    assert.deepEqual(await page.locator('.featuredServices a span').allTextContents(), [
-      'Love & Marriage',
-      'Job & Career',
-      'Business',
-      'Home & Vastu',
-      'Family Harmony',
-      'Graha Dosha Nivarana',
-    ])
-    assert.match(await page.locator('.consultationDetails').innerText(), /Direct Consultation/)
-    assert.match(
-      await page
-        .locator('.aboutHighlight .eyebrow')
-        .evaluate((el) => getComputedStyle(el, '::after').backgroundImage),
-      /radial-gradient/,
+    assert.deepEqual(
+      await page.locator('.readingCard h3').allTextContents(),
+      l === 'te'
+        ? ['ప్రేమ, వివాహం', 'ఉద్యోగం', 'వ్యాపారం', 'ఇల్లు, వాస్తు', 'కుటుంబ శాంతి', 'గ్రహ దోష నివారణ']
+        : [
+            'Love & Marriage',
+            'Job & Career',
+            'Business',
+            'Home & Vastu',
+            'Family Harmony',
+            'Graha Dosha Nivarana',
+          ],
     )
+    assert.match(
+      await page.locator('.consultationDetails').innerText(),
+      /Direct Consultation|ప్రత్యక్ష సంప్రదింపు/,
+    )
+    assert.deepEqual(
+      await page
+        .locator('main > *')
+        .evaluateAll((els) =>
+          els
+            .filter(
+              (x) =>
+                x.tagName !== 'SCRIPT' &&
+                x.matches(
+                  '.hero,.concernGrid,.consultationVideo,.originalServices,.meetAstrologer,.spiritualBand,.homeRashi',
+                ),
+            )
+            .map((x) => x.className.split(' ').filter((c) => !['wrap', 'blockpad'].includes(c))[0]),
+        ),
+      [
+        'hero',
+        'concernGrid',
+        'consultationVideo',
+        'originalServices',
+        'meetAstrologer',
+        'spiritualBand',
+        'homeRashi',
+      ],
+    )
+    assert.deepEqual(
+      await page
+        .locator('.readingCard a:first-child')
+        .evaluateAll((links) => links.map((link) => link.pathname.split('/').at(-1))),
+      ['relationships', 'career', 'business', 'vastu', 'family', 'graha-dosha'],
+    )
+    assert.equal(await page.locator('.aboutHighlight').count(), 1)
+    assert.equal(await page.locator('.vedicStats').count(), 0)
     assert(
       await page.locator('.astrologerName').evaluateAll((nodes) =>
         nodes.every((el) => {
@@ -176,11 +243,12 @@ try {
     )
     assert.deepEqual(
       (await page.locator('.hero .actions a').allTextContents()).map((s) => s.trim()),
-      ['Book Now', 'Our Services'],
+      l === 'en' ? ['Book Your Slot', 'Our Services'] : ['మీ స్లాట్ బుక్ చేయండి', 'మా సేవలు'],
     )
-    assert.equal(await page.locator('video track[default]').getAttribute('srclang'), 'te-Latn-IN')
-    assert.equal(await page.locator('.hero h1').innerText(), 'Mee Jeevithaniki Veda Jyothi')
-    assert.match(await page.locator('.focusIntro').innerText(), /sampradinchandi/)
+    assert.equal(await page.locator('video track[default]').getAttribute('srclang'), l)
+    assert.match(await page.locator('.hero h1').innerText(), /Brindavana|బృందావన/)
+    assert.match(await page.locator('.focusIntro').innerText(), /palmistry|అరచేతి/)
+    assert.equal(await page.locator('.concernGrid a').count(), 10)
     await page.locator('.daily dd').first().waitFor()
     assert.equal(await page.locator('.daily dd').count(), 4)
     await page.locator('.navActions .menuButton').click()
@@ -199,13 +267,14 @@ try {
     await page.fill('[name=date]', '2099-02-28')
     await page.fill('[name=time]', '13:23')
     await page.fill('[name=message]', 'A & B # తెలుగు')
-    await page.route('https://wa.me/**', (r) => r.abort())
+    await page.route('https://wa.me/**', (r) => r.fulfill({ status: 204 }))
     const [request] = await Promise.all([
       page.waitForRequest('https://wa.me/**'),
       page.locator('form button').click(),
     ])
     const draft = new URL(request.url())
     assert.equal(draft.pathname, '/916366888444')
+    assert.doesNotMatch(draft.searchParams.get('text'), /₹499|రుసుము|consultation fee/i)
     assert(draft.searchParams.get('text').includes('A & B # తెలుగు'))
     for (const removed of [
       '/te/tools',
@@ -252,16 +321,18 @@ try {
     await resize(1440)
     await visit('/' + l)
     await page.locator('.serviceMenu button').click()
-    assert.equal(await page.locator('.flyout a').count(), 15)
+    assert.equal(await page.locator('.flyout a').count(), 19)
     await page.keyboard.press('Escape')
     await page.locator('.faq button').first().click()
     assert.equal(await page.locator('.faq button').first().getAttribute('aria-expanded'), 'true')
-    assert.equal(await page.locator('.welcome button').count(), 0)
+    assert.equal(await page.locator('.welcome[open]').count(), 0)
     await visit('/')
-    assert.equal(new URL(page.url()).pathname, '/te')
+    assert.equal(new URL(page.url()).pathname, '/en')
     await visit('/en/services/career?from=test')
-    assert.equal(new URL(page.url()).pathname, '/te/services/career')
+    assert.equal(new URL(page.url()).pathname, '/en/services/career')
     assert.equal(new URL(page.url()).search, '?from=test')
+    await page.locator('.language').click()
+    await page.waitForURL('**/te/services/career?from=test')
     const response = await page.goto('/' + l + '/missing')
     console.log('404', l, response.status(), await page.locator('h1').allTextContents())
     assert.equal(response.status(), 404)

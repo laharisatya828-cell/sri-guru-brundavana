@@ -1,8 +1,8 @@
 import { karanas, reviewed, stars, tithis, yogas } from '@/content/calendar'
 import { panchangam } from './astro'
-import { today, business } from './business'
+import { today, business, type Lang } from './business'
 
-function calendarValues(day: string) {
+function calendarValues(day: string, l: Lang) {
   try {
     const d = panchangam(day)
     const clock = (date: Date) =>
@@ -12,12 +12,12 @@ function calendarValues(day: string) {
         minute: '2-digit',
         hour12: false,
       })
-    const paksha = d.tithi < 15 ? 'Shukla' : 'Krishna'
+    const paksha = d.tithi < 15 ? (l === 'en' ? 'Shukla' : 'శుక్ల') : l === 'en' ? 'Krishna' : 'కృష్ణ'
     return [
-      paksha + ' ' + tithis[d.tithi === 29 ? 15 : d.tithi % 15].te,
-      stars[d.star].te,
-      yogas[d.yoga].te,
-      karanas[d.karana].te,
+      paksha + ' ' + tithis[d.tithi === 29 ? 15 : d.tithi % 15][l],
+      stars[d.star][l],
+      yogas[d.yoga][l],
+      karanas[d.karana][l],
       clock(d.sunrise),
       clock(d.sunset),
       ...[d.rahu, d.yama, d.gulika].map((r) => r.map(clock).join(' – ')),
@@ -27,17 +27,17 @@ function calendarValues(day: string) {
   }
 }
 
-export function panchangamWeek(now = new Date()) {
+export function panchangamWeek(now = new Date(), l: Lang = 'en') {
   const start = Date.parse(today(now) + 'T00:00:00Z')
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(start + i * 86400000).toISOString().slice(0, 10)
     const entry = reviewed[date]
     return {
       date,
-      values: calendarValues(date),
-      festival: entry?.festival?.te,
-      muhurtham: entry?.muhurtham?.te,
-      source: entry?.source.te,
+      values: calendarValues(date, l),
+      festival: entry?.festival?.[l],
+      muhurtham: entry?.muhurtham?.[l],
+      source: entry?.source[l],
     }
   })
   const expires = Date.parse(days[1].date + 'T00:00:00+05:30')

@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import { paths, details, metadata, schema } from '@/lib/seo'
 import { legal } from '@/content/info'
 import { services } from '@/content/services'
-import { siteLanguage, type Lang } from '@/lib/business'
+import { locales, type Lang } from '@/lib/business'
 import {
   About,
   Faq,
@@ -26,8 +26,8 @@ export function generateStaticParams() {
 async function parse({ params }: Params) {
   const { lang: l, slug } = await params
   const path = slug?.join('/') ?? ''
-  if (!paths.includes(path) || l !== 'te') notFound()
-  return { l: siteLanguage, path } as const
+  if (!paths.includes(path) || !locales.includes(l)) notFound()
+  return { l, path } as const
 }
 export async function generateMetadata(props: Params) {
   const { path, l } = await parse(props)

@@ -28,7 +28,7 @@ export function PitamMark() {
 }
 export function Brand({ l }: { l: Lang }) {
   return (
-    <Link href={siteRoot} className="brand">
+    <Link href={siteRoot(l)} className="brand">
       <PitamMark />
       <span>
         {business.shortName[l]}
@@ -68,17 +68,17 @@ export function VedicInvocation({ l }: { l: Lang }) {
   return (
     <div className="vedicMantra">
       <span aria-hidden="true">ॐ</span>
-      <span>{l === 'en' ? 'Om Sri Gurubhyo Namah' : 'Sri Gurubhyo Namah'}</span>
+      <span>{l === 'en' ? 'Om Sri Gurubhyo Namah' : 'శ్రీ గురుభ్యో నమః'}</span>
     </div>
   )
 }
 
-export function ConsultationFee() {
+export function ConsultationFee({ l }: { l: Lang }) {
   return (
     <div className="consultationFee">
-      Consultation Fee
+      {l === 'en' ? 'Consultation Fee' : 'సంప్రదింపు రుసుము'}
       <strong>
-        {business.consultationFee} <span lang="te">మాత్రమే</span>
+        {business.consultationFee} {l === 'en' ? 'only' : 'మాత్రమే'}
       </strong>
     </div>
   )

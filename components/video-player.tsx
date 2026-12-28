@@ -30,7 +30,15 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
     const onPause = () => {
       if (visible && !document.hidden && !video.ended) pausedByViewer = true
     }
+    const claimSound = () => {
+      if (!video.muted && video.volume > 0 && !video.paused)
+        window.dispatchEvent(new Event('pitam:interview'))
+    }
+    const yieldSound = () => {
+      if (!video.muted) video.muted = true
+    }
     const onPlay = () => {
+      claimSound()
       pausedByViewer = false
     }
     const visibility = () => {
@@ -50,11 +58,15 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
       { threshold: [0, 0.1, 0.5] },
     )
     observer.observe(video)
+    window.addEventListener('pitam:voice', yieldSound)
+    video.addEventListener('volumechange', claimSound)
     video.addEventListener('pause', onPause)
     video.addEventListener('play', onPlay)
     document.addEventListener('visibilitychange', visibility)
     return () => {
       observer.disconnect()
+      window.removeEventListener('pitam:voice', yieldSound)
+      video.removeEventListener('volumechange', claimSound)
       video.removeEventListener('pause', onPause)
       video.removeEventListener('play', onPlay)
       document.removeEventListener('visibilitychange', visibility)
@@ -65,6 +77,7 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
     const video = player.current
     if (!video) return
     if (video.volume === 0) video.volume = 1
+    if (muted) window.dispatchEvent(new Event('pitam:interview'))
     video.muted = !muted
     if (muted && video.paused) void video.play().catch(() => {})
   }
@@ -84,18 +97,21 @@ export function VideoPlayer({ l, title }: { l: Lang; title: string }) {
         poster="/videos/jyothishya.webp"
         src="/videos/jyothishya.mp4"
       >
-        <track
-          kind="captions"
-          srcLang="te-Latn-IN"
-          label="Tinglish"
-          src="/videos/jyothishya.te.vtt"
-          default
-        />
-        <a href="/videos/jyothishya.mp4">{l === 'en' ? 'Open the video' : 'Video choodandi'}</a>
+        {(['en', 'te'] as const).map((lang) => (
+          <track
+            key={lang}
+            kind="captions"
+            srcLang={lang}
+            label={lang === 'en' ? 'English' : 'తెలుగు'}
+            src={'/videos/jyothishya.' + lang + '.vtt'}
+            default={lang === l}
+          />
+        ))}
+        <a href="/videos/jyothishya.mp4">{l === 'en' ? 'Open the video' : 'వీడియో చూడండి'}</a>
       </video>
       <button type="button" className="soundControl" onClick={toggleSound}>
         {muted ? <VolumeX aria-hidden size={19} /> : <Volume2 aria-hidden size={19} />}
-        {muted ? 'Unmute' : 'Mute'}
+        {l === 'te' ? (muted ? 'శబ్దం ఆన్' : 'శబ్దం ఆఫ్') : muted ? 'Unmute' : 'Mute'}
       </button>
     </div>
   )

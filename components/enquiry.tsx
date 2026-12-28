@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { enquirySchema, fields, type Enquiry, whatsappURL } from '@/lib/enquiry'
 import { business, type Lang, today } from '@/lib/business'
 import { ui } from '@/content/ui'
-import { WA, ConsultationFee } from './brand'
+import { WA } from './brand'
 export function EnquiryForm({
   l,
   options,
@@ -25,7 +25,7 @@ export function EnquiryForm({
     setError,
   } = useForm<Enquiry>({
     resolver: zodResolver(enquirySchema(l, options)),
-    defaultValues: { language: business.languages[0][l] },
+    defaultValues: { language: business.languages[l === 'en' ? 1 : 0][l] },
   })
   useEffect(() => {
     const selectTopic = () => {
@@ -45,24 +45,23 @@ export function EnquiryForm({
         message:
           l === 'en'
             ? 'Unable to open WhatsApp. Please call instead.'
-            : 'WhatsApp open kaaledu. Dayachesi call cheyandi.',
+            : 'వాట్సాప్ తెరుచుకోలేదు. దయచేసి ఫోన్ చేయండి.',
       })
     }
   })
   return (
     <form className="paper" noValidate onSubmit={submit}>
-      <h2>{l === 'en' ? 'Consultation Enquiry' : 'Mee Consultation Vivaraalu'}</h2>
+      <h2>{l === 'en' ? 'Consultation Enquiry' : 'సంప్రదింపు వివరాలు'}</h2>
       <p>
         {l === 'en'
           ? 'Review and send your enquiry in WhatsApp. Sending a message does not reserve a time.'
-          : 'WhatsApp lo draft open avuthundi. Vivaraalu sari choosi send cheyandi. '}{' '}
+          : 'వాట్సాప్‌లో వివరాలు సరిచూసుకొని సందేశం పంపండి.'}{' '}
         <HighlightName>{ui.confirm[l]}</HighlightName>
       </p>
-      <ConsultationFee />
       <p className="visitNote">
         {l === 'en'
           ? 'Consultations take place in person in Miyapur, Hyderabad. Choose your preferred date and time below.'
-          : 'Neruga kalavadaaniki meeku anuvaina time enchukondi. Consultation entha sepu untundo munduga adagandi.'}
+          : 'ప్రత్యక్ష సంప్రదింపులు హైదరాబాద్‌లోని మియాపూర్‌లో జరుగుతాయి. మీకు అనువైన తేదీ, సమయం ఎంచుకోండి.'}
       </p>
       <div className="fields">
         {(Object.keys(fields) as (keyof Enquiry)[]).map((k) => {
@@ -75,10 +74,10 @@ export function EnquiryForm({
           return (
             <label key={k} className={k === 'message' ? 'wide' : ''}>
               {fields[k][l]}
-              {k === 'message' ? (l === 'en' ? ' (optional)' : ' (optional)') : ''}
+              {k === 'message' ? (l === 'en' ? ' (optional)' : ' (ఐచ్ఛికం)') : ''}
               {k === 'service' || k === 'language' ? (
                 <select {...props}>
-                  <option value="">{l === 'en' ? 'Select' : 'Enchukondi'}</option>
+                  <option value="">{l === 'en' ? 'Select' : 'ఎంచుకోండి'}</option>
                   {(k === 'service' ? options : business.languages.map((a) => a[l])).map((a) => (
                     <option key={a}>{a}</option>
                   ))}
@@ -105,7 +104,7 @@ export function EnquiryForm({
       {errors.root && <p role="alert">{errors.root.message}</p>}
       <button className="btn" disabled={isSubmitting}>
         <WA />
-        {isSubmitting ? (l === 'en' ? 'Opening…' : 'Open avuthondi…') : ui.enquire[l]}
+        {isSubmitting ? (l === 'en' ? 'Opening…' : 'తెరుచుకుంటోంది…') : ui.enquire[l]}
       </button>
     </form>
   )

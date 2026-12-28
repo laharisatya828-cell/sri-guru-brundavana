@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { chart, panchangam } from '@/lib/astro'
 import { enquirySchema, whatsappURL } from '@/lib/enquiry'
 import { phone, whatsapp, business, enquiry } from '@/lib/business'
-import { services } from '@/content/services'
+import { services, featuredSlugs } from '@/content/services'
 import { metadata, paths } from '@/lib/seo'
 import { panchangamWeek } from '@/lib/panchangam'
 test('Swiss Ephemeris 2.10 Lahiri geocentric positions, mean node and Ascendant in Hyderabad', () => {
@@ -109,9 +109,18 @@ test('contact endpoints, translated validation, encoding and service links', () 
       assert(new URL(enquiry(l, s.name[l])).searchParams.get('text')?.includes(s.name[l]))
   }
 })
-test('unique Tinglish page titles and complete service records', () => {
-  assert.equal(services.length, 14)
+test('distinct bilingual pages and six consultation points for each featured service', () => {
+  assert.equal(services.length, 18)
+  assert.equal(paths.length, 28)
   assert(!paths.some((path) => /^(tools|blog)(\/|$)/.test(path)))
-  assert.equal(paths.length, 24)
-  assert.equal(new Set(paths.map((path) => metadata(path, 'te').title)).size, paths.length)
+  assert.equal(new Set(featuredSlugs).size, 10)
+  assert.equal(featuredSlugs.at(-1), 'graha-dosha')
+  for (const l of ['en', 'te'] as const) {
+    assert.equal(new Set(paths.map((path) => metadata(path, l).title)).size, paths.length)
+    for (const slug of featuredSlugs) {
+      const service = services.find((s) => s.slug === slug)!
+      assert.equal(service.topics[l].split('|').filter(Boolean).length, 6, slug)
+      if (l === 'te') assert.match(service.name[l], /\p{Script=Telugu}/u)
+    }
+  }
 })

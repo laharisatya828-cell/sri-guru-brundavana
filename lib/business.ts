@@ -1,35 +1,35 @@
 export type Lang = 'en' | 'te'
-// Keep existing links and bookmarks independent of the published language.
-export const siteRoot = '/te'
-export const siteLanguage = 'te' satisfies Lang
+export const locales = ['en', 'te'] as const
+export const siteRoot = (l: Lang) => '/' + l
 export type Pair = { en: string; te: string }
 export const pair = (en: string, te: string): Pair => ({ en, te })
 export const business = {
-  name: pair('Sri Guru Brundavana Jyothishyapitam', 'Sri Guru Brundavana Jyothishyapitam'),
-  shortName: pair('Sri Guru Brundavana', 'Sri Guru Brundavana'),
-  subtitle: pair('Jyothishyapitam', 'Jyothishyapitam'),
-  astrologer: pair('Pandith Srikanth Siddhanti', 'Pandith Srikanth Siddhanti'),
-  shortAstrologer: pair('Srikanth Siddhanti', 'Srikanth Siddhanti'),
+  name: pair('Sri Guru Brindavana Jyothishya Peetham', 'శ్రీ గురు బృందావన జ్యోతిష్య పీఠం'),
+  shortName: pair('Sri Guru Brindavana', 'శ్రీ గురు బృందావన'),
+  subtitle: pair('Jyothishya Peetham', 'జ్యోతిష్య పీఠం'),
+  astrologer: pair('Pandith Srikanth Siddhanti', 'పండిట్ శ్రీకాంత్ సిద్ధాంతి'),
+  shortAstrologer: pair('Srikanth Siddhanti', 'శ్రీకాంత్ సిద్ధాంతి'),
   street: pair(
     'Mythri Nagar Venkateshwara Swami Temple Arch, near Triveni Talent School, House No. 5-194/A, Madeenaguda (Miyapur)',
-    'Mythri Nagar Venkateshwara Swami Temple Arch, Triveni Talent School daggara, H.No. 5-194/A, Madeenaguda (Miyapur)',
+    'మైత్రి నగర్ వెంకటేశ్వర స్వామి ఆలయ ఆర్చ్, త్రివేణి టాలెంట్ స్కూల్ దగ్గర, ఇంటి నం. 5-194/A, మదీనాగూడ (మియాపూర్)',
   ),
-  city: pair('Hyderabad', 'Hyderabad'),
-  region: pair('Telangana', 'Telangana'),
-  country: pair('India', 'India'),
+  city: pair('Hyderabad', 'హైదరాబాద్'),
+  region: pair('Telangana', 'తెలంగాణ'),
+  country: pair('India', 'భారతదేశం'),
   phone: '+91 6366888444',
   consultationFee: '₹499',
-  languages: [pair('Telugu', 'Telugu'), pair('English', 'English')],
+  languages: [pair('Telugu', 'తెలుగు'), pair('English', 'ఆంగ్లం')],
   timeZone: 'Asia/Kolkata',
-  type: pair('Direct Consultation', 'Direct Consultation'),
+  type: pair('Direct Consultation', 'ప్రత్యక్ష సంప్రదింపు'),
 }
 // Google matches the business near Triveni Talent School by name. The full landmark address resolves elsewhere.
 const destination = encodeURIComponent(
-  process.env.NEXT_PUBLIC_MAP_LOCATION?.trim() || business.name.en + ', Madinaguda, Hyderabad',
+  process.env.NEXT_PUBLIC_MAP_LOCATION?.trim() ||
+    'Sri Guru Brundavana Jyothishyapitam, Madinaguda, Hyderabad',
 )
 export const mapSearch = 'https://www.google.com/maps/search/?api=1&query=' + destination
-export const mapEmbed = () =>
-  'https://www.google.com/maps?q=' + destination + '&hl=en&z=17&output=embed'
+export const mapEmbed = (l: Lang) =>
+  'https://www.google.com/maps?q=' + destination + '&hl=' + l + '&z=17&output=embed'
 const number = business.phone.replace(/\s/g, '')
 export const phone = 'tel:' + number,
   whatsapp = 'https://wa.me/' + number.slice(1)
@@ -41,12 +41,12 @@ export const enquiry = (l: Lang, topic: string) =>
   encodeURIComponent(
     l === 'en'
       ? `Namaste, ${business.name.en}. I would like to enquire about an in-person consultation for ${topic} in ${business.city.en}. Please confirm availability.`
-      : `Namaskaaram, ${business.name.te}. ${topic} gurinchi ${business.city.te} lo nerugaa kalavaalanukuntunnaanu. Ye dates available ga unnaayo cheppandi.`,
+      : `నమస్కారం, ${business.name.te}. ${topic} గురించి హైదరాబాద్‌లో ప్రత్యక్షంగా సంప్రదించాలనుకుంటున్నాను. అందుబాటులో ఉన్న సమయాలు తెలియజేయండి.`,
   )
 export const today = (now: Date = new Date()) =>
   new Intl.DateTimeFormat('sv-SE', { timeZone: business.timeZone }).format(now)
-export const localized = (date: string) =>
-  new Date(date + 'T12:00:00+05:30').toLocaleDateString('en-IN', {
+export const localized = (date: string, l: Lang) =>
+  new Date(date + 'T12:00:00+05:30').toLocaleDateString(l + '-IN', {
     timeZone: business.timeZone,
     dateStyle: 'long',
   })

@@ -7,7 +7,7 @@ import { labels } from '@/content/calendar'
 
 type Props = { l: Lang }
 
-function useWeek() {
+function useWeek(l: Lang) {
   const [week, setWeek] = useState<Week>()
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -23,7 +23,7 @@ function useWeek() {
     async function load() {
       try {
         const started = Date.now()
-        const response = await fetch('/api/panchangam', {
+        const response = await fetch('/api/panchangam?lang=' + l, {
           signal: request.signal,
           cache: 'no-store',
         })
@@ -50,7 +50,7 @@ function useWeek() {
       document.removeEventListener('visibilitychange', refresh)
       window.removeEventListener('pageshow', refresh)
     }
-  }, [attempt])
+  }, [attempt, l])
   return {
     week,
     error,
@@ -60,16 +60,16 @@ function useWeek() {
     },
   }
 }
-function WeekStatus({ error, retry }: { error: boolean; retry: () => void }) {
+function WeekStatus({ error, retry, l }: Props & { error: boolean; retry: () => void }) {
   return error ? (
     <p role="alert">
-      We couldn’t load the Panchangam.{' '}
+      {l === 'en' ? 'We couldn’t load the Panchangam.' : 'పంచాంగం తెరుచుకోలేదు.'}{' '}
       <button type="button" className="textlink" onClick={retry}>
-        Try again
+        {l === 'en' ? 'Try again' : 'మళ్లీ ప్రయత్నించండి'}
       </button>
     </p>
   ) : (
-    <p role="status">Loading the Panchangam…</p>
+    <p role="status">{l === 'en' ? 'Loading the Panchangam…' : 'పంచాంగం తెరుచుకుంటోంది…'}</p>
   )
 }
 function Values({ rows }: { rows: string[][] }) {
@@ -85,20 +85,20 @@ function Values({ rows }: { rows: string[][] }) {
   )
 }
 export function DailyPanchangam({ l }: Props) {
-  const { week, error, retry } = useWeek()
+  const { week, error, retry } = useWeek(l)
   if (!week)
     return (
       <div className="wrap daily">
-        <WeekStatus error={error} retry={retry} />
+        <WeekStatus l={l} error={error} retry={retry} />
       </div>
     )
   const { date: day, values } = week.days[0]
   return (
     <section className="wrap daily">
       <div>
-        <h2>{l === 'en' ? 'Today’s Panchangam' : 'Ee Roju Panchangam'}</h2>
+        <h2>{l === 'en' ? 'Today’s Panchangam' : 'నేటి పంచాంగం'}</h2>
         <small>
-          {business.city[l]} · {localized(day)}
+          {business.city[l]} · {localized(day, l)}
         </small>
       </div>
       {values.length > 0 && (
@@ -111,20 +111,20 @@ export function DailyPanchangam({ l }: Props) {
           ))}
         </dl>
       )}
-      <Link className="textlink" href={siteRoot + '/panchangam'}>
-        View 7-Day Panchangam →
+      <Link className="textlink" href={siteRoot(l) + '/panchangam'}>
+        {l === 'en' ? 'View 7-Day Panchangam' : 'ఏడు రోజుల పంచాంగం'} →
       </Link>
     </section>
   )
 }
 
 export function Calendar({ l }: Props) {
-  const { week, error, retry } = useWeek()
+  const { week, error, retry } = useWeek(l)
   const [selected, select] = useState('')
   if (!week)
     return (
       <section className="paper">
-        <WeekStatus error={error} retry={retry} />
+        <WeekStatus l={l} error={error} retry={retry} />
       </section>
     )
   const day = week.days.find((d) => d.date === selected) ?? week.days[0]
@@ -134,7 +134,11 @@ export function Calendar({ l }: Props) {
   return (
     <section className="paper">
       <h2>{business.city[l]}</h2>
-      <div className="calendarNav" role="group" aria-label="Choose a date">
+      <div
+        className="calendarNav"
+        role="group"
+        aria-label={l === 'en' ? 'Choose a date' : 'తేదీ ఎంచుకోండి'}
+      >
         {week.days.map(({ date }, i) => {
           const d = new Date(date + 'T12:00:00Z')
           return (
@@ -146,31 +150,40 @@ export function Calendar({ l }: Props) {
             >
               <span>
                 {i === 0
-                  ? 'Today'
-                  : d.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'short' })}
+                  ? l === 'en'
+                    ? 'Today'
+                    : 'నేడు'
+                  : d.toLocaleDateString(l + '-IN', { timeZone: 'UTC', weekday: 'short' })}
               </span>
               <time dateTime={date}>
-                {d.toLocaleDateString('en-IN', { timeZone: 'UTC', month: 'short', day: 'numeric' })}
+                {d.toLocaleDateString(l + '-IN', {
+                  timeZone: 'UTC',
+                  month: 'short',
+                  day: 'numeric',
+                })}
                 <span className="sr-only"> {date.slice(0, 4)}</span>
               </time>
             </button>
           )
         })}
       </div>
-      <h3 aria-live="polite">{localized(day.date)}</h3>
+      <h3 aria-live="polite">{localized(day.date, l)}</h3>
       {day.values.length ? (
         <Values rows={rows} />
       ) : (
-        <p role="alert">Details are unavailable for this date.</p>
+        <p role="alert">
+          {l === 'en' ? 'Details are unavailable for this date.' : 'ఈ తేదీ వివరాలు అందుబాటులో లేవు.'}
+        </p>
       )}
       {day.source && <p>{day.source}</p>}
       <small>
-        Ee vivaraalu Hyderabad lo sooryodayam samayaaniki Lahiri ayanaamshamtho lekkinchinavi.
-        Sampradaayaanni batti thedaalu undavachu.
+        {l === 'en'
+          ? 'Calculated for sunrise in Hyderabad using the Lahiri ayanamsa. Traditions may vary.'
+          : 'హైదరాబాద్‌లో సూర్యోదయ సమయానికి లాహిరి అయనాంశంతో లెక్కించిన వివరాలు. సంప్రదాయాన్ని బట్టి తేడాలు ఉండవచ్చు.'}
       </small>
       <div>
-        <Link className="textlink" href={siteRoot + '/services/muhurtham'}>
-          Muhurtham Consultation →
+        <Link className="textlink" href={siteRoot(l) + '/services/muhurtham'}>
+          {l === 'en' ? 'Muhurtham Consultation' : 'ముహూర్త సంప్రదింపు'} →
         </Link>
       </div>
     </section>

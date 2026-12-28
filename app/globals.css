@@ -435,13 +435,6 @@ body:has(dialog[open]) {
   display: grid;
   place-items: center;
 }
-.wheel {
-  width: 100%;
-  border-radius: 50%;
-  filter: saturate(0.94) drop-shadow(0 12px 19px #86390826);
-  box-shadow: 0 5px 25px #d89c2e23;
-  animation: orbit 12s ease-in-out infinite alternate;
-}
 .halo {
   aspect-ratio: 1;
   background: url('/art/halo.svg') center / contain no-repeat;
@@ -489,14 +482,6 @@ body:has(dialog[open]) {
   left: -19%;
   width: 11px;
 }
-@keyframes orbit {
-  0% {
-    transform: rotate(-3deg);
-  }
-  100% {
-    transform: rotate(9deg);
-  }
-}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -507,20 +492,6 @@ body:has(dialog[open]) {
     opacity: 0.45;
     transform: scale(0.8);
   }
-}
-.featuredServices {
-  position: relative;
-  background: linear-gradient(110deg, #531126, #791f30 50%, #531126);
-  border: 1px solid #ad7836;
-  box-shadow:
-    0 12px 30px #67220824,
-    inset 0 0 0 5px #60172a,
-    inset 0 0 0 6px #d19e53;
-  border-radius: 12px;
-  margin-top: -54px;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  padding: 22px 8px;
 }
 .quick {
   display: grid;
@@ -567,9 +538,6 @@ body:has(dialog[open]) {
   transform: translateY(-3px);
   color: var(--deep);
 }
-.featuredServices a:focus-visible {
-  outline-color: white;
-}
 
 .signs a:hover {
   transform: translateY(-3px);
@@ -602,6 +570,7 @@ body:has(dialog[open]) {
   border-radius: inherit;
 }
 .arch.vedicFrame {
+  border-radius: 26px 26px 16px 16px;
   padding: 10px;
   border: 1.5px solid var(--gold);
   box-shadow:
@@ -610,19 +579,78 @@ body:has(dialog[open]) {
     inset 0 0 0 5px #e3c180;
 }
 .archInner {
-  border-radius: 210px 210px 10px 10px;
+  border-radius: 16px 16px 9px 9px;
   overflow: hidden;
   border: 1px solid #d4a656;
   background: var(--maroon);
 }
-.portraitImg {
+.portraitOpen {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.portraitOpen img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 0 !important;
+  border-radius: inherit;
+}
+.portraitOpen span,
+.portraitViewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #541427e8;
+  color: #ffedbe;
+  border: 1px solid #ebbf78;
+  border-radius: 50%;
+}
+.portraitOpen span {
+  right: 6%;
+  top: 4%;
+  width: 32px;
+  height: 32px;
+}
+.portraitOpen:hover span,
+.portraitOpen:focus-visible span {
+  background: var(--maroon);
+  color: white;
+}
+.portraitOpen:focus-visible {
+  outline-offset: -5px;
+}
+.portraitViewer[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  background: #270811ed;
+}
+.portraitViewer::backdrop {
+  background: #230713;
+}
+.portraitViewer img {
+  width: min(100%, calc(100dvh * 720 / 1026), 720px);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+.portraitViewer button {
+  width: 46px;
+  height: 46px;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+}
+html:has(.portraitViewer[open]) {
+  overflow: hidden;
 }
 .portraitCaption {
   background: linear-gradient(90deg, #541427, var(--maroon), #541427);
@@ -1173,7 +1201,7 @@ dd {
     width: 90%;
   }
   .navActions {
-    gap: 22px;
+    gap: clamp(8px, 1.5vw, 16px);
   }
   .hero h1 {
     font-size: 3.65vw;
@@ -1360,7 +1388,7 @@ dd {
     width: 38px;
   }
   .arch {
-    width: min(80%, 325px);
+    width: min(100%, 440px);
   }
   .blockpad {
     padding-block: 52px;
@@ -1476,17 +1504,42 @@ dd {
     font-size: 16px;
     padding: 9px 12px;
   }
+  .drawer {
+    padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+  }
+  .drawer .menuButton {
+    flex-shrink: 0;
+  }
   .drawer .brand {
-    font-size: 20px;
+    min-width: 0;
+    flex-shrink: 1;
+    font-size: clamp(17px, 5vw, 20px);
   }
   .cta .actions {
+    width: min(100%, 420px);
+    margin-inline: auto;
     gap: 10px;
+  }
+  .cta .actions .btn,
+  .serviceTopics + .btn,
+  .serviceTopics ~ .actions .btn {
+    flex: 1 1 auto;
+  }
+  .serviceTopics + .btn {
+    width: 100%;
+  }
+  .serviceTopics ~ .actions {
+    margin-top: 10px;
   }
   .hero .actions .btn {
     flex: 1 1 auto;
   }
 }
 @media (max-width: 379px) {
+  .cta .actions .btn,
+  .serviceTopics ~ .actions .btn {
+    flex-basis: 100%;
+  }
   .brand {
     font-size: 19px;
   }
@@ -1835,58 +1888,6 @@ video::cue(b) {
   color: #62152a;
   background-color: #ffe1a0;
 }
-.featuredServices a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  justify-content: flex-start;
-  padding: 4px 8px;
-  gap: 8px;
-  color: #fff6df;
-  font: 600 clamp(18px, 1.45vw, 23px)/1.25 var(--serif);
-  text-wrap: balance;
-}
-.featuredServices svg {
-  color: #f6cb7e;
-}
-.featuredServices a + a {
-  border-left: 1px solid #deb87861;
-}
-.featuredServices a:hover {
-  color: #ffdc8d;
-  transform: translateY(-3px);
-}
-@media (max-width: 940px) {
-  .featuredServices {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 18px;
-  }
-  .featuredServices a:nth-child(4) {
-    border: 0;
-  }
-}
-@media (max-width: 760px) {
-  .featuredServices {
-    margin-top: -42px;
-  }
-  .featuredServices a {
-    font-size: 17px;
-    gap: 6px;
-    padding: 2px 5px;
-  }
-  .featuredServices svg {
-    width: 26px;
-    height: 26px;
-  }
-  .hero:has(+ .featuredServices) .heroInner {
-    gap: 34px;
-  }
-  .hero .celestial {
-    width: min(50vw, 264px);
-  }
-}
-
 .footerVisit {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
@@ -1968,21 +1969,10 @@ video::cue(b) {
   font-size: 18px;
   line-height: 1.6;
 }
-.consultationFee [lang='te'] {
-  font-family: 'Noto Sans Telugu', sans-serif;
-  font-size: 0.93em;
-  font-weight: 700;
-}
 .cta .consultationFee {
   justify-content: center;
 }
-.hero .consultationFee + .actions {
-  margin-top: 20px;
-}
 @media (max-width: 760px) {
-  .hero .consultationFee {
-    justify-content: center;
-  }
   .consultationFee {
     gap: 8px;
     font-size: 14px;
@@ -2067,13 +2057,9 @@ video::cue(b) {
   .videoCopy p {
     margin: -10px 0 0;
   }
-  .videoCopy .consultationFee,
   .videoCopy .btn {
     order: 1;
-    margin-top: 0;
-    justify-content: center;
-  }
-  .videoCopy .btn {
+    width: min(100%, 310px);
     margin-top: -10px;
   }
 }
@@ -2160,9 +2146,49 @@ footer .brand small {
   }
 }
 
+.greetingControl {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 14px;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffedbe;
+  background: var(--maroon);
+  border: 3px double #ebbf78;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px #42101b33;
+}
+body:has(.welcome[open]) .greetingControl {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  .greetingControl {
+    z-index: 31;
+    left: 6px;
+    bottom: calc(7px + env(safe-area-inset-bottom));
+  }
+  .greetingControl ~ .bottom {
+    padding-left: 56px;
+    background: var(--maroon);
+  }
+  .greetingControl ~ .bottom a {
+    gap: 5px;
+    font-size: 14px;
+  }
+}
 .welcome {
+  --welcome-duration: 2400ms;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  margin: 0;
   width: 100%;
   max-width: none;
+  height: 100dvh;
+  max-height: none;
   padding: 0;
   overflow: hidden;
   text-align: center;
@@ -2177,7 +2203,47 @@ footer .brand small {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+.welcome[open]:not([data-ready='true']) {
+  animation: welcomeFallback 6s ease-in both;
+}
+.welcome[open][data-ready='true'] {
   animation: welcomeFade var(--welcome-duration) ease-in both;
+}
+@keyframes welcomeFallback {
+  0%,
+  85% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.welcome .startGreeting {
+  position: absolute;
+  bottom: max(26px, 8dvh);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 7px 16px;
+  color: #ffefc7;
+  font-size: 14px;
+  font-weight: 600;
+  background: #551126;
+  border: 1px solid #eac47b;
+  border-radius: 24px;
+}
+@media (max-height: 430px) {
+  .welcome .startGreeting {
+    bottom: 16px;
+  }
+  .welcome .welcomeSeal {
+    margin-bottom: 14px;
+  }
 }
 .welcome::backdrop {
   background: transparent;
@@ -2427,5 +2493,214 @@ footer .brand small {
   }
   .hero .btn {
     padding-inline: 9px;
+  }
+}
+
+/* Bilingual navigation and service consultations */
+@font-face {
+  font-family: 'Noto Serif Telugu';
+  src: url('../node_modules/@fontsource-variable/noto-serif-telugu/files/noto-serif-telugu-telugu-wght-normal.woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.language {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 52px;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 10px;
+  background: #fff6df;
+  color: var(--maroon);
+  border: 1px solid #cf9c53;
+  border-radius: 8px;
+  font:
+    700 14px/1.5 Inter,
+    'Noto Sans Telugu',
+    sans-serif;
+}
+.language:hover {
+  background: #ffe5ab;
+}
+.navActions {
+  flex-shrink: 0;
+}
+.flyout {
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.serviceFrame {
+  border-radius: 20px;
+  max-width: 490px;
+  width: 100%;
+}
+.servicePhoto {
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+  object-position: 50% 38%;
+}
+.crop .servicePhoto {
+  aspect-ratio: 1.65;
+  object-position: 50% 30%;
+}
+.serviceFrame .servicePhoto {
+  max-height: 480px;
+  object-fit: contain;
+}
+.serviceTopics {
+  padding: 0;
+  margin: 18px 0 24px;
+  list-style: none;
+}
+.serviceTopics li {
+  position: relative;
+  padding: 9px 0 9px 24px;
+  border-bottom: 1px solid var(--edge);
+}
+.serviceTopics li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #b27928;
+  transform: rotate(45deg);
+  position: absolute;
+  top: 1.16em;
+  left: 4px;
+}
+.serviceTopics + .btn {
+  margin-bottom: 0;
+}
+.aboutHighlight .purpose {
+  color: var(--maroon);
+  border-left: 3px solid var(--gold);
+  padding-left: 14px;
+}
+html:lang(te) {
+  --serif: 'Noto Serif Telugu', 'Noto Sans Telugu', serif;
+  font-family: 'Noto Sans Telugu', Inter, sans-serif;
+  line-height: 1.8;
+}
+html:lang(te)
+  :is(
+    h1,
+    h2,
+    h3,
+    .brand,
+    .brand small,
+    .welcomeName,
+    .welcomeSubtitle,
+    .eyebrow,
+    .btn,
+    .vedicMantra,
+    .faq button,
+    .astrologerName
+  ) {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+html:lang(te) .brand small {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  font-size: 0.54em;
+  margin: 0;
+}
+html:lang(te) h1 {
+  font-size: clamp(26px, 3vw, 46px);
+}
+html:lang(te) h2 {
+  font-size: clamp(22px, 2.1vw, 37px);
+}
+html:lang(te) h3 {
+  font-size: clamp(18px, 1.45vw, 25px);
+}
+html:lang(te) :is(h1, h2, h3, .brand, .faq button, .eyebrow, .btn, .pills button) {
+  overflow-wrap: anywhere;
+}
+html:lang(te) .brand {
+  font-size: clamp(21px, 1.7vw, 30px);
+}
+html:lang(te) .btn {
+  font-family: 'Noto Sans Telugu', sans-serif;
+}
+html:lang(te) .welcomeName {
+  font-size: clamp(24px, 4vw, 50px);
+}
+html:lang(te) .welcomeSubtitle {
+  font-size: clamp(14px, 2vw, 24px);
+}
+@media (max-width: 1320px) {
+  .navwrap nav {
+    display: none;
+  }
+  .navActions .menuButton {
+    display: flex;
+  }
+}
+@media (max-width: 760px) {
+  .navwrap {
+    width: 94%;
+    gap: 2px;
+  }
+  .navwrap > .brand {
+    font-size: clamp(17px, 5.55vw, 29px);
+  }
+  .navwrap > .brand small {
+    font-size: max(9px, 0.4em);
+    letter-spacing: 0.09em;
+  }
+  .navwrap > .brand svg {
+    width: clamp(38px, 11.8vw, 60px);
+  }
+  html:lang(te) .drawer .brand {
+    font-size: clamp(15px, 4.5vw, 20px);
+  }
+  .navwrap .navActions {
+    gap: 2px;
+  }
+  .language {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  html:lang(te) .navwrap > .brand {
+    font-size: clamp(15px, 4.3vw, 23px);
+  }
+  html:lang(te) .navwrap > .brand small {
+    font-size: 0.69em;
+  }
+  html:lang(te) .btn {
+    font-size: 14px;
+  }
+  html:lang(te) .faq button {
+    font-size: 17px;
+  }
+  html:lang(te) .calendarNav button {
+    font-size: 13px;
+  }
+  .serviceFrame {
+    max-width: 400px;
+  }
+  .serviceFrame .servicePhoto {
+    max-height: 300px;
+  }
+}
+
+@media (min-width: 761px) {
+  .serviceFrame {
+    position: sticky;
+    top: 128px;
+    align-self: start;
+    margin: 8px auto 0;
+  }
+}
+@media (min-width: 761px) and (max-height: 660px) {
+  .serviceFrame {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .navwrap {
+    height: 66px;
   }
 }

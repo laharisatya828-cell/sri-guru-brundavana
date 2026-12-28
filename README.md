@@ -1,8 +1,8 @@
 # sri-guru-brundavana
 
-Sri Guru Brundavana Jyothishyapitam
+Sri Guru Brindavana Jyothishya Peetham
 
-Tinglish Next.js App Router website with 24 public pages and English action labels. The consultation fee includes the Telugu word మాత్రమే. The root and former /en paths redirect to /te. Enquiries open an external WhatsApp draft. Sending the message and arranging a visit are separate steps.
+The Next.js App Router serves 28 pages in each language. The root opens English at /en. The header links each page to its Telugu equivalent at /te and preserves the selected service or horoscope sign. Enquiries open an external WhatsApp draft. Sending the message and arranging a visit are separate steps.
 
 ## Local setup
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000/te. No API keys or database are required. Fonts are served locally.
+Open http://localhost:3000/en. No API keys or database are required. Fonts are served locally.
 
 ## Production deployment
 
@@ -38,7 +38,9 @@ Open http://localhost:3000/te. No API keys or database are required. Fonts are s
 | Enquiry rules and WhatsApp format | lib/enquiry.ts |
 | Calculation methods | lib/astro.ts, lib/panchangam.ts and CALCULATIONS.md |
 
-The te value in each pair is published. Use conversational Telugu in Latin letters for the body copy and short English labels for navigation and actions. Use stable, unique URL slugs. Services use zero-based indices for art and related links. Add the corresponding WebP and Tinglish alt text in components/common.tsx when adding an entry. If you reorder the service list, update image and relationship indices. Route generation and the sitemap follow the data. Update the test totals if the catalog changes.
+Publish both en and te values. Use Telugu script for te. Use stable, unique URL slugs. Services use zero-based indices for art and related links. Add the corresponding WebP and bilingual alt text in components/common.tsx when adding an entry. If you reorder the service list, update image and relationship indices. Route generation and the sitemap follow the data. Update the test totals if the catalog changes.
+
+The featuredSlugs list in content/services.ts controls the ten service links beneath the hero. Each linked page has six topics in each language. Map their images in components/common.tsx. The four supplied consultation photographs are reading.webp, couple.webp, palm.webp and thumb.webp under public/consultations. The welcome recording uses public/audio/welcome.ogg with an MP3 fallback. The two-second splash and greeting start together on each full page load, including refreshes. The splash stays still for people who prefer reduced motion. When a browser blocks sound, the splash offers a sound button. The first tap, click or key press can also start playback after the splash closes. A temporary speaker control sits outside the hero. Edit the devotional gallery in content/home.ts.
 
 The gallery accepts a photos array with local src and localized alt strings. Pass only approved genuine photographs in the Gallery call. The gallery combines practitioner photographs, illustrations. The homepage video and caption tracks are in public/videos. It starts muted when half visible, respects reduced motion and pauses when scrolled away. Edit the consultation fee in lib/business.ts. The Testimonials component stays empty until approved quotes with attribution and consent are provided. Never create ratings from these entries.
 
@@ -60,9 +62,13 @@ With the server running, use a second terminal.
 npx playwright install chromium
 npm run test:browser
 npm run visual
+# Mobile homepage checks with installed Chrome and optional WebKit
+node tests/homepage.mjs
+npx playwright install webkit
+BROWSER=webkit node tests/homepage.mjs
 ```
 
-The browser suite uses /usr/bin/chromium when present. Set CHROME for a different local binary or BASE_URL to point at another local port. It crawls sitemap routes, checks local links, checks Tinglish content, English actions and Telugu fee labels and legacy redirects, tests widths from 320 to 1920 pixels and runs axe-core on representative screens. The WhatsApp navigation is intercepted. Visual captures go to test-results. Run npm run format before committing. A passing automated accessibility scan does not cover every WCAG requirement.
+The browser suite uses /usr/bin/chromium when present. Set CHROME for a different local binary or BASE_URL to point at another local port. It crawls sitemap routes, checks local links, checks localized navigation, fees and language switching, tests widths from 320 to 1920 pixels and runs axe-core on representative screens. The WhatsApp navigation is intercepted. Visual captures go to test-results. Run npm run format before committing. A passing automated accessibility scan does not cover every WCAG requirement.
 
 ## Design skill
 

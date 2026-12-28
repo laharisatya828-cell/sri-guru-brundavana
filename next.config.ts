@@ -1,6 +1,15 @@
+import { networkInterfaces } from 'node:os'
 import type { NextConfig } from 'next'
+
+const localIPs = Object.values(networkInterfaces())
+  .flat()
+  .filter((entry): entry is NonNullable<typeof entry> => entry?.family === 'IPv4' && !entry.internal)
+  .map((entry) => entry.address)
+
 const config: NextConfig = {
+  allowedDevOrigins: ['127.0.0.1', '192.168.*.*', '10.*.*.*', '*.local', ...localIPs],
   devIndicators: false,
+  images: { qualities: [75, 88] },
   poweredByHeader: false,
   experimental: { cpus: 3 },
   async headers() {

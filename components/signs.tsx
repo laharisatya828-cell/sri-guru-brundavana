@@ -56,7 +56,7 @@ export function Signs({ l, full = false }: { l: Lang; full?: boolean }) {
               {name[l]}
             </button>
           ) : (
-            <Link key={i} href={siteRoot + '/horoscope' + hash}>
+            <Link key={i} href={siteRoot(l) + '/horoscope' + hash}>
               {symbol(i)}
               {name[l]}
             </Link>
@@ -82,7 +82,7 @@ export function Signs({ l, full = false }: { l: Lang; full?: boolean }) {
           <small>
             {l === 'en'
               ? 'These questions are for personal reflection and apply to any date. Prepared by '
-              : 'Ivi aalochinchadaaniki konni soochanalu maatrame. Ivvala phalithaalu kaavu. Moolam ·'}
+              : 'ఈ ప్రశ్నలు వ్యక్తిగత ఆలోచన కోసం. ఏ తేదీకైనా వర్తిస్తాయి. ప్రచురణ · '}
             {business.name[l]}
           </small>
         </section>

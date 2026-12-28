@@ -1,15 +1,20 @@
 import { HighlightName } from '@/components/highlight-name'
-import Image from 'next/image'
+import Image, { type StaticImageData } from 'next/image'
+import reading from '../public/consultations/reading.webp'
+import palm from '../public/consultations/palm.webp'
+import thumb from '../public/consultations/thumb.webp'
+import wedding from '../public/consultations/marriage-compatibility.webp'
+import familyPlanning from '../public/consultations/family-planning.webp'
+import jobSearch from '../public/consultations/job-search.webp'
+import homeVastu from '../public/consultations/home-vastu.webp'
+import temple from '../public/images/siddhanti-temple.jpg'
+import grahaDosha from '../public/consultations/graha-dosha-nivarana.webp'
+import relationship from '../public/consultations/love-marriage.webp'
+import finances from '../public/consultations/business-finances.webp'
 import Link from 'next/link'
 import { AddressBar } from './address-bar'
-import {
-  Phone,
-  ArrowRight,
-  CalendarDays,
-  MapPin,
-  MessageCircle,
-  ClipboardList,
-} from 'lucide-react'
+import { Portrait } from './portrait'
+import { Phone, ArrowRight, CalendarDays, MapPin, MessageCircle, ClipboardList } from 'lucide-react'
 import {
   siteRoot,
   type Lang,
@@ -26,26 +31,86 @@ import { WA, Halo, Divider, ConsultationFee } from './brand'
 import { Accordion, Reveal } from './motion'
 export type Props = { l: Lang }
 const alt = [
-  p('A lit brass lamp', 'Veluguthunna ithadi deepam'),
-  p('A traditional Kundali', 'Janma chakram'),
-  p('Wedding garlands', 'Pelli dandalu'),
-  p('Two lotus flowers', 'Rendu thaamara puvvulu'),
-  p('A journal and hourglass', 'Pusthakam, isuka gadiyaaram'),
-  p('Brass scales', 'Ithadi thraasu'),
-  p('A welcoming doorway', 'Thoranamtho alankarinchina gummam'),
-  p('Coins in a brass pot', 'Ithadi paatralo naanelu'),
-  p('Number tiles', 'Ankela palakalu'),
-  p('House model with compass', 'Diksoochitho inti namoona'),
-  p('Sundial', 'Soorya gadiyaaram'),
-  p('Model of planetary orbits', 'Graha kakshyala namoona'),
-  p('Rudraksha beads', 'Rudraaksha maala'),
-  p('Armillary sphere', 'Khagola yanthram'),
-  p('A manuscript by lamplight', 'Deepam pakkana grantham'),
-  p('Temple through a carved arch', 'Thoranam nunchi aalaya darshanam'),
+  p('A lit brass lamp', 'వెలిగే ఇత్తడి దీపం'),
+  p('A traditional Kundali', 'జన్మ చక్రం'),
+  p('Wedding garlands', 'పెళ్లి దండలు'),
+  p('Two lotus flowers', 'రెండు తామర పువ్వులు'),
+  p('A journal and hourglass', 'పుస్తకం, ఇసుక గడియారం'),
+  p('Brass scales', 'ఇత్తడి త్రాసు'),
+  p('A welcoming doorway', 'తోరణంతో అలంకరించిన ద్వారం'),
+  p('Coins in a brass pot', 'ఇత్తడి పాత్రలో నాణేలు'),
+  p('Number tiles', 'అంకెలు'),
+  p('House model with compass', 'దిక్సూచితో ఇంటి నమూనా'),
+  p('Sundial', 'సూర్య గడియారం'),
+  p('Model of planetary orbits', 'గ్రహ కక్ష్యల నమూనా'),
+  p('Rudraksha beads', 'రుద్రాక్ష మాల'),
+  p('Armillary sphere', 'ఖగోళ యంత్రం'),
+  p('A manuscript by lamplight', 'దీపం పక్కన గ్రంథం'),
+  p('Temple through a carved arch', 'తోరణం నుంచి ఆలయ దర్శనం'),
 ]
 export function Art({ id, l }: { id: number } & Props) {
   return (
     <Image className="art" src={'/art/' + id + '.webp'} alt={alt[id][l]} width={307} height={306} />
+  )
+}
+const photos: Record<string, [StaticImageData, ReturnType<typeof p>]> = {
+  'vedic-astrology': [
+    reading,
+    p(
+      'A couple discussing a horoscope with the astrologer',
+      'జాతకం గురించి జ్యోతిష్యులతో చర్చిస్తున్న దంపతులు',
+    ),
+  ],
+  palmistry: [palm, p('Palm reading during a consultation', 'హస్త సాముద్రిక పరిశీలన')],
+  'thumb-impression': [thumb, p('In-person hand examination', 'ప్రత్యక్షంగా చేతిని పరిశీలిస్తున్న జ్యోతిష్యులు')],
+  'marriage-compatibility': [wedding, p('A couple at their wedding', 'వివాహ వేడుకలో వధూవరులు')],
+  childbirth: [
+    familyPlanning,
+    p('A couple looking at a baby outfit', 'చిన్నారి దుస్తులు చూస్తున్న దంపతులు'),
+  ],
+  career: [jobSearch, p('A job seeker working on an application', 'దరఖాస్తు రాస్తున్న ఉద్యోగార్థి')],
+  vastu: [
+    homeVastu,
+    p(
+      'A couple reviewing a floor plan with a model house and compass',
+      'ఇంటి నమూనా, దిక్సూచి సాయంతో ఇంటి ప్లాన్‌ను పరిశీలిస్తున్న దంపతులు',
+    ),
+  ],
+  'dosha-analysis': [reading, p('A joint horoscope consultation', 'జాతక పరిశీలన')],
+  'spiritual-remedies': [temple, p('The astrologer at the temple', 'ఆలయంలో జ్యోతిష్యులు')],
+  'graha-dosha': [
+    grahaDosha,
+    p(
+      'A couple praying by the sacred fire during a Navagraha homam',
+      'నవగ్రహ హోమంలో హోమగుండం పక్కన ప్రార్థిస్తున్న దంపతులు',
+    ),
+  ],
+  relationships: [relationship, p('A couple after a disagreement', 'మనస్పర్థలతో బాధపడుతున్న జంట')],
+  business: [finances, p('A business owner reviewing expenses', 'ఖర్చులు పరిశీలిస్తున్న వ్యాపారి')],
+  family: [
+    familyPlanning,
+    p('A couple considering their family plans', 'కుటుంబం గురించి ఆలోచిస్తున్న దంపతులు'),
+  ],
+}
+export function ServiceImage({ s, l, detail = false }: Props & { s: Service; detail?: boolean }) {
+  const photo = photos[s.slug]
+  if (!photo) return <Art id={services.indexOf(s)} l={l} />
+  const [file, alt] = photo
+  return (
+    <Image
+      className="art servicePhoto"
+      data-service={s.slug}
+      src={file}
+      quality={88}
+      placeholder="blur"
+      alt={alt[l]}
+      loading={detail ? 'eager' : 'lazy'}
+      sizes={
+        detail
+          ? '(max-width:760px) 90vw, 490px'
+          : '(max-width:600px) 90vw, (max-width:1024px) 45vw, (max-width:1500px) 30vw, 430px'
+      }
+    />
   )
 }
 export function SectionTitle({ children }: { children: React.ReactNode }) {
@@ -81,14 +146,14 @@ export function CTA({ l }: Props) {
           <span aria-hidden="true">ॐ</span>
           <span>
             {l === 'en'
-              ? 'Shubham Bhavatu · Sri Guru Brundavana Jyothishyapitam'
-              : 'Shubham Bhavatu · Sri Guru Brundavana Jyothishyapitam'}
+              ? 'Shubham Bhavatu · ' + business.name[l]
+              : 'శుభం భవతు · ' + business.name[l]}
           </span>
         </div>
         <h2>{ui.book[l]}</h2>
-        <ConsultationFee />
+        <ConsultationFee l={l} />
         <p className="consultationDetails">
-          <HighlightName />
+          <HighlightName l={l} />
           <span aria-hidden="true"> · </span>
           <span>{business.type[l]}</span>
         </p>
@@ -102,116 +167,65 @@ export function About({ l, full = false }: Props & { full?: boolean }) {
     <div className="wrap split blockpad">
       <div className="arch vedicFrame">
         <div className="archInner">
-          <Image
-            className="art portraitImg"
-            src="/images/siddhanti-throne.jpg"
-            alt={
-              l === 'en'
-                ? 'Pandith Srikanth Siddhanti seated on the ceremonial throne at Sri Guru Brundavana Jyothishyapitam'
-                : 'Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garu'
-            }
-            width={720}
-            height={960}
-            sizes="(max-width: 760px) 80vw, 440px"
-          />
+          <Portrait l={l} />
           <div className="portraitCaption">
             <span>
-              <HighlightName />
+              <HighlightName l={l} />
             </span>
           </div>
         </div>
       </div>
       <div className="aboutHighlight">
-        <div className="eyebrow">{l === 'en' ? 'About the Pitam' : 'Maa Peetham Gurinchi'}</div>
-        <h2>{business.name[l]}</h2>
+        <div className="eyebrow">
+          {full
+            ? p('About the Peetham', 'మా పీఠం గురించి')[l]
+            : p('Vedic Astrologer', 'వేద జ్యోతిష్యులు')[l]}
+        </div>
+        <h2>{full ? business.name[l] : p('Meet Our Astrologer', 'మా జ్యోతిష్యుల పరిచయం')[l]}</h2>
         <div className="aboutLeadBadge">
           <span>
-            <HighlightName />
+            <HighlightName l={l} />
           </span>
           <span aria-hidden="true">·</span>
           <span>{business.city[l]}</span>
         </div>
-        <div className="vedicStats">
-          <div className="vedicStat">
-            <strong>20+ Years</strong>
-            <span>Vedic Astrology Experience</span>
-          </div>
-          <div className="vedicStat">
-            <strong>50,000+</strong>
-            <span>People Guided</span>
-          </div>
-        </div>
+        {!full && <h3>{business.name[l]}</h3>}
         <p>
           <HighlightName>{ui.about[l]}</HighlightName>
         </p>
         <p>
           <HighlightName>{ui.approach[l]}</HighlightName>
         </p>
+        <p className="purpose">{ui.purpose[l]}</p>
         {full ? (
           <>
-            <p>{ui.bring[l]}</p>
+            <p>{ui.motto[l]}</p>
             <div className="actions">
-              <Link className="btn" href={siteRoot + '/book'}>
+              <Link className="btn" href={siteRoot(l) + '/book'}>
                 {pages.book[l]}
               </Link>
-              <Link className="textlink" href={siteRoot + '/gallery'}>
+              <Link className="textlink" href={siteRoot(l) + '/gallery'}>
                 {pages.gallery[l]} <ArrowRight size={18} />
               </Link>
             </div>
           </>
         ) : (
-          <Link className="textlink" href={siteRoot + '/about'}>
-            <span>
-              About <HighlightName />
-            </span>
-            <ArrowRight size={18} />
-          </Link>
+          <div className="actions meetActions">
+            <Link className="btn" href={siteRoot(l) + '/book'}>
+              <CalendarDays size={18} />
+              {pages.book[l]}
+            </Link>
+            <a className="btn secondary" href={enquiry(l, p('Vedic Astrology', 'వేద జ్యోతిష్యం')[l])}>
+              <WA />
+              {ui.wa[l]}
+            </a>
+            <Link className="textlink" href={siteRoot(l) + '/about'}>
+              {ui.read[l]} <ArrowRight size={17} />
+            </Link>
+          </div>
         )}
       </div>
     </div>
-  )
-}
-export function SacredGuidance({ l }: Props) {
-  return (
-    <section className="vedicBand">
-      <div className="wrap split blockpad">
-        <div className="aboutHighlight">
-          <div className="eyebrow">
-            {l === 'en' ? 'Sri Guru Brundavana Jyothishyapitam' : 'Sri Guru Brundavana Jyothishyapitam'}
-          </div>
-          <h2>
-            {l === 'en' ? 'Traditional Vedic Guidance' : 'Veda Jyothishya Maargadarshanam'}
-          </h2>
-          <p>
-            <HighlightName>
-              {l === 'en'
-                ? 'Namaskaram! Vedic Jyothishya guidance is offered for your questions on marriage, career, business, family, and health. Your concerns are listened to patiently, your horoscope is carefully examined, and clear advice is shared in simple words.'
-                : 'Namaskaram! Vivaham, udyogam, vyaparam, kutumbam, aarogyam gurinchi mee sandehaalaku Veda Jyothishyam dwara maargadarshanam andistaaru. Mee samasyanu opikagaa vini, jaatakaanni pariseelinchi, ardhamayye maatallo salaha istaaru.'}
-            </HighlightName>
-          </p>
-          <ContactButtons l={l} />
-        </div>
-        <div className="arch vedicFrame">
-          <div className="archInner">
-            <Image
-              className="art portraitImg"
-              src="/images/siddhanti-temple.jpg"
-              alt={
-                l === 'en'
-                  ? 'Pandith Srikanth Siddhanti in the temple sanctum'
-                  : 'Aalayamlo Pandith Srikanth Siddhanti garu'
-              }
-              width={720}
-              height={960}
-              sizes="(max-width: 760px) 80vw, 440px"
-            />
-            <div className="portraitCaption">
-              <span>{business.astrologer[l]}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   )
 }
 export function Cards({ l, list = services }: { list?: Service[] } & Props) {
@@ -219,9 +233,9 @@ export function Cards({ l, list = services }: { list?: Service[] } & Props) {
     <div className="cards">
       {list.map((s) => (
         <article className="card" key={s.slug}>
-          <Link href={siteRoot + '/services/' + s.slug}>
+          <Link href={siteRoot(l) + '/services/' + s.slug}>
             <div className="crop">
-              <Art id={services.indexOf(s)} l={l} />
+              <ServiceImage s={s} l={l} />
             </div>
             <h3>
               {s.name[l]} <ArrowRight size={18} />
@@ -251,7 +265,7 @@ export function Process({ l }: Props) {
   return (
     <section className="wrap blockpad">
       <SectionTitle>
-        {l === 'en' ? 'Your Consultation, Step by Step' : 'Consultation Ela Jaruguthundi?'}
+        {l === 'en' ? 'Your Consultation, Step by Step' : 'సంప్రదింపు ఎలా జరుగుతుంది?'}
       </SectionTitle>
       <div className="steps">
         {[MessageCircle, ClipboardList, CalendarDays, MapPin].map((Icon, i) => (
@@ -261,16 +275,10 @@ export function Process({ l }: Props) {
             <p>
               {
                 [
-                  p(
-                    'Call us or send a WhatsApp message.',
-                    'Call cheyandi leda WhatsApp lo message pampandi.',
-                  ),
-                  p('Tell us what you’d like to discuss.', 'Mee sandehaalu cheppandi.'),
-                  p('Confirm your appointment time.', 'Kalise time, place confirm chesukondi.'),
-                  p(
-                    'Visit us in Madeenaguda, Miyapur.',
-                    'Hyderabad, Madeenaguda (Miyapur) lo Sri Guru Brundavana Jyothishyapitam ki randi.',
-                  ),
+                  p('Call us or send a WhatsApp message.', 'ఫోన్ చేయండి లేదా వాట్సాప్‌లో సందేశం పంపండి.'),
+                  p('Tell us what you’d like to discuss.', 'మీ సందేహాలు తెలియజేయండి.'),
+                  p('Confirm your appointment time.', 'కలిసే సమయం, స్థలం నిర్ధారించుకోండి.'),
+                  p('Visit us in Madeenaguda, Miyapur.', 'మదీనాగూడ (మియాపూర్) లోని పీఠానికి రండి.'),
                 ][i][l]
               }
             </p>
@@ -284,27 +292,30 @@ export function ServicePage({ s, l }: Props & { s: Service }) {
   return (
     <>
       <div className="wrap split blockpad">
-        <div className="arch">
-          <Art l={l} id={services.indexOf(s)} />
+        <div className="arch serviceFrame">
+          <ServiceImage s={s} l={l} detail />
         </div>
         <div>
-          <h2>{l === 'en' ? 'The traditional perspective' : 'Sampradaayam Prakaaram'}</h2>
+          <h2>{l === 'en' ? 'The traditional perspective' : 'సంప్రదాయ దృక్పథం'}</h2>
           <p>{s.context[l]}</p>
-          <h3>{l === 'en' ? 'What we can discuss' : 'Ememi Maatlaadavachu?'}</h3>
-          <ul>
+          <h3>{l === 'en' ? 'What we can discuss' : 'చర్చించగల విషయాలు'}</h3>
+          <ul className="serviceTopics">
             {s.topics[l].split('|').map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
-          <h3>{faq[2][0][l]}</h3>
-          <p>
-            {ui.bring[l]} {s.bring[l]}
-          </p>
-          <Link className="btn" href={siteRoot + '/book#' + s.slug}>
+
+          <Link className="btn" href={siteRoot(l) + '/book#' + s.slug}>
             <CalendarDays size={18} />
             {pages.book[l]}
           </Link>
           <ContactButtons l={l} topic={s.name[l]} />
+          <h3>{faq[2][0][l]}</h3>
+          <p>
+            {!['palmistry', 'thumb-impression', 'vastu', 'spiritual-remedies'].includes(s.slug) &&
+              ui.bring[l]}{' '}
+            {s.bring[l]}
+          </p>
         </div>
       </div>
       <div className="tint">
@@ -324,14 +335,14 @@ export function Gallery({ l, photos }: Props & { photos?: { src: string; alt: st
       alt:
         l === 'en'
           ? 'Pandith Srikanth Siddhanti seated on the ceremonial throne'
-          : 'Pandith Srikanth Siddhanti garu',
+          : 'పండిట్ శ్రీకాంత్ సిద్ధాంతి గారు',
     },
     {
       src: '/images/siddhanti-temple.jpg',
       alt:
         l === 'en'
           ? 'Pandith Srikanth Siddhanti at the temple sanctum'
-          : 'Aalayamlo Pandith Srikanth Siddhanti garu',
+          : 'ఆలయంలో పండిట్ శ్రీకాంత్ సిద్ధాంతి గారు',
     },
   ]
   const realPhotos = photos ?? defaultPhotos
@@ -345,13 +356,11 @@ export function Gallery({ l, photos }: Props & { photos?: { src: string; alt: st
           </div>
         ))}
       </div>
-      <h2 className="mt-12">
-        {l === 'en' ? 'Vedic Art and Architecture' : 'Sampradaaya Chitraalu'}
-      </h2>
+      <h2 className="mt-12">{l === 'en' ? 'Vedic Art and Architecture' : 'వేద కళలు, వాస్తుశిల్పం'}</h2>
       <p>
         {l === 'en'
           ? 'These illustrations show traditional Vedic objects, sacred geometry, and temple architecture.'
-          : 'Ee chitraallo Veda Jyothishyaniki sambandhinchina vasthuvulu, chihnaalu, aalayaalu choodavachu.'}
+          : 'వేద జ్యోతిష్యానికి సంబంధించిన వస్తువులు, చిహ్నాలు, ఆలయాల చిత్రాలు.'}
       </p>
       <div className="gallery">
         {[0, 14, 2, 15, 12, 3, 10, 6].map((i) => (
@@ -380,7 +389,7 @@ export function Details({ l }: Props) {
     <div>
       <h2>{business.name[l]}</h2>
       <p>
-        {l === 'en' ? 'Astrologer' : 'Jyothishyulu'} · <HighlightName />
+        {l === 'en' ? 'Astrologer' : 'జ్యోతిష్యులు'} · <HighlightName l={l} />
       </p>
       <AddressBar l={l} />
       <p className="contactRow">
@@ -388,7 +397,7 @@ export function Details({ l }: Props) {
       </p>
       <ContactButtons l={l} />
       <a className="textlink" href={mapSearch}>
-        View on Google Maps <ArrowRight size={16} />
+        {l === 'en' ? 'View on Google Maps' : 'గూగుల్ మ్యాప్స్‌లో చూడండి'} <ArrowRight size={16} />
       </a>
       <p>
         <HighlightName>{ui.confirm[l]}</HighlightName>

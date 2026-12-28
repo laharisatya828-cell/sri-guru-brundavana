@@ -10,34 +10,34 @@ export const base = new URL(
       : 'http://localhost:3000'),
 ).origin
 export const paths = [...routes, ...services.map((s) => 'services/' + s.slug)]
-export const url = (path: string) => base + siteRoot + (path ? '/' + path : '')
+export const url = (path: string, l: Lang) => base + siteRoot(l) + (path ? '/' + path : '')
 const summaries = {
   ...pages,
   '': ui.intro,
   about: ui.about,
   services: p(
     'Explore in-person Vedic astrology, Kundali matching and Vastu consultations in Hyderabad. Choose a topic to learn what to bring.',
-    'Hyderabad lo jathakam, pelli ponthana, Vastu gurinchi neruga maatlaadandi. Mee seva enchukoni em theesukuraavaalo choodandi.',
+    'జాతకం, వివాహ పొంతన, వాస్తు తదితర సేవల గురించి తెలుసుకోండి. సంప్రదింపుకు అవసరమైన వివరాలు చూడండి.',
   ),
   horoscope: p(
     'Select your zodiac sign to explore its traditional qualities and find a question to reflect on today, this week or this month.',
-    'Mee rashi enchukoni lakshanaalu, roju, vaaram, nela kosam soochanalu choodandi. Ivi oka date ki sambandhinchina phalithaalu kaavu.',
+    'మీ రాశిని ఎంచుకొని దాని లక్షణాలు, రోజు, వారం, నెల కోసం ఆలోచించదగిన ప్రశ్నలు చూడండి.',
   ),
   panchangam: p(
     'Choose a day to see sunrise, sunset, Tithi and Nakshatra for Hyderabad. The calendar covers today and the next six days.',
-    'Ee roju nunchi 7 rojula Hyderabad Panchangam choodandi. Thithi, nakshathram, sooryodayam, sooryaasthamayam kosam roju enchukondi.',
+    'ఈ రోజు నుంచి ఏడు రోజుల హైదరాబాద్ పంచాంగం చూడండి. తిథి, నక్షత్రం, సూర్యోదయం, సూర్యాస్తమయం తెలుసుకోండి.',
   ),
   gallery: p(
     'Explore visual motifs of Vedic astrology and spiritual traditions.',
-    'Veda Jyothishyam, aadhyaathmika sampradaayaala chitraalu choodandi.',
+    'వేద జ్యోతిష్యం, ఆధ్యాత్మిక సంప్రదాయాల చిత్రాలు చూడండి.',
   ),
   book: p(
     'Request an in-person consultation in Miyapur, Hyderabad.',
-    'Hyderabad lo Direct Consultation kosam appointment adagandi.',
+    'హైదరాబాద్‌లో ప్రత్యక్ష సంప్రదింపుకు సమయం కోరండి.',
   ),
   contact: p(
     'Call or message Pandith Srikanth Siddhanti on WhatsApp to ask a question or arrange a visit.',
-    'Appointment kosam Pandith Srikanth Siddhanti gariki call cheyandi leda WhatsApp lo message pampandi.',
+    'పండిట్ శ్రీకాంత్ సిద్ధాంతి గారిని ఫోన్ లేదా వాట్సాప్ ద్వారా సంప్రదించండి.',
   ),
   privacy: legal.privacy[0][1],
   terms: legal.terms[1][1],
@@ -48,15 +48,15 @@ export function details(path: string, l: Lang) {
   const title = (s?.name ?? titles[key])?.[l]
   const description = (s?.summary ?? summaries[key])?.[l]
   const crumbs = [
-    { name: pages[''][l], url: url('') },
-    ...(s ? [{ name: pages[key][l], url: url(key) }] : []),
-    ...(path ? [{ name: title, url: url(path) }] : []),
+    { name: pages[''][l], url: url('', l) },
+    ...(s ? [{ name: pages[key][l], url: url(key, l) }] : []),
+    ...(path ? [{ name: title, url: url(path, l) }] : []),
   ]
   return { title, description, s, crumbs }
 }
 export function metadata(path: string, l: Lang): Metadata {
   const d = details(path, l),
-    canonical = url(path),
+    canonical = url(path, l),
     title = d.title + (d.s ? ' · ' + business.city[l] : '') + ' | ' + business.name[l],
     description = d.description
   const images = [base + '/art/social.webp']
@@ -64,7 +64,14 @@ export function metadata(path: string, l: Lang): Metadata {
     title,
     description,
     metadataBase: new URL(base),
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: {
+        'en-IN': url(path, 'en'),
+        'te-IN': url(path, 'te'),
+        'x-default': url(path, 'en'),
+      },
+    },
     openGraph: {
       title,
       description,
@@ -90,9 +97,9 @@ export function schema(path: string, l: Lang) {
       '@type': 'Person',
       name: business.astrologer[l],
       knowsLanguage: ['te', 'en'],
-      url: url('about'),
+      url: url('about', l),
     },
-    url: url(''),
+    url: url('', l),
     address: {
       '@type': 'PostalAddress',
       streetAddress: business.street[l],

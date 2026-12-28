@@ -1,88 +1,89 @@
 import { business, pair as p } from '@/lib/business'
 export const pages = {
-  '': p('Home', 'Home'),
-  about: p('About', 'About'),
-  services: p('Our Services', 'Our Services'),
-  horoscope: p('Horoscope', 'Rashi Phalalu'),
-  panchangam: p('Panchangam', 'Panchangam'),
-  contact: p('Contact', 'Contact'),
-  gallery: p('Gallery', 'Gallery'),
-  book: p('Book Now', 'Book Now'),
-  privacy: p('Privacy Policy', 'Privacy Policy'),
-  terms: p('Terms & Conditions', 'Niyamaalu'),
+  '': p('Home', 'ముఖపుట'),
+  about: p('About', 'మా గురించి'),
+  services: p('Our Services', 'మా సేవలు'),
+  horoscope: p('Horoscope', 'రాశి ఫలాలు'),
+  panchangam: p('Panchangam', 'పంచాంగం'),
+  contact: p('Contact', 'సంప్రదించండి'),
+  gallery: p('Gallery', 'చిత్రమాలిక'),
+  book: p('Book Your Slot', 'మీ స్లాట్ బుక్ చేయండి'),
+  privacy: p('Privacy Policy', 'గోప్యతా విధానం'),
+  terms: p('Terms & Conditions', 'నిబంధనలు'),
 }
 export type Route = keyof typeof pages
 export const routes = Object.keys(pages) as Route[]
 export const titles = {
   ...pages,
-  '': p('Vedic Astrologer in Hyderabad', 'Hyderabad lo Veda Jyothishyulu'),
-  about: p('About Pandith Srikanth Siddhanti', 'Pandith Srikanth Siddhanti Gari Parichayam'),
-  services: p('Astrology Services', 'Jyothishya Sevalu'),
-  horoscope: p('Explore Your Horoscope', 'Mee Rashi Phalalu'),
-  contact: p('Contact Us', 'Mammalni Sampradinchandi'),
-  book: p('Book a Consultation', 'Book a Consultation'),
+  '': p('Vedic Astrologer in Hyderabad', 'హైదరాబాద్‌లో వేద జ్యోతిష్యులు'),
+  about: p('About Pandith Srikanth Siddhanti', 'పండిట్ శ్రీకాంత్ సిద్ధాంతి గారి పరిచయం'),
+  services: p('Astrology Services', 'జ్యోతిష్య సేవలు'),
+  horoscope: p('Explore Your Horoscope', 'మీ రాశి ఫలాలు'),
+  contact: p('Contact Us', 'మమ్మల్ని సంప్రదించండి'),
+  book: p('Book a Consultation', 'సంప్రదింపు సమయం కోరండి'),
 }
 export const ui = {
   intro: p(
-    'Consult Pandith Srikanth Siddhanti in Hyderabad for a Vedic birth chart reading, marriage compatibility, Vastu or help choosing a Muhurtham.',
-    'Jathakam, pelli ponthana leda shubha muhurtham kosam Pandith Srikanth Siddhanti garini neruga kalavandi.',
+    'We offer personalised Vedic astrology consultations based on your horoscope, palm lines and thumb impressions. Ask about marriage, career, childbirth or Vastu.',
+    'మీ జాతకం, అరచేతి రేఖలు, బొటనవేలి ముద్ర ఆధారంగా సంప్రదాయ వేద జ్యోతిష్య మార్గదర్శనం అందిస్తాం. వివాహం, ఉద్యోగం, సంతానం, వాస్తు గురించి సంప్రదించండి.',
   ),
   about: p(
-    'Pandith Srikanth Siddhanti offers consultations at Sri Guru Brundavana Jyothishyapitam in Madeenaguda, Miyapur. His practice includes Jatakam, palmistry (Hasta Samudrikam), thumb impression reading (Angustha Mudra) and photo reading.',
-    'Madeenaguda, Miyapur lo unna Sri Guru Brundavana Jyothishyapitam lo Pandith Srikanth Siddhanti garini sampradinchavachu. Aayana jathakam, hastha saamudrikam, botanaveli mudra, photo aadhaaramga mee prashnalanu parisheelisthaaru.',
+    'Known for his work in Mantralayam, Pandith Srikanth Siddhanti has over 20 years of experience in Vedic astrology and Vastu. He reads birth charts, palms and thumb impressions to offer personal guidance on marriage, starting a family, work and business.',
+    'మంత్రాలయ క్షేత్రంలో ప్రసిద్ధి చెందిన పండిట్ శ్రీకాంత్ సిద్ధాంతి గారికి వాస్తు, జ్యోతిష్య శాస్త్రాల్లో 20 సంవత్సరాలకు పైగా అనుభవం ఉంది. వేద జ్యోతిష్యం, జాతక పరిశీలన, హస్త సాముద్రికం, బొటనవేలి ముద్ర ఆధారంగా వివాహం, సంతాన యోగం, ఉద్యోగం, వ్యాపారం గురించి మార్గదర్శనం అందిస్తున్నారు.',
   ),
   approach: p(
-    'During your consultation, you can ask how your birth chart relates to a decision you face. Pandith Srikanth Siddhanti explains the traditional interpretation and discusses your options with you.',
-    'Mee janma kundali tho modalupetti, sampradaaya vivarana mee paristhithiki ekkada saripothundo, mee mundu unna avakaashaalu ento maatlaadukovachu.',
+    'He listens to each person’s concerns, examines the horoscope using traditional methods and explains his suggestions and any customary remedies. Over two decades, this personal approach has earned the trust of the families he serves.',
+    'ప్రతి ఒక్కరి సమస్యను శ్రద్ధగా ఆలకించి, వారి జాతకాన్ని సంప్రదాయ పద్ధతుల్లో పరిశీలించి, తగిన సూచనలు, పరిహార మార్గాలు తెలియజేయడం ఆయన ప్రత్యేకత. గత రెండు దశాబ్దాలుగా తన జ్ఞానం, అనుభవం, ఆధ్యాత్మిక సేవాభావంతో ఎందరో భక్తుల అభిమానాన్ని, ఆదరణను పొందారు.',
   ),
-  read: p('Read More', 'Read More'),
-  all: p('View All Services', 'All Services'),
-  call: p('Call Now', 'Call Now'),
-  wa: p('WhatsApp', 'WhatsApp'),
-  book: p('Book Your Consultation', 'Book a Consultation'),
-  via: p('Book via WhatsApp', 'Book via WhatsApp'),
-  explore: p('Explore Our Services', 'Our Services'),
-  faq: p('Frequently Asked Questions', 'Tharachuga Adige Prashnalu'),
-  related: p('Related Services', 'Sambandhitha Sevalu'),
-  enquire: p('Enquire on WhatsApp', 'Enquire on WhatsApp'),
+  purpose: p(
+    'Our aim is to help you understand the questions you face in daily life through the traditions of astrology and spiritual practice.',
+    'జ్యోతిష్య శాస్త్రం ద్వారా జీవితంలోని వివిధ సమస్యలపై అవగాహన కల్పిస్తూ, ఆధ్యాత్మికతతో కూడిన సరైన మార్గదర్శకత్వాన్ని అందించడమే మా ముఖ్య ఉద్దేశం.',
+  ),
+  motto: p(
+    'Traditional astrology · Guidance rooted in experience · Spiritual service',
+    'సంప్రదాయ జ్యోతిష్య జ్ఞానం · అనుభవంతో కూడిన మార్గదర్శకత్వం · ఆధ్యాత్మిక సేవాభావం',
+  ),
+  read: p('Read More', 'మరింత చదవండి'),
+  all: p('View All Services', 'అన్ని సేవలు చూడండి'),
+  call: p('Call Now', 'ఫోన్ చేయండి'),
+  wa: p('WhatsApp', 'వాట్సాప్'),
+  book: p('Book Your Consultation', 'సంప్రదింపు సమయం కోరండి'),
+  via: p('Book via WhatsApp', 'వాట్సాప్‌లో బుక్ చేయండి'),
+  explore: p('Explore Our Services', 'మా సేవలు చూడండి'),
+  faq: p('Frequently Asked Questions', 'తరచుగా అడిగే ప్రశ్నలు'),
+  related: p('Related Services', 'సంబంధిత సేవలు'),
+  enquire: p('Enquire on WhatsApp', 'వాట్సాప్‌లో అడగండి'),
   confirm: p(
     'Please confirm your appointment time and meeting place directly with Pandith Srikanth Siddhanti.',
-    'Pandith Srikanth Siddhanti garitho time, place kharaaru chesukunna tharvaathe mee appointment confirm avuthundi.',
+    'పండిట్ శ్రీకాంత్ సిద్ధాంతి గారితో సమయం, స్థలం నిర్ధారించుకున్న తర్వాతే మీ సంప్రదింపు ఖరారవుతుంది.',
   ),
   bring: p(
     'Bring your date, time and place of birth if you know them, along with any questions. Let us know if your birth time is approximate.',
-    'Veelaithe mee puttina date, time, place vivaraalatho paatu mee prashnalu theesukurandi. Time sarigga theliyakapothe aa vishayam cheppandi.',
+    'మీకు తెలిసినంతవరకు జన్మ తేదీ, సమయం, స్థలం వివరాలు, మీ ప్రశ్నలు తీసుకురండి. జన్మ సమయం అంచనా అయితే ముందే చెప్పండి.',
   ),
 }
 export const faq = [
   [
-    p('How do I arrange a consultation?', 'Appointment ela book chesukovaali?'),
+    p('How do I arrange a consultation?', 'సంప్రదింపు సమయం ఎలా కోరాలి?'),
     p(
       'Call or send a WhatsApp enquiry with the topic you would like to discuss and a convenient date.',
-      'Meeru maatlaadaalanukune vishayam, meeku anuvaina date phone leda WhatsApp lo cheppandi.',
+      'మీరు చర్చించాలనుకునే విషయం, అనువైన తేదీ ఫోన్ లేదా వాట్సాప్ ద్వారా తెలియజేయండి.',
     ),
   ],
   [
-    p('Where do consultations take place?', 'Ekkada kalavaali?'),
+    p('Where do consultations take place?', 'ఎక్కడ కలవాలి?'),
     p(
       `We meet in person at ${business.name.en}, ${business.street.en}, Hyderabad.`,
-      'Hyderabad lo Madeenaguda (Miyapur), Mythri Nagar Venkateshwara Swami Temple Arch, Triveni Talent School daggara, H.No. 5-194/A ki randi.',
+      'హైదరాబాద్‌లోని మదీనాగూడ (మియాపూర్), మైత్రి నగర్ వెంకటేశ్వర స్వామి ఆలయ ఆర్చ్, త్రివేణి టాలెంట్ స్కూల్ దగ్గర, ఇంటి నం. 5-194/A వద్ద కలవండి.',
     ),
   ],
-  [p('What information should I bring?', 'Em vivaraalu theesukuraavaali?'), ui.bring],
+  [p('What information should I bring?', 'ఏ వివరాలు తీసుకురావాలి?'), ui.bring],
   [
-    p('Can I consult without exact birth time?', 'Janma samayam theliyakapothe ela?'),
+    p('Can I consult without exact birth time?', 'జన్మ సమయం కచ్చితంగా తెలియకపోతే ఎలా?'),
     p(
       'Yes. Guidance can also be given through palmistry (Hasta Samudrikam), thumb impression (Angustha Mudra), and photo reading.',
-      'Avunu. Hastha saamudrikam, botanaveli mudra, mariyu photo aadhaaramga kooda sampradinchavachu.',
+      'హస్త సాముద్రికం, బొటనవేలి ముద్ర ద్వారా కూడా సంప్రదించవచ్చు.',
     ),
   ],
-  [
-    p('How much is a consultation?', 'Consultation fee entha?'),
-    p(
-      `An in-person consultation costs ${business.consultationFee}. Call or message us on WhatsApp to arrange a time.`,
-      `Direct Consultation fee ${business.consultationFee}. Meeku anuvaina time kosam call cheyandi leda WhatsApp lo message pampandi.`,
-    ),
-  ],
-  [p('How do I confirm an appointment?', 'Appointment eppudu confirm avuthundi?'), ui.confirm],
+  [p('How do I confirm an appointment?', 'సమయాన్ని ఎలా నిర్ధారించుకోవాలి?'), ui.confirm],
 ]

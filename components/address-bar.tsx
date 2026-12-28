@@ -6,7 +6,7 @@ export function AddressBar({ l }: { l: Lang }) {
     <address className="vedicAddressBox">
       <MapPin size={20} aria-hidden />
       <div>
-        <strong>{l === 'te' ? 'Address:' : 'Address'}</strong>
+        <strong>{l === 'te' ? 'చిరునామా' : 'Address'}</strong>
         {address(l)}
       </div>
     </address>

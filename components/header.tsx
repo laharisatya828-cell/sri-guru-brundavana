@@ -41,8 +41,10 @@ function Navigation({ l, items }: Props) {
       document.removeEventListener('keydown', escape)
     }
   }, [open])
+  const other = l === 'en' ? 'te' : 'en'
+  const translated = siteRoot(other) + path.slice(3)
   const links = menu.map((k) => {
-    const href = siteRoot + (k ? '/' + k : '')
+    const href = siteRoot(l) + (k ? '/' + k : '')
     return k === 'services' ? (
       <div key={k} className="serviceMenu">
         <button
@@ -56,7 +58,7 @@ function Navigation({ l, items }: Props) {
         {open && (
           <div className="flyout" onClick={() => setOpen(false)}>
             <Link className="wide" href={href}>
-              All Services →
+              {l === 'en' ? 'All Services' : 'అన్ని సేవలు'} →
             </Link>
             {items.map((s) => (
               <Link key={s.slug} href={href + '/' + s.slug}>
@@ -73,7 +75,7 @@ function Navigation({ l, items }: Props) {
     )
   })
   const book = (
-    <Link className="btn compact" href={siteRoot + '/book'}>
+    <Link className="btn compact" href={siteRoot(l) + '/book'}>
       <CalendarDays size={17} />
       {pages.book[l]}
     </Link>
@@ -82,12 +84,23 @@ function Navigation({ l, items }: Props) {
     <header ref={head}>
       <div className="navwrap">
         <Brand l={l} />
-        <nav aria-label={l === 'en' ? 'Main' : 'Main Menu'}>{links}</nav>
+        <nav aria-label={l === 'en' ? 'Main' : 'ప్రధాన మెనూ'}>{links}</nav>
         <div className="navActions">
+          <a
+            className="language"
+            lang={other}
+            hrefLang={other}
+            href={translated}
+            onClick={(e) => {
+              e.currentTarget.href = translated + location.search + location.hash
+            }}
+          >
+            {other === 'te' ? 'తెలుగు' : 'English'}
+          </a>
           {book}
           <button
             className="menuButton"
-            aria-label={l === 'en' ? 'Menu' : 'Menu'}
+            aria-label={l === 'en' ? 'Menu' : 'మెనూ'}
             onClick={() => modal.current?.showModal()}
           >
             <Menu />
@@ -106,14 +119,14 @@ function Navigation({ l, items }: Props) {
             <Brand l={l} />
             <button
               className="menuButton"
-              aria-label={l === 'en' ? 'Close' : 'Mooseyandi'}
+              aria-label={l === 'en' ? 'Close' : 'మూసివేయండి'}
               onClick={() => modal.current?.close()}
             >
               <X />
             </button>
           </div>
           {([...menu, 'gallery'] as Route[]).map((k) => (
-            <Link key={k} href={siteRoot + (k ? '/' + k : '')}>
+            <Link key={k} href={siteRoot(l) + (k ? '/' + k : '')}>
               {pages[k][l]}
             </Link>
           ))}

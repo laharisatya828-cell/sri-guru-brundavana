@@ -6,27 +6,25 @@ import { Welcome } from '@/components/welcome'
 import { AddressBar } from '@/components/address-bar'
 import Header from '@/components/header'
 import { Brand, WA } from '@/components/brand'
-import {
-  siteLanguage,
-  siteRoot,
-  business,
-  phone,
-  whatsapp,
-  mapEmbed,
-  mapSearch,
-} from '@/lib/business'
+import { locales, siteRoot, business, phone, whatsapp, mapEmbed, mapSearch } from '@/lib/business'
 import { services } from '@/content/services'
 import { pages, routes, ui } from '@/content/ui'
 export function generateStaticParams() {
-  return [{ lang: 'te' }]
+  return locales.map((lang) => ({ lang }))
 }
-export default function Layout({ children }: { children: React.ReactNode }) {
-  const l = siteLanguage
+export default async function Layout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ lang: string }>
+}) {
+  const l = (await params).lang === 'te' ? 'te' : 'en'
   return (
-    <html lang="te-Latn-IN">
+    <html lang={l + '-IN'}>
       <body>
         <a className="skip" href="#main">
-          Skip to main content
+          {l === 'en' ? 'Skip to main content' : 'ప్రధాన విషయానికి వెళ్లండి'}
         </a>
         <Welcome l={l} />
         <Header l={l} items={services.map((s) => ({ slug: s.slug, name: s.name[l] }))} />
@@ -60,14 +58,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   rel="noopener noreferrer"
                 >
                   <MapPin aria-hidden size={18} />
-                  View on Google Maps
+                  {l === 'en' ? 'View on Google Maps' : 'గూగుల్ మ్యాప్స్‌లో చూడండి'}
                 </a>
               </div>
             </div>
             <iframe
               className="footerMap"
-              title="Sri Guru Brundavana Jyothishyapitam in Miyapur, Hyderabad"
-              src={mapEmbed()}
+              title={business.name[l] + ', ' + business.city[l]}
+              src={mapEmbed(l)}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
@@ -75,7 +73,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="footerLinks">
             {routes.slice(1).map((r) => (
-              <Link href={siteRoot + '/' + r} key={r}>
+              <Link href={siteRoot(l) + '/' + r} key={r}>
                 {pages[r][l]}
               </Link>
             ))}

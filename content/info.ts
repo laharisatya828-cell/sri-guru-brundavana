@@ -3,48 +3,48 @@ import { ui } from './ui'
 export const legal = {
   privacy: [
     [
-      p('Enquiries and WhatsApp', 'Mee Enquiry & WhatsApp'),
+      p('Enquiries and WhatsApp', 'సందేశాలు, వాట్సాప్'),
       p(
-        'Your browser creates a WhatsApp link with the details you enter. The link may remain in your browser history. WhatsApp processes it under its own privacy terms. Sri Guru Brundavana Jyothishyapitam receives your enquiry when you send the message in WhatsApp. Please leave out sensitive information.',
-        'Mee vivaraalatho ee browser lone message ready avuthundi. WhatsApp link lo aa vivaraalu untaayi. Aa link mee browser history lo undavachu. WhatsApp privacy rules varthisthaayi. Meeru send chesthene appointment kosam Sri Guru Brundavana Jyothishyapitam ki message velthundi. Sensitive details pampakandi.',
+        'Your browser creates a WhatsApp link with the details you enter. The link may remain in your browser history. WhatsApp processes it under its own privacy terms. Sri Guru Brindavana Jyothishya Peetham receives your enquiry when you send the message in WhatsApp. Please leave out sensitive information.',
+        'మీరు ఇచ్చిన వివరాలతో మీ బ్రౌజర్\u200cలో వాట్సాప్ లింకు తయారవుతుంది. ఆ లింకు బ్రౌజర్ చరిత్రలో ఉండవచ్చు. వాట్సాప్ గోప్యతా విధానం వర్తిస్తుంది. మీరు వాట్సాప్\u200cలో సందేశం పంపినప్పుడే శ్రీ గురు బృందావన జ్యోతిష్య పీఠానికి చేరుతుంది. సున్నితమైన వివరాలు పంపకండి.',
       ),
     ],
     [
-      p('Birth data and preferences', 'Mee Birth Details'),
+      p('Birth data and preferences', 'జన్మ వివరాలు, ప్రాధాన్యాలు'),
       p(
         'The site has no enquiry database and does not save birth details. Hosting providers may keep standard request logs, including IP addresses, for security.',
-        'Ee site lo enquiry database ledu. Mee birth details save cheyamu. Hosting provider bhadratha kosam IP address laanti request details log cheyavachu.',
+        'ఈ వెబ్\u200cసైట్\u200cలో మీ అభ్యర్థనలు లేదా జన్మ వివరాలు నిల్వ చేయము. భద్రత కోసం హోస్టింగ్ సంస్థ ఐపీ చిరునామా వంటి వివరాలను నమోదు చేయవచ్చు.',
       ),
     ],
     [
-      p('Embedded map', 'Google Maps'),
+      p('Embedded map', 'గూగుల్ మ్యాప్స్'),
       p(
         'When the footer map loads, your browser connects to Google Maps. Google receives your IP address and browser information and may use cookies under its privacy policy.',
-        'Page kinda map load ayinappudu mee browser Google Maps ki connect avuthundi. Google ki mee IP address, browser vivaraalu anduthaayi. Vaalla privacy policy prakaaram cookies vaadavachu.',
+        'మ్యాప్ తెరుచుకున్నప్పుడు మీ బ్రౌజర్ గూగుల్ మ్యాప్స్\u200cకు అనుసంధానమవుతుంది. గూగుల్\u200cకు మీ ఐపీ చిరునామా, బ్రౌజర్ వివరాలు అందుతాయి. గూగుల్ గోప్యతా విధానం ప్రకారం కుకీలు వాడవచ్చు.',
       ),
     ],
     [
-      p('Your choices', 'Mee Empikalu'),
+      p('Your choices', 'మీ ఎంపికలు'),
       p(
         'Maps, phone and sharing links open separate services. Contact us by phone or WhatsApp with questions about a message you sent or to request correction or deletion.',
-        'Maps, phone, share links vere services open chesthaayi. Pampina message gurinchi adagadaaniki, maarchadaaniki leda delete cheyamani koradaaniki phone leda WhatsApp lo sampradinchandi.',
+        'మ్యాప్, ఫోన్, షేరింగ్ లింకులు ఇతర సేవలను తెరుస్తాయి. పంపిన సందేశాన్ని సవరించడానికి లేదా తొలగించమని కోరడానికి ఫోన్ లేదా వాట్సాప్ ద్వారా సంప్రదించండి.',
       ),
     ],
   ],
   terms: [
-    [p('Appointments', 'Appointments'), ui.confirm],
+    [p('Appointments', 'సంప్రదింపు సమయం'), ui.confirm],
     [
-      p('Before visiting', 'Vache Mundu'),
+      p('Before visiting', 'వచ్చే ముందు'),
       p(
-        'Check the fee and directions with us before your visit. Sending an enquiry does not reserve a time or take a payment. Only share information you have permission to use.',
-        'Fee, daari, maarpulu nerugaa confirm chesukondi. Enquiry pampithe payment jaragadu, slot reserve kaadu. Meeku anumathi unna vivaraalu maatrame panchukondi.',
+        'Confirm your appointment and directions with us before your visit. Sending an enquiry does not reserve a time or take a payment. Only share information you have permission to use.',
+        'వచ్చే ముందు సమయం, దారి నిర్ధారించుకోండి. సందేశం పంపినంత మాత్రాన సమయం ఖరారు కాదు, చెల్లింపు జరగదు. మీకు అనుమతి ఉన్న వివరాలనే పంచుకోండి.',
       ),
     ],
     [
-      p('Using the website', 'Website Ela Vaadaali'),
+      p('Using the website', 'వెబ్\u200cసైట్ వినియోగం'),
       p(
         'Use this information for personal reflection. Check important calculations independently. You are responsible for your choices. External services have their own terms.',
-        'Ee samachaaram mee avagaahana kosam. Mukhyamaina lekkalu vidigaa sari choosukondi. Nirnayaalu mee baadhyatha. Bayata services ki vaari sontha rules untaayi.',
+        'వ్యక్తిగత అవగాహన కోసం ఈ సమాచారం వాడండి. ముఖ్యమైన గణనలను విడిగా సరిచూసుకోండి. మీ నిర్ణయాలకు మీరే బాధ్యులు. ఇతర సేవలకు వాటి నిబంధనలు వర్తిస్తాయి.',
       ),
     ],
   ],
