@@ -92,7 +92,6 @@
   margin-bottom: 12px;
 }
 .railTools button,
-.dismissDetail,
 .readingEnquiry {
   display: inline-grid;
   place-items: center;
@@ -136,7 +135,7 @@
   color: #fff;
 }
 .concernGrid > a:focus-visible,
-.spiritualSet button:focus-visible {
+.spiritualSet a:focus-visible {
   outline: 3px solid #ffdb81;
   outline-offset: -5px;
 }
@@ -159,126 +158,6 @@
 .concernGrid > a:hover .concernIcon {
   transform: translateY(-2px);
 }
-body:has(.consultDialog[open]) :is(.bottom, .floatWa) {
-  visibility: hidden;
-}
-html:has(.consultDialog[open]) {
-  overflow: hidden;
-}
-.consultDialog {
-  margin: auto;
-  width: min(92vw, 800px);
-  max-width: none;
-  height: fit-content;
-  max-height: 94dvh;
-  padding: 0;
-  background: var(--paper);
-  border-radius: 22px;
-  border: 1px solid #d5a057;
-  color: var(--ink);
-  overflow: hidden;
-  box-shadow: 0 20px 90px #27071355;
-}
-.consultDialog[open] {
-  animation: detailEnter 0.22s ease-out both;
-}
-.consultDialog::backdrop {
-  background: #270819ac;
-}
-.consultDialog.leaving {
-  animation: detailEnter 0.16s ease-in reverse both;
-}
-@keyframes detailEnter {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.dialogShell {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  max-height: 92dvh;
-}
-.dismissDetail {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  background: var(--paper);
-  border: 1px solid #e1bc7f;
-  color: var(--maroon);
-  z-index: 1;
-}
-.dialogScroll {
-  overflow: auto;
-  overscroll-behavior: contain;
-  display: grid;
-  grid-template-columns: 30% minmax(0, 1fr);
-  gap: 30px;
-  padding: 38px 34px 24px;
-  align-items: start;
-  scroll-padding: 55px;
-}
-.dialogScroll:focus-visible {
-  outline-offset: -5px;
-}
-.detailPicture {
-  position: relative;
-  aspect-ratio: 1;
-  width: 100%;
-  border: 4px double var(--gold);
-  border-radius: 52% 52% 14px 14px;
-  overflow: hidden;
-  margin-top: 8px;
-  background: var(--sand);
-}
-.detailPicture img {
-  object-fit: cover;
-}
-.detailText h2 {
-  font-size: clamp(30px, 3vw, 42px);
-  margin-right: 24px;
-  overflow-wrap: anywhere;
-}
-.detailText p {
-  margin: 12px 0;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.detailActions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  border-top: 1px solid var(--edge);
-  padding: 15px 10px calc(15px + env(safe-area-inset-bottom));
-  background: #fff7e7;
-}
-.fullArt {
-  width: min(94vw, 960px);
-}
-.fullArt .dialogScroll {
-  display: block;
-  padding: 0;
-}
-.fullArt .detailPicture {
-  margin: 0;
-  aspect-ratio: auto;
-  height: min(58dvh, 600px);
-  border: none;
-  border-radius: 0;
-  background: #300f18;
-}
-.fullArt .detailPicture img {
-  object-fit: contain;
-}
-.fullArt .detailText {
-  padding: 20px 28px 10px;
-}
-
 /* Original services */
 .originalServices {
   padding-block: clamp(38px, 5vw, 76px);
@@ -383,6 +262,7 @@ html:has(.consultDialog[open]) {
 
 /* Spiritual image rail */
 .spiritualBand {
+  scroll-margin-top: 100px;
   background: linear-gradient(115deg, #490c22, #7a2233 55%, #500d21);
   color: #ffda91;
   padding-block: clamp(35px, 4.5vw, 72px);
@@ -428,7 +308,10 @@ html:has(.consultDialog[open]) {
   flex: none;
   padding-right: 16px;
 }
-.spiritualSet button {
+.spiritualSet a {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
   background: #fff8e8;
   text-align: left;
   color: var(--maroon);
@@ -438,15 +321,23 @@ html:has(.consultDialog[open]) {
   width: clamp(225px, 22vw, 310px);
   transition: background 0.2s;
 }
-.spiritualSet button:hover {
+.spiritualSet a:hover {
   background: #ffe9b5;
 }
-.spiritualSet button:focus-visible {
+.spiritualSet a:focus-visible {
   outline-color: var(--maroon);
   outline-offset: -4px;
 }
-.spiritualSet button > span:last-child {
+.spiritualSet a > span:last-child svg {
+  flex: none;
+}
+html:lang(te) .spiritualSet a > span:last-child {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.spiritualSet a > span:last-child {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
   padding: 12px;
@@ -456,11 +347,12 @@ html:has(.consultDialog[open]) {
 .spiritualImage {
   display: block;
   position: relative;
-  aspect-ratio: 1.5;
+  aspect-ratio: 4 / 3;
   background: #351019;
 }
 .spiritualImage img {
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center top;
 }
 .homeRashi .signs {
   scroll-margin-top: 100px;
@@ -582,41 +474,6 @@ html:has(.consultDialog[open]) {
     max-width: 100%;
     overflow-wrap: anywhere;
   }
-  .consultDialog,
-  .consultDialog.fullArt {
-    width: 100%;
-    margin: auto 0 0;
-    max-height: 96dvh;
-    border-radius: 22px 22px 0 0;
-  }
-  .dialogShell {
-    max-height: 95dvh;
-  }
-  .dialogScroll {
-    display: block;
-    padding: 20px 22px 10px;
-  }
-  .detailPicture {
-    max-width: 233px;
-    margin: 0 auto 18px;
-  }
-  .fullArt .detailPicture {
-    max-width: none;
-    height: min(48dvh, 85vw);
-  }
-  .detailText h2 {
-    margin-right: 0;
-    text-align: center;
-    font-size: 30px;
-  }
-  .detailActions {
-    gap: 8px;
-  }
-  .detailActions .btn {
-    font-size: 13px;
-    padding: 12px;
-    min-height: 48px;
-  }
   .readingCards {
     gap: 14px;
   }
@@ -632,10 +489,10 @@ html:has(.consultDialog[open]) {
   .spiritualHead h2 {
     font-size: clamp(29px, 7vw, 38px);
   }
-  .spiritualSet button {
+  .spiritualSet a {
     width: clamp(224px, 73vw, 286px);
   }
-  .spiritualSet button > span:last-child {
+  .spiritualSet a > span:last-child {
     font-size: 20px;
   }
   .menuButton {
@@ -722,13 +579,6 @@ html:has(.consultDialog[open]) {
   }
 }
 @media (max-width: 360px) {
-  .detailPicture {
-    max-width: 184px;
-  }
-  .detailActions .btn {
-    font-size: 12px;
-    padding: 10px 8px;
-  }
   .readingCard > a:first-child {
     gap: 5px 9px;
   }

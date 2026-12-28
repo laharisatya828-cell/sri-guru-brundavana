@@ -2549,6 +2549,18 @@ body:has(.welcome[open]) .greetingControl {
   max-height: 480px;
   object-fit: contain;
 }
+.spiritualDetail .serviceFrame {
+  position: relative;
+  top: auto;
+  align-self: center;
+  aspect-ratio: 4 / 3;
+  background: #4c1123;
+}
+.spiritualDetail .servicePhoto {
+  object-position: center;
+  padding: 9px;
+  max-height: none;
+}
 .serviceTopics {
   padding: 0;
   margin: 18px 0 24px;

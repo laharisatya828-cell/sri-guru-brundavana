@@ -3,16 +3,18 @@
 import { useRef } from 'react'
 import Image from 'next/image'
 import { Expand, X } from 'lucide-react'
-import { business, type Lang } from '@/lib/business'
+import type { Lang } from '@/lib/business'
 
 export function Portrait({ l, hero = false }: { l: Lang; hero?: boolean }) {
   const viewer = useRef<HTMLDialogElement>(null)
-  const src = hero ? '/images/siddhanti-temple.jpg' : '/images/siddhanti-throne.jpg'
+  const src = hero ? '/images/siddhanti-throne.jpg' : '/images/siddhanti-temple.jpg'
   const alt = hero
-    ? business.astrologer[l]
-    : l === 'en'
+    ? l === 'en'
       ? 'Pandith Srikanth Siddhanti seated on the ceremonial throne at Sri Guru Brindavana Jyothishya Peetham'
-      : 'శ్రీ గురు బృందావన జ్యోతిష్య పీఠంలో పండిట్ శ్రీకాంత్ సిద్ధాంతి గారు'
+      : 'శ్రీ గురు బృందావన జ్యోతిష్య పీఠంలో సింహాసనంపై పండిట్ శ్రీకాంత్ సిద్ధాంతి గారు'
+    : l === 'en'
+      ? 'Pandith Srikanth Siddhanti at the temple'
+      : 'ఆలయంలో పండిట్ శ్రీకాంత్ సిద్ధాంతి గారు'
   return (
     <>
       <button

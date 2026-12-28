@@ -173,24 +173,18 @@ try {
   await page.locator('.welcome').waitFor({ state: 'hidden' })
   const gallery = page.locator('.spiritualRail')
   await gallery.scrollIntoViewIfNeeded()
-  const images = gallery.locator('.spiritualSet').first().locator('button')
-  assert.equal(await images.count(), 7)
-  for (let i = 0; i < 7; i++) {
-    await images.nth(i).click()
-    const art = page.locator('.fullArt[open]')
-    assert.equal(await art.locator('h2').innerText(), await images.nth(i).textContent())
-    const enquiry = new URL(await art.locator('a').first().getAttribute('href'))
-    assert.equal(enquiry.origin + enquiry.pathname, 'https://wa.me/916366888444')
-    assert(enquiry.searchParams.get('text').includes(await images.nth(i).textContent()))
-    assert.equal(await art.locator('a').last().getAttribute('href'), 'tel:+916366888444')
-    assert(
-      await art.locator('img').evaluate(async (img) => {
-        await img.decode()
-        return img.naturalWidth > 0
-      }),
-    )
-    await art.locator('.dismissDetail').click()
-  }
+  const cards = gallery.locator('.spiritualSet').first().locator('a')
+  assert.equal(await cards.count(), 10)
+  const services = await cards.evaluateAll((links) => links.map((a) => [a.pathname, a.textContent]))
+  assert.equal(new Set(services.map(([path]) => path)).size, 10)
+  assert.match(
+    await page.locator('.hero .portraitOpen img').getAttribute('src'),
+    /siddhanti-throne/,
+  )
+  assert.match(
+    await page.locator('.meetAstrologer .portraitOpen img').getAttribute('src'),
+    /siddhanti-temple/,
+  )
   assert.equal(
     await page.locator('.railTools button').nth(1).getAttribute('aria-label'),
     'Resume scrolling',
@@ -206,10 +200,24 @@ try {
   const paused = await gallery.evaluate((el) => el.scrollLeft)
   await page.waitForTimeout(300)
   assert.equal(await gallery.evaluate((el) => el.scrollLeft), paused)
+  await cards.first().click()
+  await page.waitForURL('**' + services[0][0])
+  for (const [path, title] of services) {
+    if (path !== services[0][0]) await page.goto(path, { waitUntil: 'domcontentloaded' })
+    assert.equal(await page.locator('h1').textContent(), title)
+    const detail = page.locator('.spiritualDetail')
+    const points = await detail.locator('li').count()
+    assert(points >= 3 && points <= 5)
+    await detail.locator('img').evaluate((img) => img.decode())
+    const enquiry = new URL(await detail.locator('a[href^="https://wa.me"]').getAttribute('href'))
+    assert(enquiry.searchParams.get('text').includes(title))
+    assert.equal(await detail.locator('a[href^="tel:"]').getAttribute('href'), 'tel:+916366888444')
+    assert.match(await detail.locator('.serviceTopics + a').getAttribute('href'), /^\/en\/book#/)
+  }
   await page.close()
   console.log(
     device,
-    'seven full-size images, reduced motion, navigation, animation and pause passed',
+    'portrait swap, ten spiritual service pages, carousel and booking links passed',
   )
   const natural = await setup(device, false, 'no-preference')
   await natural.goto('/en', { waitUntil: 'domcontentloaded' })

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { chart, panchangam } from '@/lib/astro'
 import { enquirySchema, whatsappURL } from '@/lib/enquiry'
 import { phone, whatsapp, business, enquiry } from '@/lib/business'
+import { spiritual } from '@/content/home'
 import { services, featuredSlugs } from '@/content/services'
 import { metadata, paths } from '@/lib/seo'
 import { panchangamWeek } from '@/lib/panchangam'
@@ -111,7 +112,7 @@ test('contact endpoints, translated validation, encoding and service links', () 
 })
 test('distinct bilingual pages and six consultation points for each featured service', () => {
   assert.equal(services.length, 18)
-  assert.equal(paths.length, 28)
+  assert.equal(paths.length, 28 + spiritual.length)
   assert(!paths.some((path) => /^(tools|blog)(\/|$)/.test(path)))
   assert.equal(new Set(featuredSlugs).size, 10)
   assert.equal(featuredSlugs.at(-1), 'graha-dosha')
@@ -121,6 +122,23 @@ test('distinct bilingual pages and six consultation points for each featured ser
       const service = services.find((s) => s.slug === slug)!
       assert.equal(service.topics[l].split('|').filter(Boolean).length, 6, slug)
       if (l === 'te') assert.match(service.name[l], /\p{Script=Telugu}/u)
+    }
+  }
+})
+
+test('each spiritual service has a unique image, bilingual page and three to five points', () => {
+  assert.equal(spiritual.length, 10)
+  assert.equal(new Set(spiritual.map((item) => item.image)).size, spiritual.length)
+  for (const item of spiritual) {
+    const page = 'spiritual/' + item.slug
+    assert(paths.includes(page))
+    assert(item.points.length >= 3 && item.points.length <= 5)
+    if (item.bookingSlug) assert(services.some((s) => s.slug === item.bookingSlug))
+    for (const l of ['en', 'te'] as const) {
+      assert(String(metadata(page, l).title).includes(item.title[l]))
+      assert.equal(metadata(page, l).description, item.intro[l])
+      for (const point of item.points)
+        assert.match(point[l], l === 'te' ? /\p{Script=Telugu}/u : /[A-Za-z]/)
     }
   }
 })

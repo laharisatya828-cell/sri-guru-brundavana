@@ -23,6 +23,7 @@ import { pages, ui } from '@/content/ui'
 import { siteRoot, enquiry, business, pair as p } from '@/lib/business'
 import { services, featuredSlugs } from '@/content/services'
 import { Portrait } from './portrait'
+import { spiritual } from '@/content/home'
 import { SpiritualGallery } from './consultations'
 import './home.css'
 
@@ -198,7 +199,15 @@ export function Home({ l }: Props) {
           <About l={l} />
         </Reveal>
       </section>
-      <SpiritualGallery l={l} />
+      <SpiritualGallery
+        l={l}
+        cards={spiritual.map(({ slug, title, image, alt }) => ({
+          slug,
+          title: title[l],
+          image,
+          alt: alt[l],
+        }))}
+      />
       <section className="wrap blockpad homeRashi">
         <SectionTitle>{l === 'en' ? 'Explore Your Horoscope' : 'మీ రాశి ఫలాలు చూడండి'}</SectionTitle>
         <Signs l={l} />

@@ -26,6 +26,7 @@ import {
   pair as p,
 } from '@/lib/business'
 import { pages, ui, faq } from '@/content/ui'
+import type { SpiritualService } from '@/content/home'
 import { services, type Service } from '@/content/services'
 import { WA, Halo, Divider, ConsultationFee } from './brand'
 import { Accordion, Reveal } from './motion'
@@ -284,6 +285,36 @@ export function Process({ l }: Props) {
             </p>
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+export function SpiritualPage({ item, l }: Props & { item: SpiritualService }) {
+  return (
+    <section className="wrap split blockpad spiritualDetail">
+      <div className="arch serviceFrame">
+        <Image
+          className="art servicePhoto"
+          src={item.image}
+          alt={item.alt[l]}
+          fill
+          quality={88}
+          sizes="(max-width: 760px) 90vw, 470px"
+          loading="eager"
+        />
+      </div>
+      <div>
+        <h2>{l === 'en' ? 'What we can discuss' : 'సంప్రదింపులో చర్చించే అంశాలు'}</h2>
+        <ul className="serviceTopics">
+          {item.points.map((point) => (
+            <li key={point.en}>{point[l]}</li>
+          ))}
+        </ul>
+        <Link className="btn" href={siteRoot(l) + '/book#' + (item.bookingSlug ?? item.slug)}>
+          <CalendarDays size={18} />
+          {pages.book[l]}
+        </Link>
+        <ContactButtons l={l} topic={item.title[l]} />
       </div>
     </section>
   )

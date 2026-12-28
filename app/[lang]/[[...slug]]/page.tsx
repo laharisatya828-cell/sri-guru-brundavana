@@ -4,6 +4,7 @@ import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import { paths, details, metadata, schema } from '@/lib/seo'
 import { legal } from '@/content/info'
+import { spiritual } from '@/content/home'
 import { services } from '@/content/services'
 import { locales, type Lang } from '@/lib/business'
 import {
@@ -11,6 +12,7 @@ import {
   Faq,
   Cards,
   ServicePage,
+  SpiritualPage,
   Gallery,
   Details,
   CTA,
@@ -35,9 +37,16 @@ export async function generateMetadata(props: Params) {
 }
 export default async function Page(props: Params) {
   const { path, l } = await parse(props)
-  const { s, title, description, crumbs } = details(path, l)
+  const { s, ritual, title, description, crumbs } = details(path, l)
   const info = legal[path as keyof typeof legal]
-  const options = services.map((s) => s.name[l])
+  const topics = [
+    ...services,
+    ...spiritual
+      .filter((item) => !item.bookingSlug)
+      .map((item) => ({ slug: item.slug, name: item.title })),
+  ]
+  const options = topics.map((s) => s.name[l])
+  const slugs = topics.map((s) => s.slug)
   return (
     <>
       <script
@@ -58,7 +67,7 @@ export default async function Page(props: Params) {
                       <HighlightName>{c.name}</HighlightName>
                     </span>
                   ) : (
-                    <Link href={new URL(c.url).pathname}>
+                    <Link href={new URL(c.url).pathname + new URL(c.url).hash}>
                       <HighlightName>{c.name}</HighlightName>
                     </Link>
                   )}
@@ -91,6 +100,7 @@ export default async function Page(props: Params) {
         </div>
       )}
       {s && <ServicePage s={s} l={l} />}
+      {ritual && <SpiritualPage item={ritual} l={l} />}
       {path === 'gallery' && <Gallery l={l} />}
       {path === 'horoscope' && (
         <div className="wrap blockpad">
@@ -104,13 +114,13 @@ export default async function Page(props: Params) {
       )}
       {path === 'book' && (
         <div className="wrap narrow blockpad">
-          <EnquiryForm l={l} options={options} slugs={services.map((s) => s.slug)} />
+          <EnquiryForm l={l} options={options} slugs={slugs} />
         </div>
       )}
       {path === 'contact' && (
         <div className="wrap split blockpad">
           <Details l={l} />
-          <EnquiryForm l={l} options={options} slugs={services.map((s) => s.slug)} />
+          <EnquiryForm l={l} options={options} slugs={slugs} />
         </div>
       )}
       {info && (

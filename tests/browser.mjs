@@ -27,7 +27,7 @@ const resize = async (width) => {
 try {
   const xml = await (await page.request.get('/sitemap.xml')).text()
   const routes = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), (m) => new URL(m[1]).pathname)
-  assert.equal(routes.length, 56)
+  assert.equal(routes.length, 76)
   const links = new Set()
   for (const path of routes) {
     const r = await page.request.get(path)

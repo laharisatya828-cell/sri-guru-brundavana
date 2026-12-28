@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { spiritual, spiritualTitle } from '@/content/home'
 import { services } from '@/content/services'
 import { pages, titles, routes, ui, type Route } from '@/content/ui'
 import { business, siteRoot, pair as p, type Lang } from './business'
@@ -9,7 +10,11 @@ export const base = new URL(
       ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL
       : 'http://localhost:3000'),
 ).origin
-export const paths = [...routes, ...services.map((s) => 'services/' + s.slug)]
+export const paths = [
+  ...routes,
+  ...services.map((s) => 'services/' + s.slug),
+  ...spiritual.map((s) => 'spiritual/' + s.slug),
+]
 export const url = (path: string, l: Lang) => base + siteRoot(l) + (path ? '/' + path : '')
 const summaries = {
   ...pages,
@@ -45,21 +50,23 @@ const summaries = {
 export function details(path: string, l: Lang) {
   const key = path.split('/')[0] as Route
   const s = services.find((v) => 'services/' + v.slug === path)
-  const title = (s?.name ?? titles[key])?.[l]
-  const description = (s?.summary ?? summaries[key])?.[l]
+  const ritual = spiritual.find((item) => 'spiritual/' + item.slug === path)
+  const title = (ritual?.title ?? s?.name ?? titles[key])?.[l]
+  const description = (ritual?.intro ?? s?.summary ?? summaries[key])?.[l]
   const crumbs = [
     { name: pages[''][l], url: url('', l) },
     ...(s ? [{ name: pages[key][l], url: url(key, l) }] : []),
+    ...(ritual ? [{ name: spiritualTitle[l], url: url('', l) + '#spiritual' }] : []),
     ...(path ? [{ name: title, url: url(path, l) }] : []),
   ]
-  return { title, description, s, crumbs }
+  return { title, description, s, ritual, crumbs }
 }
 export function metadata(path: string, l: Lang): Metadata {
   const d = details(path, l),
     canonical = url(path, l),
     title = d.title + (d.s ? ' · ' + business.city[l] : '') + ' | ' + business.name[l],
     description = d.description
-  const images = [base + '/art/social.webp']
+  const images = [base + (d.ritual?.image ?? '/art/social.webp')]
   return {
     title,
     description,
@@ -86,7 +93,7 @@ export function metadata(path: string, l: Lang): Metadata {
   }
 }
 export function schema(path: string, l: Lang) {
-  const { title, description, crumbs, s } = details(path, l)
+  const { title, description, crumbs, s, ritual } = details(path, l)
   const org = {
     '@type': 'LocalBusiness',
     '@id': base + '/#business',
@@ -125,7 +132,7 @@ export function schema(path: string, l: Lang) {
             },
           ]
         : []),
-      ...(s
+      ...(s || ritual
         ? [
             {
               '@type': 'Service',
